@@ -629,43 +629,43 @@
       "title": "Llama 3.2 1B Instruct INT4 GenAI CPU",
       "name": "Llama-3.2-1B-Instruct-int4-cpu-genai",
       "description": "Llama 3.2 1B Instruct ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
-      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai",
+      "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai",
       "engineId": "llama-onnx-genai",
       "backend": "all",
       "files": [
         {
           "path": "chat_template.jinja",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "genai_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx.data",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
           "size": 0,
           "sha256": null
         }
@@ -675,43 +675,43 @@
       "title": "Llama 3.2 3B Instruct INT4 GenAI CPU",
       "name": "Llama-3.2-3B-Instruct-int4-cpu-genai",
       "description": "Llama 3.2 3B Instruct ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
-      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai",
+      "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai",
       "engineId": "llama-onnx-genai",
       "backend": "all",
       "files": [
         {
           "path": "chat_template.jinja",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "genai_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx.data",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
           "size": 0,
           "sha256": null
         }
@@ -1575,43 +1575,43 @@
       "title": "Llama 3.2 1B Instruct INT4 GenAI CUDA",
       "name": "Llama-3.2-1B-Instruct-int4-cuda-genai",
       "description": "Llama 3.2 1B Instruct ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
-      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai",
+      "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai",
       "engineId": "llama-onnx-genai",
       "backend": "gpu",
       "files": [
         {
           "path": "chat_template.jinja",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "genai_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/genai_config.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/model.onnx?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx.data",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
           "size": 0,
           "sha256": null
         }
@@ -1621,43 +1621,43 @@
       "title": "Llama 3.2 1B Instruct FP16 GenAI CUDA",
       "name": "Llama-3.2-1B-Instruct-fp16-cuda-genai",
       "description": "Llama 3.2 1B Instruct ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
-      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai",
+      "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai",
       "engineId": "llama-onnx-genai",
       "backend": "gpu",
       "files": [
         {
           "path": "chat_template.jinja",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "genai_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/model.onnx?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx.data",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
           "size": 0,
           "sha256": null
         }
@@ -1667,43 +1667,43 @@
       "title": "Llama 3.2 3B Instruct INT4 GenAI CUDA",
       "name": "Llama-3.2-3B-Instruct-int4-cuda-genai",
       "description": "Llama 3.2 3B Instruct ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
-      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai",
+      "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai",
       "engineId": "llama-onnx-genai",
       "backend": "gpu",
       "files": [
         {
           "path": "chat_template.jinja",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "genai_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/genai_config.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/model.onnx?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx.data",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
           "size": 0,
           "sha256": null
         }
@@ -1713,43 +1713,43 @@
       "title": "Llama 3.2 3B Instruct FP16 GenAI CUDA",
       "name": "Llama-3.2-3B-Instruct-fp16-cuda-genai",
       "description": "Llama 3.2 3B Instruct ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
-      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai",
+      "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai",
       "engineId": "llama-onnx-genai",
       "backend": "gpu",
       "files": [
         {
           "path": "chat_template.jinja",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "genai_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/model.onnx?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "model.onnx.data",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
           "size": 0,
           "sha256": null
         },
         {
           "path": "tokenizer_config.json",
-          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "url": "https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
           "size": 0,
           "sha256": null
         }

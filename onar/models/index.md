@@ -56,11 +56,11 @@ Onar 把不同职责的模型分开管理：**对话模型**负责生成自然�
 
 `Llama-3.2-1B-Instruct-int4-cpu-genai`Llama 3.2 1B Instruct 的 ONNX Runtime GenAI 导出：INT4 量化，面向CPU 推理。
 
-引擎 ID`llama-onnx-genai`后端CPU / CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai)对话生成INT4### Llama 3.2 3B Instruct INT4 GenAI CPU
+引擎 ID`llama-onnx-genai`后端CPU / CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cpu-genai)对话生成INT4### Llama 3.2 3B Instruct INT4 GenAI CPU
 
 `Llama-3.2-3B-Instruct-int4-cpu-genai`Llama 3.2 3B Instruct 的 ONNX Runtime GenAI 导出：INT4 量化，面向CPU 推理。
 
-引擎 ID`llama-onnx-genai`后端CPU / CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai)对话生成INT4### DeepSeek-R1-Distill-Qwen 1.5B INT4 GenAI CPU
+引擎 ID`llama-onnx-genai`后端CPU / CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cpu-genai)对话生成INT4### DeepSeek-R1-Distill-Qwen 1.5B INT4 GenAI CPU
 
 `DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai`DeepSeek-R1-Distill-Qwen 1.5B 的 ONNX Runtime GenAI 导出：INT4 量化，面向CPU 推理。
 
@@ -132,19 +132,19 @@ Onar 把不同职责的模型分开管理：**对话模型**负责生成自然�
 
 `Llama-3.2-1B-Instruct-int4-cuda-genai`Llama 3.2 1B Instruct 的 ONNX Runtime GenAI 导出：INT4 量化，面向CUDA 后端。
 
-引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai)对话生成FP16### Llama 3.2 1B Instruct FP16 GenAI CUDA
+引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-int4-cuda-genai)对话生成FP16### Llama 3.2 1B Instruct FP16 GenAI CUDA
 
 `Llama-3.2-1B-Instruct-fp16-cuda-genai`Llama 3.2 1B Instruct 的 ONNX Runtime GenAI 导出：FP16 量化，面向CUDA 后端。
 
-引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai)对话生成INT4### Llama 3.2 3B Instruct INT4 GenAI CUDA
+引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/manyeyes/Llama-3.2-1B-Instruct-fp16-cuda-genai)对话生成INT4### Llama 3.2 3B Instruct INT4 GenAI CUDA
 
 `Llama-3.2-3B-Instruct-int4-cuda-genai`Llama 3.2 3B Instruct 的 ONNX Runtime GenAI 导出：INT4 量化，面向CUDA 后端。
 
-引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai)对话生成FP16### Llama 3.2 3B Instruct FP16 GenAI CUDA
+引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-int4-cuda-genai)对话生成FP16### Llama 3.2 3B Instruct FP16 GenAI CUDA
 
 `Llama-3.2-3B-Instruct-fp16-cuda-genai`Llama 3.2 3B Instruct 的 ONNX Runtime GenAI 导出：FP16 量化，面向CUDA 后端。
 
-引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai)对话生成FP16### DeepSeek-R1-Distill-Qwen 1.5B FP16 GenAI CUDA
+引擎 ID`llama-onnx-genai`后端CUDA文件清单6 个文件[阅读模型文档 ](/onar/models/llm/llama-3-2)[ModelScope ](https://modelscope.cn/models/manyeyes/Llama-3.2-3B-Instruct-fp16-cuda-genai)对话生成FP16### DeepSeek-R1-Distill-Qwen 1.5B FP16 GenAI CUDA
 
 `DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai`DeepSeek-R1-Distill-Qwen 1.5B 的 ONNX Runtime GenAI 导出：FP16 量化，面向CUDA 后端。
 

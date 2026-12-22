@@ -28,7 +28,7 @@ Onar.Desktop 是 Windows 优先的本地桌面应用。发布节奏与 ManySpeec
   </a>
 </div>
 
-> **关于 ModelScope 镜像**：ManySpeech 客户端习惯同时给出 GitHub 与 ModelScope 下载链接。Onar 的模型文件目前均托管在 ModelScope 的 `manyeyes` / `onnx-community` 命名空间；等桌面安装包正式发布后，发布说明可再补充对应镜像直链。在此之前，请勿把模型仓库链接当作客户端安装包链接。
+> **关于 ModelScope 镜像**：ManySpeech 客户端习惯同时给出 GitHub 与 ModelScope 下载链接。Onar 的模型文件目前均托管在 ModelScope 的 `manyeyes` 命名空间，模型仓库地址统一为 `https://modelscope.cn/models/manyeyes/{模型名}`；等桌面安装包正式发布后，发布说明可再补充对应镜像直链。在此之前，请勿把模型仓库链接当作客户端安装包链接。
 
 ## 系统要求
 
