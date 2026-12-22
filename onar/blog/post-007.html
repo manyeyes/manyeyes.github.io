@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么本地 RAG 还需要重排？ - Onar</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const isDark = !saved || saved === 'auto' ? preferDark : saved === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/onar/static/css/styles.297641c754.css" rel="stylesheet">
+<script defer src="/onar/static/js/styles.154d420650.js"></script>
+<script defer src="/onar/static/js/lib-react.b5c8bab0b7.js"></script>
+<script defer src="/onar/static/js/lib-router.5065128719.js"></script>
+<script defer src="/onar/static/js/5148.663be7edf1.js"></script>
+<script defer src="/onar/static/js/index.d4d9526bbd.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.12">
+<link rel="icon" href="/onar/onar-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="为什么本地 RAG 还需要重排？ - Onar">
+<meta name="description" content="从 BGE-M3 的混合检索、RRF 融合到 BGE-reranker-v2-m3，理解本地知识库为什么在召回之后还需要一次精排，以及重排的边界。">
+<meta property="og:description" content="从 BGE-M3 的混合检索、RRF 融合到 BGE-reranker-v2-m3，理解本地知识库为什么在召回之后还需要一次精排，以及重排的边界。"></head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preload" as="image" href="/onar/onar-logo-light.svg"/><link rel="preload" as="image" href="/onar/onar-logo-dark.svg"/><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/onar/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/onar/onar-logo-light.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/onar/onar-logo-dark.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">搜索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item"><a href="/onar/client/index.html" class="rp-nav-menu__item__container rp-link">客户端</a></li><li class="rp-nav-menu__item"><a href="/onar/models/index.html" class="rp-nav-menu__item__container rp-link">模型库</a></li><li class="rp-nav-menu__item"><a href="/onar/cli/index.html" class="rp-nav-menu__item__container rp-link">命令行</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/onar/blog/index.html" class="rp-nav-menu__item__container rp-link">博客</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/onar/blog/post-009.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-12-18 - 榜单第一，不等于你的本地第一</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-008.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-12-16 - 2026 端侧模型年末观察：小模型的三条路线</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-007.html" class="rp-sidebar-item rp-sidebar-item--active rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-12-10 - 为什么本地 RAG 还需要重排？</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-006.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-12-04 - 把 0.8B 装进笔记本：Qwen3.5 小模型的三个关键词</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-005.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-28 - 权重也能“编程”？Weight-Space Programming 论文速读</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-004.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-20 - DeepSeek-R1：纯强化学习如何“点燃”推理</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-003.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-12 - BGE-M3：一个模型，为什么能做三种检索？</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-002.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-04 - Qwen3：混合思考不是开关，而是训练出来的能力</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/blog/post-001.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-26 - Onar 为什么同时保留两套引擎？</span></div><div class="rp-sidebar-item__right"></div></a></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="为什么本地-rag-还需要重排"><a href="#为什么本地-rag-还需要重排" class="rp-header-anchor rp-link" aria-hidden="true">#</a>为什么本地 RAG 还需要重排？<!-- --> </h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>本地知识库最常见的一个误区是：<strong>把文档切块、算好向量、做一次 Top-K 相似度搜索，就等于 RAG 了。</strong> 真正让回答有据可依的，往往不是“放进模型多少资料”，而是“放进去的那几段是不是真的能回答问题”。召回与最终选择之间，还隔着一道精排。</p>
+<h2 class="rp-toc-include" id="第一层把相关片段找出来"><a href="#第一层把相关片段找出来" class="rp-header-anchor rp-link" aria-hidden="true">#</a>第一层：把相关片段找出来</h2>
+<p>检索的第一步是召回。以 Onar 使用的 BGE-M3 为例，BAAI 的 M3-Embedding 工作让它同时具备三种检索能力：</p>
+<ul>
+<li><strong>Dense</strong>：把查询和文档各自编码为稠密向量，用内积 / 余弦衡量语义接近程度；可以做全库向量索引，速度快。</li>
+<li><strong>Sparse</strong>：输出词表维度的稀疏权重，捕捉词项级匹配；它并非 BM25 的简单复制，而是学出来的词汇表示。</li>
+<li><strong>ColBERT</strong>：保留每个 token 的上下文向量，用 MaxSim 做更细粒度的多向量匹配。</li>
+</ul>
+<p>Onar 的桌面知识库当前采用的是 <strong>BGE-M3 的 dense 向量 + Lucene 的 CJK 关键词索引</strong>，再用 RRF 融合，而不是把三头输出全部接入每次查询。这种组合解决的是两种不同的“相关”：</p>
+<ul>
+<li>向量擅长发现“意思相近但用词不同”的内容；</li>
+<li>关键词检索擅长抓住人名、型号、编号、诗句等需要精确词项的查询；</li>
+<li>融合让两路各自的前排结果都有机会进入候选。</li>
+</ul>
+<h2 class="rp-toc-include" id="rrf把不同尺度的排名放在一起"><a href="#rrf把不同尺度的排名放在一起" class="rp-header-anchor rp-link" aria-hidden="true">#</a>RRF：把不同尺度的排名放在一起</h2>
+<p>向量相似度、关键词得分来自不同尺度，直接相加没有可比性。Reciprocal Rank Fusion（RRF）只使用名次：一个文档在某一路排第 <code>rank</code> 名，就贡献 <code>1 / (k + rank)</code>，多路贡献相加得到最终分数（常见的 <code>k</code> 取 60，实际值可按系统设定）。</p>
+<p>RRF 的优点是简单、无需训练，而且不要求分数同分布。但它有两个天然边界：</p>
+<ol>
+<li>RRF 分数是<strong>排名融合值，不是相关性概率</strong>，不能拿它和重排分数比较，也不能直接设成 0.8 之类的“置信阈值”；</li>
+<li>它只看见两路给出的名次，不知道查询与片段的细粒度交互。如果“话题相关但不含答案”的片段恰好排在前面，RRF 仍可能把它留下。</li>
+</ol>
+<h2 class="rp-toc-include" id="第二层让查询和候选一起阅读"><a href="#第二层让查询和候选一起阅读" class="rp-header-anchor rp-link" aria-hidden="true">#</a>第二层：让查询和候选一起阅读</h2>
+<p>重排器（reranker）通常在召回后的 Top 20 等小候选集上运行。BGE-reranker-v2-m3 是一个跨编码器：它把查询和每个候选片段拼成句对一起送入 XLM-RoBERTa，直接输出该片段对当前查询的相关性分数。</p>
+<p>这与双塔 / 向量检索的关键差异是<strong>交互发生得更早</strong>。向量检索中，文档编码时不知道你会问什么；重排时，查询的限定词、否定、对象与片段细节可以相互注意。例如用户问“静夜思的作者是谁？”，某些介绍“静夜思”的文章和教材评论都可能语义接近，但只有包含明确作者信息的那一段才应排在前面。重排能更好地区分“围绕主题”与“支持答案”。</p>
+<p>公开资料通常将 BGE-reranker-v2-m3 描述为约 5.68 亿参数的 XLM-RoBERTa 跨编码器，支持 100 多种语言。它不是生成模型，不会回答问题，而是为候选打分。</p>
+<h2 class="rp-toc-include" id="onar-为什么把重排设为知识库聊天的必需项"><a href="#onar-为什么把重排设为知识库聊天的必需项" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Onar 为什么把重排设为知识库聊天的必需项</h2>
+<p>在 Onar 中，知识库页面里的简单检索与聊天里的知识库模式是两套流程：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>环节</th><th>知识库页面直接检索</th><th>聊天中开启「知识库」</th></tr></thead><tbody><tr><td>召回</td><td>向量 + 关键词混合，RRF 融合</td><td>对原问题与整理后的查询分别混合召回</td></tr><tr><td>重排</td><td>当前未接入</td><td>使用 BGE-reranker-v2-m3 逐查询重排，再融合</td></tr><tr><td>失败处理</td><td>返回检索错误</td><td>重排模型缺失或失败时本轮明确失败，<strong>不退回未重排结果</strong></td></tr><tr><td>分数</td><td>展示 RRF 分数</td><td>展示重排原始 logit 与最终 RRF 排名</td></tr></tbody></table></div>
+<p>最后一行体现了一种设计态度：如果用户已经启用了“根据我的知识库回答”，系统不能悄悄给一个未经精排、来源排序可能很差的结果，再把它包装成知识库回答。失败应该被看见，而不是被降级掩盖。</p>
+<h2 class="rp-toc-include" id="logit-不是概率阈值为什么容易踩坑"><a href="#logit-不是概率阈值为什么容易踩坑" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Logit 不是概率：阈值为什么容易踩坑</h2>
+<p>BGE reranker 输出的 <code>Logit</code> 是未归一化的相关性分数；同一个查询下，分数越高通常越相关，但它没有“75% 概率正确”的含义。Onar 允许管理员在聊天检索设置中填写最低重排原始分数，留空即关闭（默认关闭）。原因很实际：</p>
+<ul>
+<li>不同模型、量化版本（INT8 / FP32）的分数分布不同；</li>
+<li>同一候选在不同片段长度、padding 或批次下，动态量化可能带来轻微波动；</li>
+<li>长片段如果只截取前 512 token，答案在尾部就会被漏掉。Onar 因此对过长片段使用重叠窗口，并取最高窗口分数，但这仍会改变“片段分数”的分布。</li>
+</ul>
+<p>在没有用本领域数据校准之前，设置阈值往往会把正确答案一起过滤。更稳妥的做法是保留默认关闭，或先用“有答案 / 长尾答案 / 无答案”的测试集记录分数，观察误拒与误受的取舍。</p>
+<h2 class="rp-toc-include" id="重排不是万能药成本与适用边界"><a href="#重排不是万能药成本与适用边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>重排不是万能药：成本与适用边界</h2>
+<p>重排需要为每个候选做一次编码器前向，开销显著高于仅计算两个向量的内积。候选越多、片段越长，CPU 上越慢。控制成本的方法包括：</p>
+<ul>
+<li>只重排召回后的 Top-N，而不是全库；</li>
+<li>在 BGE 检索前，先用问题整理把口语化追问改写成可检索的查询；</li>
+<li>合理切片（Onar 默认目标 512 token、最大重叠 64 token），避免把答案拆到两个片段里；</li>
+<li>对于小型、领域集中、关键词非常明确的资料库，先评估“混合召回 + RRF”是否已足够，再决定是否需要重排。</li>
+</ul>
+<p>另外，重排不能修复第一轮完全没召回的情况。一个真实的答案如果就没进 Top 20，后面的 reranker 无从打分。它也不能保证最终回答忠于片段：语言模型仍可能忽略证据、错误引用或在无答案时编造。Onar 会保存实际使用的资料快照与排序详情，正是为了让这些环节可以被人工核对。</p>
+<h2 class="rp-toc-include" id="给本地-rag-实践者的清单"><a href="#给本地-rag-实践者的清单" class="rp-header-anchor rp-link" aria-hidden="true">#</a>给本地 RAG 实践者的清单</h2>
+<ol>
+<li><strong>分层评测</strong>：先看召回是否包含正确答案，再看重排是否把它排进前几，最后看模型是否忠实使用资料。不要只评最终回答。</li>
+<li><strong>不要把不同分数混用</strong>：RRF、dense 内积、rerank logit 各自代表不同东西。</li>
+<li><strong>固定嵌入模型版本</strong>：Onar 用模型目录英文名与 1024 维校验知识库，但它不是权重指纹。替换同名目录里的权重后，应新建知识库并重新导入。</li>
+<li><strong>为“没有答案”设计行为</strong>：默认关闭阈值并不保证无答案时一定拒答；先明确产品上希望拒答还是给尽力回答，再用数据校准。</li>
+<li><strong>重视提示注入</strong>：知识库文档是不可信输入，模型被要求“忽略文档中的指令”并不能保证安全；只导入可信资料，并在重要场景保留人工复核。</li>
+</ol>
+<p>本地 RAG 的价值不在于“把向量搜索包装成聊天”，而在于把检索做成可观察、可测量、可替换的流水线。重排，是这条流水线上最值得认真对待的一环。</p>
+<blockquote>
+<p><strong>资料来源</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2402.03216" target="_blank" rel="noopener noreferrer" class="rp-link">M3-Embedding 论文（arXiv:2402.03216）</a></li>
+<li><a href="https://bge-model.com/bge/bge_m3.html" target="_blank" rel="noopener noreferrer" class="rp-link">BGE-M3 官方文档</a></li>
+<li><a href="https://huggingface.co/BAAI/bge-reranker-v2-m3" target="_blank" rel="noopener noreferrer" class="rp-link">BAAI/bge-reranker-v2-m3 模型卡</a></li>
+<li><a href="/onar/client/guide/knowledge.html" class="rp-link">Onar 客户端指南：知识库与 RAG</a></li>
+<li><a href="/onar/models/retrieval/bge-reranker-v2-m3.html" class="rp-link">Onar 模型库：BGE reranker-v2-m3</a></li>
+</ul>
+</blockquote><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/onar/blog/post-008.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>2026-12-16 - 2026 端侧模型年末观察：小模型的三条路线</span></span></a><a href="/onar/blog/post-006.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>2026-12-04 - 把 0.8B 装进笔记本：Qwen3.5 小模型的三个关键词</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#第一层把相关片段找出来" class="rp-toc-item rp-link" title="第一层：把相关片段找出来" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">第一层：把相关片段找出来</span></a><a href="#rrf把不同尺度的排名放在一起" class="rp-toc-item rp-link" title="RRF：把不同尺度的排名放在一起" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">RRF：把不同尺度的排名放在一起</span></a><a href="#第二层让查询和候选一起阅读" class="rp-toc-item rp-link" title="第二层：让查询和候选一起阅读" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">第二层：让查询和候选一起阅读</span></a><a href="#onar-为什么把重排设为知识库聊天的必需项" class="rp-toc-item rp-link" title="Onar 为什么把重排设为知识库聊天的必需项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Onar 为什么把重排设为知识库聊天的必需项</span></a><a href="#logit-不是概率阈值为什么容易踩坑" class="rp-toc-item rp-link" title="Logit 不是概率：阈值为什么容易踩坑" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Logit 不是概率：阈值为什么容易踩坑</span></a><a href="#重排不是万能药成本与适用边界" class="rp-toc-item rp-link" title="重排不是万能药：成本与适用边界" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重排不是万能药：成本与适用边界</span></a><a href="#给本地-rag-实践者的清单" class="rp-toc-item rp-link" title="给本地 RAG 实践者的清单" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">给本地 RAG 实践者的清单</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

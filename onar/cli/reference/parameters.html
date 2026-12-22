@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参数完整参考 - Onar</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const isDark = !saved || saved === 'auto' ? preferDark : saved === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/onar/static/css/styles.297641c754.css" rel="stylesheet">
+<script defer src="/onar/static/js/styles.154d420650.js"></script>
+<script defer src="/onar/static/js/lib-react.b5c8bab0b7.js"></script>
+<script defer src="/onar/static/js/lib-router.5065128719.js"></script>
+<script defer src="/onar/static/js/5148.663be7edf1.js"></script>
+<script defer src="/onar/static/js/index.d4d9526bbd.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.12">
+<link rel="icon" href="/onar/onar-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="参数完整参考 - Onar">
+<meta name="description" content="Onar.Cli 0.4.0 全部命令行选项、默认值、取值范围、互斥关系与场景继承规则。">
+<meta property="og:description" content="Onar.Cli 0.4.0 全部命令行选项、默认值、取值范围、互斥关系与场景继承规则。"></head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preload" as="image" href="/onar/onar-logo-light.svg"/><link rel="preload" as="image" href="/onar/onar-logo-dark.svg"/><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/onar/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/onar/onar-logo-light.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/onar/onar-logo-dark.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">搜索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item"><a href="/onar/client/index.html" class="rp-nav-menu__item__container rp-link">客户端</a></li><li class="rp-nav-menu__item"><a href="/onar/models/index.html" class="rp-nav-menu__item__container rp-link">模型库</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/onar/cli/index.html" class="rp-nav-menu__item__container rp-link">命令行</a></li><li class="rp-nav-menu__item"><a href="/onar/blog/index.html" class="rp-nav-menu__item__container rp-link">博客</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/onar/cli/index.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">命令行概览</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/cli/getting-started/index.html" class="rp-sidebar-item rp-sidebar-group rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">开始使用</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></a><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/cli/getting-started/quickstart.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">第一次问答</span></div><div class="rp-sidebar-item__right"></div></a></div></div><div class="rp-sidebar-item rp-sidebar-group" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">使用指南</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/cli/usage/generation.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">生成控制、日志与线程</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/cli/usage/recipes.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">命令实例与脚本配方</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/cli/usage/scenes.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">场景与思考模式</span></div><div class="rp-sidebar-item__right"></div></a></div></div><div class="rp-sidebar-item rp-sidebar-group" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">参考资料</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/cli/reference/integration.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">在 C# 中集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/cli/reference/parameters.html" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">参数完整参考</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="参数完整参考"><a href="#参数完整参考" class="rp-header-anchor rp-link" aria-hidden="true">#</a>参数完整参考<!-- --> </h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>命令行基本形式：</p>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>Onar.Cli &lt;question&gt; [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<ul>
+<li><code>&lt;question&gt;</code> 是必需的单个位置参数，内容不能为空；命令中省略 <code>Onar.Cli</code> 部分并不代表参数可省略。</li>
+<li>实际选项随版本可能变化，最终以 <code>Onar.Cli --help</code> 为准。本文对应源码版本 <code>0.4.0</code>。</li>
+<li><strong>显式给出的选项覆盖所选场景的预设；未给出的继续继承场景默认值</strong>，而不是一律使用通用 <code>GenerationConfig</code> 构造默认。</li>
+</ul>
+<h2 class="rp-toc-include" id="输入模型与运行"><a href="#输入模型与运行" class="rp-header-anchor rp-link" aria-hidden="true">#</a>输入、模型与运行</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>选项</th><th>默认值</th><th>说明 / 约束</th></tr></thead><tbody><tr><td><code>&lt;question&gt;</code></td><td>必需</td><td>用户问题或提示词；非空</td></tr><tr><td><code>--model-path &lt;dir&gt;</code></td><td><code>QWEN_MODEL_PATH</code> → 程序基目录 <code>models\Qwen3-0.6b-int8-onnx</code></td><td>模型目录，不是单个文件；CLI 不下载模型</td></tr><tr><td><code>--engine &lt;id&gt;</code></td><td><code>qwen3-onnx</code></td><td>推理引擎注册 ID；可选 <code>qwen3-onnx-genai</code>、<code>qwen3_5-onnx-genai</code>、<code>llama-onnx-genai</code>、<code>phi-onnx-genai</code>、<code>deepseek-onnx-genai</code>、<code>gemma-onnx-genai</code> 等，需模型与引擎匹配；未知引擎失败</td></tr><tr><td><code>--scene &lt;name&gt;</code></td><td>自动检测</td><td><code>fast_qa</code> / <code>deep</code> / <code>roleplay</code> / <code>precise</code> / <code>chitchat</code>；不区分大小写</td></tr><tr><td><code>--think-mode &lt;mode&gt;</code></td><td><code>auto</code></td><td><code>auto</code> 使用场景的 <code>ThinkMode</code>；<code>on</code> / <code>off</code> 覆盖</td></tr><tr><td><code>--system-prompt &lt;text&gt;</code></td><td>使用场景值；CLI 最终至少为 <code>You are a helpful assistant.</code></td><td>覆盖本次请求的 system prompt</td></tr><tr><td><code>--intra-op-threads &lt;n&gt;</code></td><td>逻辑 CPU 数的一半（至少 1）</td><td>算子内部线程，必须 &gt; 0</td></tr><tr><td><code>--inter-op-threads &lt;n&gt;</code></td><td><code>1</code></td><td>算子间线程，必须 &gt; 0</td></tr><tr><td><code>--help</code>、<code>-h</code>、<code>-?</code></td><td>—</td><td>显示帮助并退出，退出码 0</td></tr><tr><td><code>--version</code></td><td>—</td><td>显示程序版本并退出，退出码 0</td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="生成长度与采样"><a href="#生成长度与采样" class="rp-header-anchor rp-link" aria-hidden="true">#</a>生成长度与采样</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>选项</th><th>场景默认（通用默认）</th><th>说明 / 约束</th></tr></thead><tbody><tr><td><code>--max-new-tokens &lt;n&gt;</code></td><td>随场景（通用 256）</td><td>本次最多生成 token 数；必须 &gt; 0</td></tr><tr><td><code>--thinking-budget &lt;n&gt;</code></td><td>随场景（通用 256）</td><td>思考预算步数；必须 ≥ 0，0 表示不按预算强制结束</td></tr><tr><td><code>--temperature &lt;x&gt;</code></td><td>随场景（通用 0.6）</td><td>采样温度；有限数且 ≥ 0，0 不缩放 logits</td></tr><tr><td><code>--top-p &lt;x&gt;</code></td><td>随场景（通用 0.95）</td><td>nucleus 概率阈值；有限数且 (0, 1]</td></tr><tr><td><code>--top-k &lt;n&gt;</code></td><td>随场景（通用 20）</td><td>保留概率最高的 K 个候选；≥ 0，0 关闭 Top-K</td></tr><tr><td><code>--repetition-penalty &lt;x&gt;</code></td><td>随场景（通用 1.1）</td><td>对已生成 token 的惩罚；有限数且 &gt; 0</td></tr><tr><td><code>--sample</code> / <code>--no-sample</code></td><td>随场景（通用开启）</td><td>开启采样或贪心解码；两项互斥</td></tr><tr><td><code>--stream</code> / <code>--no-stream</code></td><td>随场景（通用开启）</td><td>流式写 stdout，或生成完成后输出；两项互斥</td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="思考显示与历史策略"><a href="#思考显示与历史策略" class="rp-header-anchor rp-link" aria-hidden="true">#</a>思考显示与历史策略</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>选项</th><th>场景 / 通用默认</th><th>说明</th></tr></thead><tbody><tr><td><code>--show-thinking</code> / <code>--hide-thinking</code></td><td>开启</td><td>显示或过滤思考区段；两项互斥。只影响输出显示，不改变思考行为</td></tr><tr><td><code>--multi-turn</code> / <code>--single-turn</code></td><td>随场景（通用开启）</td><td>启用 / 关闭会话历史；两项互斥</td></tr><tr><td><code>--max-turns &lt;n&gt;</code></td><td>随场景（通用 3）</td><td>历史保留的最大问答轮数；≥ 0</td></tr><tr><td><code>--max-history-chars &lt;n&gt;</code></td><td>随场景（通用 400）</td><td>每条 assistant 历史答案的字符截断上限；≥ 0。0 会把非空答案截为 <code>...</code></td></tr><tr><td><code>--max-history-tokens &lt;n&gt;</code></td><td>随场景（通用 800）</td><td>历史 token 上限，超过时丢弃最旧轮次；≥ 0</td></tr><tr><td><code>--strip-thinking-in-history</code> / <code>--keep-thinking-in-history</code></td><td>移除开启</td><td>存历史前移除或保留思考区段；两项互斥</td></tr><tr><td><code>--sanitize-history</code> / <code>--no-sanitize-history</code></td><td>清理开启</td><td>清理 roleplay 括号片段或关闭；两项互斥</td></tr><tr><td><code>--reset-on-fact-question</code> / <code>--no-reset-on-fact-question</code></td><td>随场景（通用开启）</td><td>判定独立事实问题时是否清理历史；两项互斥</td></tr></tbody></table></div>
+<blockquote>
+<p><code>Onar.Cli</code> 每次只处理一个请求。历史选项绑定到共享 <code>GenerationConfig</code>，便于行为一致与后续扩展；不要期待跨进程保留会话。</p>
+</blockquote>
+<h2 class="rp-toc-include" id="重复与循环保护"><a href="#重复与循环保护" class="rp-header-anchor rp-link" aria-hidden="true">#</a>重复与循环保护</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>选项</th><th>场景 / 通用默认</th><th>说明</th></tr></thead><tbody><tr><td><code>--repetition-check</code> / <code>--no-repetition-check</code></td><td>开启</td><td>拦截与近期回答高度相似的整段输出；两项互斥</td></tr><tr><td><code>--repetition-threshold &lt;x&gt;</code></td><td><code>0.9</code></td><td>相似度阈值；有限数且位于 [0, 1]</td></tr><tr><td><code>--loop-detection</code> / <code>--no-loop-detection</code></td><td>开启</td><td>token 序列循环时提前停止；两项互斥</td></tr><tr><td><code>--loop-check-window &lt;n&gt;</code></td><td><code>20</code></td><td>检查最近多少个生成 token；必须 &gt; 0</td></tr><tr><td><code>--loop-repeat-threshold &lt;n&gt;</code></td><td><code>4</code></td><td>重复模式触发停止的重复次数；必须 &gt; 0</td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="日志"><a href="#日志" class="rp-header-anchor rp-link" aria-hidden="true">#</a>日志</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>选项</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>--log-level &lt;level&gt;</code></td><td><code>information</code></td><td><code>trace</code> / <code>debug</code> / <code>information</code> / <code>warning</code> / <code>error</code> / <code>none</code></td></tr><tr><td><code>--log-file &lt;path&gt;</code></td><td>不写文件</td><td>追加 JSON Lines 日志，父目录不存在时会尝试创建；包含 UTC 时间、等级、类别、事件 ID、消息与异常文本</td></tr></tbody></table></div>
+<p>日志始终写 stderr；回答写 stdout。日志可能包含模型路径或异常堆栈，分享前请检查。</p>
+<h2 class="rp-toc-include" id="指定场景时的实际默认值"><a href="#指定场景时的实际默认值" class="rp-header-anchor rp-link" aria-hidden="true">#</a>指定场景时的实际默认值</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>场景</th><th>Think</th><th style="text-align:right">预算</th><th>多轮</th><th style="text-align:right">最大新 token</th><th style="text-align:right">温度</th><th style="text-align:right">Top-P</th><th style="text-align:right">Top-K</th><th style="text-align:right">重复惩罚</th><th>采样</th><th style="text-align:right">历史轮数</th><th style="text-align:right">历史字符</th><th style="text-align:right">历史 token</th></tr></thead><tbody><tr><td><code>fast_qa</code></td><td>关</td><td style="text-align:right">0</td><td>关</td><td style="text-align:right">192</td><td style="text-align:right">0.20</td><td style="text-align:right">0.90</td><td style="text-align:right">20</td><td style="text-align:right">1.05</td><td>开</td><td style="text-align:right">3</td><td style="text-align:right">400</td><td style="text-align:right">800</td></tr><tr><td><code>deep</code></td><td>开</td><td style="text-align:right">384</td><td>关</td><td style="text-align:right">768</td><td style="text-align:right">0.40</td><td style="text-align:right">0.95</td><td style="text-align:right">20</td><td style="text-align:right">1.05</td><td>开</td><td style="text-align:right">3</td><td style="text-align:right">400</td><td style="text-align:right">800</td></tr><tr><td><code>roleplay</code></td><td>开</td><td style="text-align:right">256</td><td>开</td><td style="text-align:right">384</td><td style="text-align:right">0.70</td><td style="text-align:right">0.95</td><td style="text-align:right">40</td><td style="text-align:right">1.10</td><td>开</td><td style="text-align:right">5</td><td style="text-align:right">600</td><td style="text-align:right">1536</td></tr><tr><td><code>precise</code></td><td>关</td><td style="text-align:right">0</td><td>关</td><td style="text-align:right">512</td><td style="text-align:right">0.15</td><td style="text-align:right">0.90</td><td style="text-align:right">10</td><td style="text-align:right">1.00</td><td><strong>关</strong></td><td style="text-align:right">3</td><td style="text-align:right">400</td><td style="text-align:right">800</td></tr><tr><td><code>chitchat</code></td><td>开</td><td style="text-align:right">192</td><td>开</td><td style="text-align:right">256</td><td style="text-align:right">0.60</td><td style="text-align:right">0.95</td><td style="text-align:right">20</td><td style="text-align:right">1.05</td><td>开</td><td style="text-align:right">3</td><td style="text-align:right">400</td><td style="text-align:right">1024</td></tr></tbody></table></div>
+<p>通用构造默认值还包括：<code>ShowThinking=true</code>、<code>StripThinkingInHistory=true</code>、<code>SanitizeHistory=true</code>、<code>ResetOnFactQuestion=true</code>、<code>EnableRepetitionCheck=true</code>、<code>RepetitionThreshold=0.9</code>、<code>EnableLoopDetection=true</code>、<code>LoopCheckWindow=20</code>、<code>LoopRepeatThreshold=4</code>。场景可覆盖这些字段，例如 <code>fast_qa</code> / <code>deep</code> / <code>roleplay</code> / <code>precise</code> 预设将 <code>ResetOnFactQuestion</code> 置为 <code>false</code>。</p>
+<h2 class="rp-toc-include" id="校验与错误"><a href="#校验与错误" class="rp-header-anchor rp-link" aria-hidden="true">#</a>校验与错误</h2>
+<ul>
+<li>互斥对同时给出会得到解析 / 校验错误：<code>multi-turn</code>、<code>stream</code>、<code>sample</code>、<code>show-thinking</code>、<code>strip-thinking-in-history</code>、<code>sanitize-history</code>、<code>reset-on-fact-question</code>、<code>repetition-check</code>、<code>loop-detection</code> 的每一对正反开关。</li>
+<li>非有限或越界的 <code>temperature</code>、<code>top-p</code>、<code>repetition-penalty</code>、<code>repetition-threshold</code>，以及非正的长度 / 线程值都会被拒绝。</li>
+<li>退出码：<code>0</code> 成功或帮助 / 版本；<code>1</code> 命令行解析、模型文件缺失或推理运行错误；<code>2</code> 生成配置无效或所选引擎未注册。</li>
+</ul>
+<p>延伸阅读：<a href="/onar/cli/usage/generation.html" class="rp-link">生成控制与日志</a> · <a href="/onar/cli/usage/recipes.html" class="rp-link">命令实例与脚本</a> · <a href="https://github.com/onar-ai/onar/blob/master/Onar.Inference/Configurations.cs" target="_blank" rel="noopener noreferrer" class="rp-link">从源码核对场景配置</a>。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/onar/cli/reference/integration.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>在 C# 中集成</span></span></a><div class="rp-prev-next-page__placeholder"></div></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#输入模型与运行" class="rp-toc-item rp-link" title="输入、模型与运行" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">输入、模型与运行</span></a><a href="#生成长度与采样" class="rp-toc-item rp-link" title="生成长度与采样" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">生成长度与采样</span></a><a href="#思考显示与历史策略" class="rp-toc-item rp-link" title="思考显示与历史策略" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">思考显示与历史策略</span></a><a href="#重复与循环保护" class="rp-toc-item rp-link" title="重复与循环保护" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重复与循环保护</span></a><a href="#日志" class="rp-toc-item rp-link" title="日志" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">日志</span></a><a href="#指定场景时的实际默认值" class="rp-toc-item rp-link" title="指定场景时的实际默认值" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">指定场景时的实际默认值</span></a><a href="#校验与错误" class="rp-toc-item rp-link" title="校验与错误" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">校验与错误</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

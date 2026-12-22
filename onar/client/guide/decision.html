@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>决策与抽取 - Onar</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const isDark = !saved || saved === 'auto' ? preferDark : saved === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/onar/static/css/styles.297641c754.css" rel="stylesheet">
+<script defer src="/onar/static/js/styles.154d420650.js"></script>
+<script defer src="/onar/static/js/lib-react.b5c8bab0b7.js"></script>
+<script defer src="/onar/static/js/lib-router.5065128719.js"></script>
+<script defer src="/onar/static/js/5148.663be7edf1.js"></script>
+<script defer src="/onar/static/js/index.d4d9526bbd.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.12">
+<link rel="icon" href="/onar/onar-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="决策与抽取 - Onar">
+<meta name="description" content="Onar.Desktop 的结构化决策与信息抽取研究预览：候选概率、实体区间、操作步骤、导出与限制。">
+<meta property="og:description" content="Onar.Desktop 的结构化决策与信息抽取研究预览：候选概率、实体区间、操作步骤、导出与限制。"></head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preload" as="image" href="/onar/onar-logo-light.svg"/><link rel="preload" as="image" href="/onar/onar-logo-dark.svg"/><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/onar/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/onar/onar-logo-light.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/onar/onar-logo-dark.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">搜索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/onar/client/index.html" class="rp-nav-menu__item__container rp-link">客户端</a></li><li class="rp-nav-menu__item"><a href="/onar/models/index.html" class="rp-nav-menu__item__container rp-link">模型库</a></li><li class="rp-nav-menu__item"><a href="/onar/cli/index.html" class="rp-nav-menu__item__container rp-link">命令行</a></li><li class="rp-nav-menu__item"><a href="/onar/blog/index.html" class="rp-nav-menu__item__container rp-link">博客</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/onar/client/index.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">客户端概览</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/client/download.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">下载与安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/client/guide/index.html" class="rp-sidebar-item rp-sidebar-group rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">使用指南</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></a><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/client/guide/accounts.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">账户、数据与安全</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/client/guide/chat.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">聊天与生成控制</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/client/guide/decision.html" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">决策与抽取</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/client/guide/faq.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题与排障</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/client/guide/knowledge.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">知识库与 RAG</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/client/guide/models.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模型管理</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="决策与抽取"><a href="#决策与抽取" class="rp-header-anchor rp-link" aria-hidden="true">#</a>决策与抽取<!-- --> </h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>「决策与抽取」是 Onar.Desktop 中独立于聊天的结构化任务页面。它不生成一段自然语言，而是让专用模型在一次前向中给出<strong>候选概率</strong>或<strong>带区间的实体</strong>，适合分类、分流、路由与信息抽取等需要可计算输出的任务。</p>
+<blockquote>
+<p><strong>研究预览，暂不能直接下载</strong>：仓库内置的 <code>chinese-decision-unified-0.8b-int8-cpu-genai</code> 与 <code>chinese-decision-unified-0.8b-int4-cuda-genai</code> 条目地址仍是占位符，截至当前版本不能通过「模型管理」安装。需要具备匹配的 ONNX 导出、头文件与校准文件后才能尝试该页面；普通用户可先收藏本文，待正式发布后再使用。决策模型不参与聊天。</p>
+</blockquote>
+<h2 class="rp-toc-include" id="模型由哪些部分组成"><a href="#模型由哪些部分组成" class="rp-header-anchor rp-link" aria-hidden="true">#</a>模型由哪些部分组成</h2>
+<p>决策模型基于 Qwen3.5 骨干做结构化适配，导出为 ONNX Runtime GenAI。除了常规 GenAI 文件，还必须包含原始检查点配套的以下文件，<strong>不得混用其他检查点的校准文件或跨度头</strong>：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>decision_config.json</code></td><td>温度、跨度头校准与回显设置</td></tr><tr><td><code>span_head_meta.json</code></td><td>跨度头元数据</td></tr><tr><td><code>span_mlp.onnx</code> + <code>.onnx.data</code></td><td>实体跨度评分头</td></tr><tr><td><code>type_mlp.onnx</code> + <code>.onnx.data</code></td><td>实体类型评分头</td></tr><tr><td><code>width_lookup.onnx</code> + <code>.onnx.data</code></td><td>宽度查表头</td></tr><tr><td><code>none_head.onnx</code> + <code>.onnx.data</code></td><td>“无实体”判定头</td></tr><tr><td><code>model.onnx</code> + <code>model.onnx.data</code></td><td>带 <code>hidden_states</code> 输出的骨干图及其外部数据</td></tr></tbody></table></div>
+<p>CUDA 导出使用 CUDA 13 对应的运行时，需要 <code>InferenceBackend=Gpu</code>、<code>CudaVersion=13</code> 的 GPU 构建。CPU 条目则面向 CPU 构建。骨干输出的 logits 随输入长度增长会占用较多显存；默认上下文限制为 4096 token，抽取也遵循参考处理器的 4096 token 输入上限，显存不足时应缩短输入。</p>
+<h2 class="rp-toc-include" id="执行决策"><a href="#执行决策" class="rp-header-anchor rp-link" aria-hidden="true">#</a>执行决策</h2>
+<ol>
+<li>
+<p>进入「决策与抽取」页面，使用顶部的 pill 标签切换到 <strong>决策</strong> 任务。</p>
+</li>
+<li>
+<p>在左侧填写上下文与问题，例如“屏幕损坏，应由哪个部门处理？”。</p>
+</li>
+<li>
+<p>每行填写一个候选项，格式为 <code>名称 | 描述</code>，需要 <strong>2–26 个</strong>候选，例如：</p>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>技术 | 技术咨询与使用问题</span></span>
+<span class="line"><span>售后 | 售后维修与退换货</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</li>
+<li>
+<p>点击「执行决策」。执行期间会显示弹出层进度与阶段日志，并可在按钮旁取消请求。</p>
+</li>
+<li>
+<p>右侧结果展示模型温度校准后在<strong>当前候选集合内归一化</strong>的概率。概率只表示模型在该候选集中的相对倾向，不是正确性保证。</p>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="执行抽取"><a href="#执行抽取" class="rp-header-anchor rp-link" aria-hidden="true">#</a>执行抽取</h2>
+<ol>
+<li>
+<p>切换到 <strong>抽取</strong> 任务，在左侧输入待分析文本。</p>
+</li>
+<li>
+<p>每行填写一个实体类型，格式为 <code>类型 | 描述</code>，例如：</p>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>人名 | 人物姓名</span></span>
+<span class="line"><span>地点 | 地理位置</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</li>
+<li>
+<p>可设置 0–1 之间的概率阈值，然后点击「执行抽取」。</p>
+</li>
+<li>
+<p>结果区域以文本高亮展示命中实体、类型、起止区间与校准概率。<strong>位置采用 .NET 字符串的 UTF-16 索引，区间为左闭右开</strong>；如果需要把结果映射回其他语言的字符索引，请先转换编码单位。</p>
+</li>
+<li>
+<p>置信度相近的候选会按规则消除重叠；阈值、类型描述与训练分布会明显影响结果。</p>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="复制导出与运行状态"><a href="#复制导出与运行状态" class="rp-header-anchor rp-link" aria-hidden="true">#</a>复制、导出与运行状态</h2>
+<ul>
+<li>决策结果与抽取结果都提供「复制结果」和「导出结果」。</li>
+<li>复制会把包含模型、时间、输入、候选概率或实体表格的 Markdown 写入剪贴板；导出通过系统保存对话框写入 <code>.md</code> 或 <code>.txt</code>。</li>
+<li>默认导出文件名为带时间戳的 <code>decision-result-*.md</code> 或 <code>extraction-result-*.md</code>。</li>
+<li>阶段日志记录模型加载、前向与评分过程。取消请求会在当前不可中断的原生推理阶段结束后生效。</li>
+<li>页面支持「填入示例」与「清空当前任务」。任务<strong>不会保存到聊天历史</strong>；导出文件由你自行保管，可能包含输入中的敏感信息。</li>
+<li>这些任务使用独立引擎，不能调用聊天的 <code>Generate</code> 操作，也不会出现在聊天模型选择器中。</li>
+</ul>
+<h2 class="rp-toc-include" id="上游研究资料"><a href="#上游研究资料" class="rp-header-anchor rp-link" aria-hidden="true">#</a>上游研究资料</h2>
+<p>社区公开的 <code>chinese-decision-unified</code> 模型系列可用于理解“单次前向、概率读出”的思路，但上游训练权重或 Hugging Face 仓库<strong>不是</strong> Onar 可直接加载的成品包；必须使用与当前引擎契约匹配的 ONNX 导出、校准参数与四个头文件。模型能力与文件定义以 Onar 仓库的<a href="/onar/models/decision/decision-unified.html" class="rp-link">决策模型文档</a>和发布说明为准。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/onar/client/guide/chat.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>聊天与生成控制</span></span></a><a href="/onar/client/guide/faq.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>常见问题与排障</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#模型由哪些部分组成" class="rp-toc-item rp-link" title="模型由哪些部分组成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">模型由哪些部分组成</span></a><a href="#执行决策" class="rp-toc-item rp-link" title="执行决策" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">执行决策</span></a><a href="#执行抽取" class="rp-toc-item rp-link" title="执行抽取" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">执行抽取</span></a><a href="#复制导出与运行状态" class="rp-toc-item rp-link" title="复制、导出与运行状态" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">复制、导出与运行状态</span></a><a href="#上游研究资料" class="rp-toc-item rp-link" title="上游研究资料" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">上游研究资料</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

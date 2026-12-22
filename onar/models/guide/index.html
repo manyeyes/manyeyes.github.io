@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型选型指南 - Onar</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const isDark = !saved || saved === 'auto' ? preferDark : saved === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/onar/static/css/styles.297641c754.css" rel="stylesheet">
+<script defer src="/onar/static/js/styles.154d420650.js"></script>
+<script defer src="/onar/static/js/lib-react.b5c8bab0b7.js"></script>
+<script defer src="/onar/static/js/lib-router.5065128719.js"></script>
+<script defer src="/onar/static/js/5148.663be7edf1.js"></script>
+<script defer src="/onar/static/js/index.d4d9526bbd.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.12">
+<link rel="icon" href="/onar/onar-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="模型选型指南 - Onar">
+<meta name="description" content="根据任务、参数规模、量化方式、引擎与硬件后端，在 Onar 的内置模型目录中做选择。">
+<meta property="og:description" content="根据任务、参数规模、量化方式、引擎与硬件后端，在 Onar 的内置模型目录中做选择。"></head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preload" as="image" href="/onar/onar-logo-light.svg"/><link rel="preload" as="image" href="/onar/onar-logo-dark.svg"/><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/onar/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/onar/onar-logo-light.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/onar/onar-logo-dark.svg" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">搜索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item"><a href="/onar/client/index.html" class="rp-nav-menu__item__container rp-link">客户端</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/onar/models/index.html" class="rp-nav-menu__item__container rp-link">模型库</a></li><li class="rp-nav-menu__item"><a href="/onar/cli/index.html" class="rp-nav-menu__item__container rp-link">命令行</a></li><li class="rp-nav-menu__item"><a href="/onar/blog/index.html" class="rp-nav-menu__item__container rp-link">博客</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/onar-ai/onar" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/onar/models/index.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">模型库总览</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/guide/index.html" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-group rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">选型指南</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></a><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"></div></div><div class="rp-sidebar-item rp-sidebar-group" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">对话生成模型</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/models/llm/qwen3.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Qwen3</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/llm/qwen3-5.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Qwen3.5</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/llm/qwen2-5.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Qwen2.5</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/llm/unee.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Unee 0.8B</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/llm/llama-3-2.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Llama 3.2</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/llm/deepseek-r1.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">DeepSeek-R1-Distill</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/llm/phi-4.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Phi-4-mini</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/llm/gemma-3.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Gemma 3</span></div><div class="rp-sidebar-item__right"></div></a></div></div><div class="rp-sidebar-item rp-sidebar-group" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">检索与重排</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/models/retrieval/bge-m3.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">BGE-M3 嵌入</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/retrieval/bge-reranker-v2-m3.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">BGE reranker-v2-m3</span></div><div class="rp-sidebar-item__right"></div></a></div></div><div class="rp-sidebar-item rp-sidebar-group" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">结构化决策</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/models/decision/decision-unified.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Chinese Decision Unified</span></div><div class="rp-sidebar-item__right"></div></a></div></div><div class="rp-sidebar-item rp-sidebar-group" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">部署与兼容</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/onar/models/deployment/backends.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">量化与后端</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/deployment/model-directory.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模型目录与校验</span></div><div class="rp-sidebar-item__right"></div></a><a href="/onar/models/deployment/troubleshooting.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">加载排障</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="模型选型指南"><a href="#模型选型指南" class="rp-header-anchor rp-link" aria-hidden="true">#</a>模型选型指南<!-- --> </h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>Onar 内置目录里的模型不是彼此替代关系，而是各自承担不同任务。最有效的选型顺序是：<strong>先决定任务 → 再确定引擎与格式 → 最后按硬件和体验挑规模与量化</strong>，不要先被“参数量最大”或“榜上最高”吸引。</p>
+<h2 class="rp-toc-include" id="一分钟决策表"><a href="#一分钟决策表" class="rp-header-anchor rp-link" aria-hidden="true">#</a>一分钟决策表</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>任务</th><th>推荐起点</th><th>想要更强时考虑</th><th>不建议</th></tr></thead><tbody><tr><td>第一次本地聊天、CPU 电脑、低内存</td><td><code>Qwen3-0.6B-int4-cpu-genai</code></td><td><code>Qwen3-1.7B-int4-cpu-genai</code>、<code>Qwen3.5-0.8B-int4-cpu-genai</code></td><td>一开始就上 4B / 7B 或 FP16</td></tr><tr><td>有 NVIDIA GPU，想看更高对话质量</td><td><code>Qwen3-1.7B-int4-cuda-genai</code></td><td><code>Qwen3-4B-int4-cuda-genai</code>、<code>Qwen3-4B-Instruct-2507-int4-cuda-genai</code></td><td>在 CUDA 12 运行时上加载 Qwen3.5 MTP</td></tr><tr><td>数学、代码、复杂推理，愿意等更久</td><td><code>Qwen3-1.7B-int8-onnx</code> 或 <code>DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai</code></td><td>GPU 上的 <code>DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai</code>、<code>Qwen3-4B</code></td><td>用很小的模型强行替代需要深推理的任务而不做验证</td></tr><tr><td>多语言对话或不同生态</td><td><code>Llama-3.2-1B-Instruct-int4-cpu-genai</code>、<code>gemma-3-1b-it-int4-cpu-genai</code></td><td>对应 3B 或 CUDA 版本（看目录）</td><td>把自定义对话模板与 Qwen 的模板混用</td></tr><tr><td>本地知识库的向量与混合检索</td><td><code>bge-m3-int8-onnx-three-heads</code>（CPU，1024 维）</td><td><code>bge-m3-onnx-three-heads</code>（FP32）</td><td>把 BGE-M3 当聊天模型，或更换同名目录里的权重</td></tr><tr><td>知识库聊天需要证据重排</td><td><code>bge-reranker-v2-m3-int8-onnx</code>（CPU）</td><td><code>bge-reranker-v2-m3-onnx</code>（FP32）</td><td>用 RRF 分数替代重排 logit，或混淆二者尺度</td></tr><tr><td>多轮问题整理、指代补全</td><td><code>Qwen2.5-0.5B-Instruct-int4-cpu-genai</code></td><td><code>Qwen2.5-1.5B-Instruct-int4-cpu-genai</code></td><td>认为问题整理等同于检索与回答本身</td></tr><tr><td>分类、路由、实体抽取</td><td>等待 <code>Chinese Decision Unified</code> 的可用发布或手动准备兼容模型</td><td>结合上游研究与自己的标注数据评估</td><td>把它下载到聊天页，或把概率当作正确率</td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="参数规模量化与后端怎么读"><a href="#参数规模量化与后端怎么读" class="rp-header-anchor rp-link" aria-hidden="true">#</a>参数规模、量化与后端怎么读</h2>
+<p>内置目录里同一家族往往提供多种版本。以下是对目录名称的解读，不是对实际内存或速度的固定承诺：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>名称线索</th><th>含义</th><th>使用时要确认什么</th></tr></thead><tbody><tr><td><code>0.6B</code>、<code>1.7B</code>、<code>4B</code>、<code>7B</code></td><td>约 6 亿、17 亿、40 亿、70 亿参数；规模越大通常需要更多内存与计算，但能力并非线性增长</td><td>上下文长度、量化方式、实际磁盘与 RAM / VRAM</td></tr><tr><td><code>INT8</code></td><td>8 位整数量化</td><td>对应导出图、算子支持、反量化开销与质量变化</td></tr><tr><td><code>INT4</code></td><td>4 位整数量化</td><td>常配合权重打包；不同导出器的实际速度差异可能很大</td></tr><tr><td><code>W4A32</code></td><td>4 位权重、32 位激活（仓库命名）；目录中属于拆分式 <code>qwen3-onnx</code></td><td>当前拆图引擎可能读取 <code>decoder.int4.onnx</code>，不是把文件改名为 INT8 就能保证兼容</td></tr><tr><td><code>FP16</code> / <code>FP32</code></td><td>16 位 / 32 位浮点导出；通常体积更大</td><td>磁盘与带宽开销更高，FP32 常用于 CPU 上更保守的数值精度</td></tr><tr><td><code>-int4-cpu-genai</code></td><td>面向 CPU 的 ONNX Runtime GenAI 条目</td><td>CPU 构建可加载；文件名与模板需完整</td></tr><tr><td><code>-int4-cuda-genai</code> / <code>-fp16-cuda-genai</code></td><td><code>backend=gpu</code> 的 CUDA 条目</td><td>需要 GPU 构建与兼容 CUDA；CPU 构建会忽略</td></tr><tr><td><code>-onnx</code>（拆分式）</td><td><code>qwen3-onnx</code> 引擎，读取 embedding / decoder 等文件</td><td>默认文件名、KV Cache 输入输出契约必须匹配</td></tr><tr><td><code>-onnx-three-heads</code></td><td>BGE-M3 三头导出，不是普通单向量模型</td><td>输出 dense / sparse / ColBERT 三类表示及外部数据文件</td></tr></tbody></table></div>
+<blockquote>
+<p>目录里“CPU 可用”不等于只能 CPU：<code>backend=all</code> 的对话模型可以由 CPU 或 GPU 构建加载，只是带 <code>-cpu-genai</code> 的条目是按 CPU 优化导出的；带 <code>-cuda-genai</code> 的条目只应在 GPU 构建中出现。BGE 模型标记为 CPU 检索模型，不随 GPU 对话构建改变。</p>
+</blockquote>
+<h2 class="rp-toc-include" id="按硬件做第一轮选择"><a href="#按硬件做第一轮选择" class="rp-header-anchor rp-link" aria-hidden="true">#</a>按硬件做第一轮选择</h2>
+<h3 class="rp-toc-include" id="只有-cpu内存有限"><a href="#只有-cpu内存有限" class="rp-header-anchor rp-link" aria-hidden="true">#</a>只有 CPU、内存有限</h3>
+<p>优先选择 0.6B–1.7B 的 INT4 CPU GenAI 条目，或 0.6B / 1.7B 的拆分 INT8 条目。先完成一个模型的下载与对话，再考虑增加上下文或尝试 Qwen3.5。BGE-M3 与 reranker 也是 CPU 模型，同时使用知识库时要为它们留出内存。</p>
+<h3 class="rp-toc-include" id="有-nvidia-gpu"><a href="#有-nvidia-gpu" class="rp-header-anchor rp-link" aria-hidden="true">#</a>有 NVIDIA GPU</h3>
+<p>确认构建所用的 CUDA 版本：</p>
+<ul>
+<li>源码默认 <strong>Gpu + CUDA 13</strong>，可加载 CUDA 目录中的大多数模型，以及需要 GenAI 0.19 的 Qwen3.5；</li>
+<li>如显式使用 <strong>CUDA 12</strong>，它使用较旧的 GenAI CUDA 0.14.1，<strong>不能加载 Qwen3.5 MTP 模型</strong>；</li>
+<li>安装包究竟采用哪个后端，请以 Release 说明为准。</li>
+</ul>
+<p>有 GPU 时可从 1.7B INT4 CUDA 起步，再比较 4B。7B 的 DeepSeek-R1-Distill 与 FP16 模型需要更充足的显存；显存不足时不要只缩短最大输出长度，还要降低上下文与历史规模。</p>
+<h3 class="rp-toc-include" id="需要兼容更多模型格式"><a href="#需要兼容更多模型格式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>需要兼容更多模型格式</h3>
+<ul>
+<li><strong>拆分 ONNX</strong>：思路直观，<code>qwen3-onnx</code> 原生支持拆分 embedding / decoder，CLI 默认引擎也走这条线。</li>
+<li><strong>ONNX Runtime GenAI</strong>：由运行时接管 tokenizer、KV Cache、搜索与模型模板，Onar 用它接入更多模型家族，以及 Qwen3.5 的 MTP 导出。</li>
+<li>选择哪种不是“新优于旧”，而是你想运行的模型目录里实际提供了哪种导出。详见<a href="/onar/models/deployment/backends.html" class="rp-link">后端与量化</a>。</li>
+</ul>
+<h2 class="rp-toc-include" id="用真实任务验收"><a href="#用真实任务验收" class="rp-header-anchor rp-link" aria-hidden="true">#</a>用真实任务验收</h2>
+<p>选型最后一步不是看目录，而是做小实验：</p>
+<ol>
+<li>固定 10–30 条有代表性的中文问题，覆盖事实、总结、改写、代码或你的业务任务；为它们写下可核对的答案。</li>
+<li>同一模型、同一提示词、同一思考模式与输出长度下比较；记录首字延迟、总耗时、<code>tokens/s</code>、内存 / 显存、重复或截断、事实错误的例子。</li>
+<li>再改变一个因素：量化格式、上下文长度、思考预算，观察质量与成本如何变化。</li>
+<li>对 RAG 额外准备“有答案、答案在长文档尾部、无答案”三类查询，分别观察召回、重排与最终回答，而不是只看模型回答是否流畅。</li>
+</ol>
+<p>Qwen3 的混合思考、Qwen3.5 的小模型进展、DeepSeek-R1 的蒸馏以及 BGE 的检索设计，都建议结合博客中的原始资料解读一起理解——但最终应以你自己的数据和硬件结果为准。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/onar/models/index.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>模型库总览</span></span></a><a href="/onar/models/llm/qwen3.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>Qwen3</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#一分钟决策表" class="rp-toc-item rp-link" title="一分钟决策表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">一分钟决策表</span></a><a href="#参数规模量化与后端怎么读" class="rp-toc-item rp-link" title="参数规模、量化与后端怎么读" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">参数规模、量化与后端怎么读</span></a><a href="#按硬件做第一轮选择" class="rp-toc-item rp-link" title="按硬件做第一轮选择" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">按硬件做第一轮选择</span></a><a href="#只有-cpu内存有限" class="rp-toc-item rp-link" title="只有 CPU、内存有限" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">只有 CPU、内存有限</span></a><a href="#有-nvidia-gpu" class="rp-toc-item rp-link" title="有 NVIDIA GPU" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">有 NVIDIA GPU</span></a><a href="#需要兼容更多模型格式" class="rp-toc-item rp-link" title="需要兼容更多模型格式" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">需要兼容更多模型格式</span></a><a href="#用真实任务验收" class="rp-toc-item rp-link" title="用真实任务验收" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">用真实任务验收</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

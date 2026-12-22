@@ -1,24 +1,216 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>文档中心</title>
-    <style>
-        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; line-height: 1.5; }
-        h1 { margin-bottom: 1rem; }
-        ul { list-style: none; padding: 0; }
-        li { margin: 1rem 0; }
-        a { font-size: 1.2rem; text-decoration: none; color: #0366d6; }
-        a:hover { text-decoration: underline; }
-        .desc { color: #586069; margin-top: 0.25rem; font-size: 0.9rem; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="manyeyes 文档中心：访问 Onar 本地 LLM 推理工作台与 ManySpeech 本地语音处理工具包的官方文档。">
+  <title>文档中心 · manyeyes</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f2e9;
+      --bg-deep: #ece8dc;
+      --surface: #fffdf7;
+      --ink: #122326;
+      --ink-2: #405456;
+      --muted: #6d7e7f;
+      --line: rgba(18, 35, 38, .13);
+      --speech: #0e766e;
+      --speech-soft: #e0f3ed;
+      --onar: #1d56d9;
+      --onar-soft: #e7edff;
+      --lime: #c9f05f;
+      --shadow: 0 24px 65px -30px rgba(13, 33, 37, .32);
+      --font: "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1517;
+        --bg-deep: #101e21;
+        --surface: #122226;
+        --ink: #eef5ed;
+        --ink-2: #c5d4d0;
+        --muted: #91a5a4;
+        --line: rgba(227, 243, 235, .17);
+        --speech: #72d7c7;
+        --speech-soft: #12332e;
+        --onar: #8eafff;
+        --onar-soft: #182751;
+        --lime: #c9f05f;
+        --shadow: 0 28px 70px -34px rgba(0, 0, 0, .76);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 92% 6%, rgba(201, 240, 95, .26), transparent 28rem),
+        radial-gradient(circle at 4% 38%, rgba(29, 86, 217, .11), transparent 27rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.5), transparent 72%);
+      content: "";
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 27px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font-size: 18px; font-weight: 760; letter-spacing: -.03em; text-decoration: none; }
+    .brand svg { width: 35px; height: 35px; flex: none; }
+    .topbar__meta { color: var(--muted); font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-align: right; }
+    .hero { padding: 72px 0 50px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 25px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; background: color-mix(in srgb, var(--surface) 62%, transparent); color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--onar); box-shadow: 0 0 0 4px color-mix(in srgb, var(--onar) 16%, transparent); content: ""; }
+    h1 { max-width: 1020px; margin: 0 0 24px; font-size: clamp(3rem, 6.3vw, 5.2rem); font-weight: 800; line-height: 1.06; letter-spacing: -.065em; }
+    h1 span { display: inline-block; color: var(--onar); }
+    .hero > p { max-width: 630px; margin: 0; color: var(--ink-2); font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.9; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; padding: 8px 0 30px; }
+    .project { --accent: var(--onar); --soft: var(--onar-soft); position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 338px; padding: 32px; overflow: hidden; border: 1px solid var(--line); border-radius: 27px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 12px 32px -24px rgba(13, 33, 37, .32); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .project--speech { --accent: var(--speech); --soft: var(--speech-soft); }
+    .project--onar { --accent: var(--onar); --soft: var(--onar-soft); }
+    .project::before { position: absolute; top: -128px; right: -104px; z-index: -1; width: 310px; height: 310px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 25%, transparent), transparent 67%); content: ""; transition: transform .35s ease; }
+    .project:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 58%, var(--line)); box-shadow: var(--shadow); }
+    .project:hover::before { transform: scale(1.12); }
+    .project:focus-visible, .brand:focus-visible { outline: 3px solid color-mix(in srgb, var(--onar) 55%, transparent); outline-offset: 4px; border-radius: 12px; }
+    .project__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+    .project__icon { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 18px; background: var(--soft); color: var(--accent); }
+    .project__icon svg { width: 29px; height: 29px; }
+    .project__index { color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
+    .project__kind { margin: 0 0 10px; color: var(--accent); font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .11em; }
+    .project h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 2.7vw, 2.3rem); font-weight: 780; line-height: 1.16; letter-spacing: -.045em; }
+    .project p { margin: 0 0 22px; color: var(--ink-2); font-size: 14.2px; line-height: 1.86; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .tags li { padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 10.5px; font-weight: 550; line-height: 1.5; }
+    .project__enter { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 21px; border-top: 1px solid var(--line); color: var(--ink); font-size: 13.5px; font-weight: 700; }
+    .project__arrow { display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--accent); transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease; }
+    .project:hover .project__arrow { transform: translateX(3px); border-color: var(--accent); background: var(--accent); color: var(--surface); }
+    .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: auto; padding: 27px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .site-footer span:last-child { font-family: var(--mono); font-size: 9.8px; letter-spacing: .035em; text-align: right; }
+    @media (prefers-color-scheme: dark) {
+      .project { box-shadow: 0 12px 32px -22px rgba(0, 0, 0, .6); }
+      .project:hover { box-shadow: var(--shadow); }
+    }
+    @media (max-width: 820px) {
+      .projects { grid-template-columns: 1fr; }
+      .hero { padding-top: 49px; }
+      .project { min-height: 0; padding: 27px 24px; }
+      .project__head { margin-bottom: 23px; }
+    }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 32px, 1120px); }
+      .topbar { padding: 20px 0; }
+      .topbar__meta { font-size: 9px; letter-spacing: .08em; }
+      .hero { padding: 42px 0 34px; }
+      .eyebrow { margin-bottom: 21px; font-size: 9.5px; }
+      h1 { margin-bottom: 20px; font-size: clamp(2.55rem, 13vw, 4rem); }
+      .hero > p { font-size: 15px; }
+      .project { border-radius: 22px; padding: 25px 21px; }
+      .project p { font-size: 13.5px; }
+      .site-footer { align-items: flex-start; flex-direction: column; gap: 5px; padding-bottom: 28px; }
+      .site-footer span:last-child { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .project:hover { transform: none; }
+    }
+  </style>
 </head>
 <body>
-    <h1>📚 文档中心</h1>
-    <p>欢迎访问，请选择项目：</p>
-    <ul>
-        <li><a href="/manyspeech/">ManySpeech</a><div class="desc">轻量本地语音工具包，支持多模型、多语言。</div></li>
-    </ul>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="manyeyes 文档中心首页">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#122326"/>
+          <circle cx="12" cy="15" r="3.2" fill="#c9f05f"/>
+          <circle cx="27" cy="12" r="2.1" fill="#ffffff" opacity=".82"/>
+          <circle cx="23" cy="26" r="3.2" fill="#7ca4ff"/>
+          <path d="M14.6 16.2 20.8 23.9M25.9 13.2 23.7 22.6" fill="none" stroke="#eef5ed" stroke-width="1.5" stroke-linecap="round" opacity=".78"/>
+        </svg>
+        <span>manyeyes</span>
+      </a>
+      <div class="topbar__meta">DOCUMENTATION CENTER<br>LOCAL-FIRST TOOLKITS</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow">DOCS FOR LOCAL-FIRST AI</div>
+        <h1 id="page-title">把复杂技术，<span>讲得清楚。</span></h1>
+        <p>这里汇聚 manyeyes 旗下本地优先工具的官方文档。选择一个项目，从模型原理、安装部署到命令行与开发集成，找到你需要的答案。</p>
+      </section>
+
+      <section class="projects" aria-label="项目文档">
+        <a class="project project--onar" href="/onar/">
+          <div class="project__head">
+            <span class="project__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3.5 27.5 10v12L16 28.5 4.5 22V10L16 3.5Z"/>
+                <path d="m10.5 13 5.5 3 5.5-3M16 16v7.5M10.5 13v6l5.5 3 5.5-3v-6"/>
+                <path d="m16 8 .9 2.4 2.4.9-2.4.9L16 14.6l-.9-2.4-2.4-.9 2.4-.9L16 8Z" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span class="project__index">01 / ONAR</span>
+          </div>
+          <div class="project__kind">LOCAL LLM · ONNX · .NET</div>
+          <h2>Onar 文档</h2>
+          <p>本地优先的 AI 推理工作台。了解 Onar.Desktop 的对话、模型与知识库，探索模型库，掌握 Onar.Cli 与 .NET 集成。</p>
+          <ul class="tags" aria-label="Onar 关键词">
+            <li>LLM 模型库</li><li>Windows 桌面端</li><li>命令行</li><li>本地 RAG</li>
+          </ul>
+          <div class="project__enter">
+            <span>进入 Onar 文档</span>
+            <span class="project__arrow" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a class="project project--speech" href="/manyspeech/">
+          <div class="project__head">
+            <span class="project__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M4 16h2.5M9 11v10M13 6.5v19M17 10v12M21 4v24M25 11v10M28 14.5v3"/>
+              </svg>
+            </span>
+            <span class="project__index">02 / MANYSPEECH</span>
+          </div>
+          <div class="project__kind">LOCAL SPEECH · ASR · ONNX</div>
+          <h2>ManySpeech 文档</h2>
+          <p>轻量本地语音处理工具包。覆盖离线与实时语音识别、端点检测、标点恢复、语音增强与多格式输出，无需依赖云端。</p>
+          <ul class="tags" aria-label="ManySpeech 关键词">
+            <li>语音识别</li><li>实时转录</li><li>VAD / PUNC</li><li>多语言</li>
+          </ul>
+          <div class="project__enter">
+            <span>进入 ManySpeech 文档</span>
+            <span class="project__arrow" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© manyeyes · 本地优先的开源工具文档</span>
+      <span>BUILT WITH RSPRESS · DEPLOYED WITH GITHUB ACTIONS</span>
+    </footer>
+  </div>
 </body>
 </html>

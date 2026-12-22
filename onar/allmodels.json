@@ -1,0 +1,1863 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "title": "Qwen3 0.6B INT8",
+      "name": "Qwen3-0.6B-int8-onnx",
+      "description": "Qwen3 0.6B ONNX model, INT8 quantized.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int8-onnx",
+      "engineId": "qwen3-onnx",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int8-onnx/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int8-onnx/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "embedding.int8.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int8-onnx/resolve/master/embedding.int8.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int8.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int8-onnx/resolve/master/decoder.int8.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int8-onnx/resolve/master/vocab.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int8.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int8-onnx/resolve/master/decoder.int8.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 0.6B W4A32",
+      "name": "Qwen3-0.6B-w4a32-onnx",
+      "description": "Qwen3 0.6B ONNX model, W4A32 quantized.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-w4a32-onnx",
+      "engineId": "qwen3-onnx",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-w4a32-onnx/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-w4a32-onnx/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "embedding.int8.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-w4a32-onnx/resolve/master/embedding.int8.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int4.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-w4a32-onnx/resolve/master/decoder.int4.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-w4a32-onnx/resolve/master/vocab.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int4.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-w4a32-onnx/resolve/master/decoder.int4.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 1.7B INT8",
+      "name": "Qwen3-1.7B-int8-onnx",
+      "description": "Qwen3 1.7B ONNX model, INT8 quantized.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int8-onnx",
+      "engineId": "qwen3-onnx",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int8-onnx/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int8-onnx/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "embedding.int8.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int8-onnx/resolve/master/embedding.int8.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int8.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int8-onnx/resolve/master/decoder.int8.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int8-onnx/resolve/master/vocab.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int8.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int8-onnx/resolve/master/decoder.int8.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 1.7B W4A32",
+      "name": "Qwen3-1.7B-w4a32-onnx",
+      "description": "Qwen3 1.7B ONNX model, W4A32 quantized.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-w4a32-onnx",
+      "engineId": "qwen3-onnx",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-w4a32-onnx/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-w4a32-onnx/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "embedding.int8.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-w4a32-onnx/resolve/master/embedding.int8.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int4.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-w4a32-onnx/resolve/master/decoder.int4.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-w4a32-onnx/resolve/master/vocab.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decoder.int4.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-w4a32-onnx/resolve/master/decoder.int4.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen2.5 0.5B Instruct INT4 GenAI CPU",
+      "name": "Qwen2.5-0.5B-Instruct-int4-cpu-genai",
+      "description": "Qwen2.5 0.5B Instruct ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-0.5B-Instruct-int4-cpu-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-0.5B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-0.5B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-0.5B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-0.5B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-0.5B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-0.5B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen2.5 1.5B Instruct INT4 GenAI CPU",
+      "name": "Qwen2.5-1.5B-Instruct-int4-cpu-genai",
+      "description": "Qwen2.5 1.5B Instruct ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-1.5B-Instruct-int4-cpu-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-1.5B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-1.5B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-1.5B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-1.5B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-1.5B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen2.5-1.5B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 0.6B INT4 GenAI CPU",
+      "name": "Qwen3-0.6B-int4-cpu-genai",
+      "description": "Qwen3 0.6B ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cpu-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 1.7B INT4 GenAI CPU",
+      "name": "Qwen3-1.7B-int4-cpu-genai",
+      "description": "Qwen3 1.7B ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cpu-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 4B INT4 GenAI CPU",
+      "name": "Qwen3-4B-int4-cpu-genai",
+      "description": "Qwen3 4B ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cpu-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3.5 0.8B INT4 GenAI CPU",
+      "name": "Qwen3.5-0.8B-int4-cpu-genai",
+      "description": "Qwen3.5 0.8B ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai",
+      "engineId": "qwen3_5-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "mtp.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/mtp.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "mtp.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/mtp.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Chinese Decision Unified 0.8B INT8 GenAI CPU",
+      "name": "chinese-decision-unified-0.8b-int8-cpu-genai",
+      "description": "Chinese Decision unified single-pass probabilistic decision model, INT8 quantized ONNX Runtime GenAI for CPU, for chinese classification & agent routing.",
+      "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai",
+      "engineId": "decision-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decision_config.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/decision_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "span_head_meta.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/span_head_meta.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "span_mlp.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/span_mlp.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "span_mlp.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/span_mlp.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "type_mlp.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/type_mlp.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "type_mlp.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/type_mlp.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "width_lookup.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/width_lookup.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "width_lookup.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/width_lookup.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "none_head.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/none_head.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "none_head.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int8-cpu-genai/resolve/master/none_head.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Unee 0.8b INT4 GenAI CPU",
+      "name": "unee-0.8b-int4-cpu-genai",
+      "description": "Unee 0.8b ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/unee-0.8b-int4-cpu-genai",
+      "engineId": "qwen3_5-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/unee-0.8b-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/unee-0.8b-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/unee-0.8b-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/unee-0.8b-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/unee-0.8b-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/unee-0.8b-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Llama 3.2 1B Instruct INT4 GenAI CPU",
+      "name": "Llama-3.2-1B-Instruct-int4-cpu-genai",
+      "description": "Llama 3.2 1B Instruct ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai",
+      "engineId": "llama-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Llama 3.2 3B Instruct INT4 GenAI CPU",
+      "name": "Llama-3.2-3B-Instruct-int4-cpu-genai",
+      "description": "Llama 3.2 3B Instruct ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai",
+      "engineId": "llama-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "DeepSeek-R1-Distill-Qwen 1.5B INT4 GenAI CPU",
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai",
+      "description": "DeepSeek-R1-Distill-Qwen 1.5B ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai",
+      "engineId": "deepseek-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "special_tokens_map.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai/resolve/master/special_tokens_map.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Phi-4-mini Instruct INT4 GenAI CPU",
+      "name": "Phi-4-mini-instruct-int4-cpu-genai",
+      "description": "Phi-4-mini Instruct ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai",
+      "engineId": "phi-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "added_tokens.json",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/added_tokens.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "merges.txt",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/merges.txt?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "special_tokens_map.json",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/special_tokens_map.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "url": "https://modelscope.cn/models/manyeyes/Phi-4-mini-instruct-int4-cpu-genai/resolve/master/vocab.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Gemma-3-1B-IT INT4 GenAI CPU",
+      "name": "gemma-3-1b-it-int4-cpu-genai",
+      "description": "Gemma-3-1B-IT ONNX Runtime GenAI model, INT4 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai",
+      "engineId": "gemma-onnx-genai",
+      "backend": "all",
+      "files": [
+        {
+          "path": "added_tokens.json",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/added_tokens.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "special_tokens_map.json",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/special_tokens_map.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.model",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/tokenizer.model?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/gemma-3-1b-it-int4-cpu-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "BGE-M3 INT8 ONNX CPU",
+      "name": "bge-m3-int8-onnx-three-heads",
+      "description": "BGE-M3 ONNX Runtime Onnx model, INT8 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/bge-m3-int8-onnx-three-heads",
+      "engineId": "bge-m3",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-int8-onnx-three-heads/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-int8-onnx-three-heads/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-int8-onnx-three-heads/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "Constant_7_attr__value",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-int8-onnx-three-heads/resolve/master/Constant_7_attr__value?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "BGE-M3 FP32 ONNX CPU",
+      "name": "bge-m3-onnx-three-heads",
+      "description": "BGE-M3 ONNX Runtime Onnx model, FP32 for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/bge-m3-onnx-three-heads",
+      "engineId": "bge-m3",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-onnx-three-heads/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-onnx-three-heads/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-onnx-three-heads/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-onnx-three-heads/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "Constant_7_attr__value",
+          "url": "https://modelscope.cn/models/manyeyes/bge-m3-onnx-three-heads/resolve/master/Constant_7_attr__value?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "BGE-reranker-v2-m3 INT8 ONNX CPU",
+      "name": "bge-reranker-v2-m3-int8-onnx",
+      "description": "BGE-reranker-v2-m3 ONNX Runtime Onnx model, INT8 quantized for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-int8-onnx",
+      "engineId": "bge-reranker-v2-m3",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-int8-onnx/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-int8-onnx/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-int8-onnx/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "BGE-reranker-v2-m3 FP32 ONNX CPU",
+      "name": "bge-reranker-v2-m3-onnx",
+      "description": "BGE-reranker-v2-m3 ONNX Runtime Onnx model, FP32 for CPU inference.",
+      "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-onnx",
+      "engineId": "bge-reranker-v2-m3",
+      "backend": "all",
+      "files": [
+        {
+          "path": "config.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-onnx/resolve/master/config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-onnx/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-onnx/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/bge-reranker-v2-m3-onnx/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 0.6B INT4 GenAI CUDA",
+      "name": "Qwen3-0.6B-int4-cuda-genai",
+      "description": "Qwen3 0.6B ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cuda-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 0.6B FP16 GenAI CUDA",
+      "name": "Qwen3-0.6B-fp16-cuda-genai",
+      "description": "Qwen3 0.6B ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-fp16-cuda-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-0.6B-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 1.7B INT4 GenAI CUDA",
+      "name": "Qwen3-1.7B-int4-cuda-genai",
+      "description": "Qwen3 1.7B ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cuda-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 1.7B FP16 GenAI CUDA",
+      "name": "Qwen3-1.7B-fp16-cuda-genai",
+      "description": "Qwen3 1.7B ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-fp16-cuda-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-1.7B-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 4B INT4 GenAI CUDA",
+      "name": "Qwen3-4B-int4-cuda-genai",
+      "description": "Qwen3 4B ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cuda-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 4B FP16 GenAI CUDA",
+      "name": "Qwen3-4B-fp16-cuda-genai",
+      "description": "Qwen3 4B ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-fp16-cuda-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3 4B Instruct 2507 INT4 GenAI CUDA",
+      "name": "Qwen3-4B-Instruct-2507-int4-cuda-genai",
+      "description": "Qwen3 4B Instruct ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-Instruct-2507-int4-cuda-genai",
+      "engineId": "qwen3-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-Instruct-2507-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-Instruct-2507-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-Instruct-2507-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-Instruct-2507-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-Instruct-2507-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3-4B-Instruct-2507-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3.5 0.8B INT4 GenAI CUDA",
+      "name": "Qwen3.5-0.8B-int4-cuda-genai",
+      "description": "Qwen3.5 0.8B ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai",
+      "engineId": "qwen3_5-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "mtp.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/mtp.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "mtp.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/mtp.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Qwen3.5 0.8B weight‑space‑programming FP16 GenAI CUDA",
+      "name": "Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai",
+      "description": "Qwen3.5 0.8B ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai",
+      "engineId": "qwen3_5-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/Qwen3.5-0.8B-weight-space-programming-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Chinese Decision Unified 0.8B INT4 GenAI CUDA",
+      "name": "chinese-decision-unified-0.8b-int4-cuda-genai",
+      "description": "Chinese Decision unified single-pass probabilistic decision model, INT4 quantized ONNX Runtime GenAI for CUDA, for chinese classification & agent routing.",
+      "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai",
+      "engineId": "decision-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "decision_config.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/decision_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "span_head_meta.json",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/span_head_meta.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "span_mlp.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/span_mlp.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "span_mlp.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/span_mlp.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "type_mlp.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/type_mlp.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "type_mlp.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/type_mlp.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "width_lookup.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/width_lookup.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "width_lookup.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/width_lookup.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "none_head.onnx",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/none_head.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "none_head.onnx.data",
+          "url": "https://modelscope.cn/models/xxx/chinese-decision-unified-0.8b-int4-cuda-genai/resolve/master/none_head.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Llama 3.2 1B Instruct INT4 GenAI CUDA",
+      "name": "Llama-3.2-1B-Instruct-int4-cuda-genai",
+      "description": "Llama 3.2 1B Instruct ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai",
+      "engineId": "llama-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Llama 3.2 1B Instruct FP16 GenAI CUDA",
+      "name": "Llama-3.2-1B-Instruct-fp16-cuda-genai",
+      "description": "Llama 3.2 1B Instruct ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai",
+      "engineId": "llama-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-1B-Instruct-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Llama 3.2 3B Instruct INT4 GenAI CUDA",
+      "name": "Llama-3.2-3B-Instruct-int4-cuda-genai",
+      "description": "Llama 3.2 3B Instruct ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai",
+      "engineId": "llama-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "Llama 3.2 3B Instruct FP16 GenAI CUDA",
+      "name": "Llama-3.2-3B-Instruct-fp16-cuda-genai",
+      "description": "Llama 3.2 3B Instruct ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai",
+      "engineId": "llama-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/onnx-community/Llama-3.2-3B-Instruct-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "DeepSeek-R1-Distill-Qwen 1.5B FP16 GenAI CUDA",
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai",
+      "description": "DeepSeek-R1-Distill-Qwen 1.5B ONNX Runtime GenAI model, FP16 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai",
+      "engineId": "deepseek-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "special_tokens_map.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai/resolve/master/special_tokens_map.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-1.5B-fp16-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "title": "DeepSeek-R1-Distill-Qwen 7B INT4 GenAI CUDA",
+      "name": "DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai",
+      "description": "DeepSeek-R1-Distill-Qwen 7B ONNX Runtime GenAI model, INT4 quantized for CUDA inference.",
+      "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai",
+      "engineId": "deepseek-onnx-genai",
+      "backend": "gpu",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai/resolve/master/chat_template.jinja?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "genai_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai/resolve/master/genai_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai/resolve/master/model.onnx?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "model.onnx.data",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai/resolve/master/model.onnx.data?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "special_tokens_map.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai/resolve/master/special_tokens_map.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai/resolve/master/tokenizer.json?view=false",
+          "size": 0,
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "url": "https://modelscope.cn/models/manyeyes/DeepSeek-R1-Distill-Qwen-7B-int4-cuda-genai/resolve/master/tokenizer_config.json?view=false",
+          "size": 0,
+          "sha256": null
+        }
+      ]
+    }
+  ]
+}

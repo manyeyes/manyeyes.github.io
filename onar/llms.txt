@@ -1,0 +1,49 @@
+# Onar
+
+> Onar 是一套本地优先的 LLM ONNX 推理工具链，提供 Windows 桌面工作台、Onar.Cli 命令行与 .NET 推理核心。
+
+## Others
+
+- [博客](/onar/blog/index.md): Onar 博客：模型官方解读、论文速读、工程实践、科技新闻与榜单观察。
+- [Onar 为什么同时保留两套引擎？](/onar/blog/post-001.md): 从 ONNX 图手工解码到 ONNX Runtime GenAI，理解 Onar 两套推理 Engine 的技术分工、文件契约与选型边界。
+- [Qwen3：混合思考不是开关，而是训练出来的能力](/onar/blog/post-002.md): 从 Qwen3 官方发布解读混合思考、四阶段后训练、119 种语言与 36 万亿 token 预训练，以及小尺寸 Qwen3 在 Onar 中的使用边界。
+- [BGE-M3：一个模型，为什么能做三种检索？](/onar/blog/post-003.md): 解读 M3-Embedding 论文与 BGE-M3 的三头设计：多语言、多粒度、稠密/稀疏/多向量检索，以及它在 Onar 知识库里的实际用法。
+- [DeepSeek-R1：纯强化学习如何“点燃”推理](/onar/blog/post-004.md): 从 DeepSeek-R1 原论文出发，理解 R1-Zero 的纯强化学习、R1 的多阶段训练，以及蒸馏小模型在 Onar 中能做什么、不能做什么。
+- [权重也能“编程”？Weight-Space Programming 论文速读](/onar/blog/post-005.md): 速读 arXiv:2611.09382：推理智能体如何直接检查与修改 Qwen3.5 参数，论文报告的收益、迁移与可靠性问题。
+- [把 0.8B 装进笔记本：Qwen3.5 小模型的三个关键词](/onar/blog/post-006.md): 从原生多模态、新架构到多步 MTP，读懂 Qwen3.5-0.8B 的官方定位与 Onar 本地文本导出的真实边界。
+- [为什么本地 RAG 还需要重排？](/onar/blog/post-007.md): 从 BGE-M3 的混合检索、RRF 融合到 BGE-reranker-v2-m3，理解本地知识库为什么在召回之后还需要一次精排，以及重排的边界。
+- [2026 端侧模型年末观察：小模型的三条路线](/onar/blog/post-008.md): 从 Gemma 4 12B、Qwen3.5 Small 到 Mistral 5，梳理 2026 年小模型的三条技术路线，以及它们与本地 ONNX 部署之间的距离。
+- [榜单第一，不等于你的本地第一](/onar/blog/post-009.md): 读懂 LMArena、Artificial Analysis 与已归档的 Hugging Face Open LLM Leaderboard，建立不被名次牵着走的本地模型选型方法。
+- [环境与构建](/onar/cli/getting-started/index.md): 使用 .NET 9 构建 Onar.Cli、生成 Windows 发布目录并准备本地模型，含 GPU 构建与帮助 / 版本验证。
+- [第一次问答](/onar/cli/getting-started/quickstart.md): 用 Onar.Cli 运行第一条本地推理命令，使用模型路径、环境变量、场景与日志选项，并读懂 stdout、stderr 与退出码。
+- [Onar.Cli 命令行](/onar/cli/index.md): Onar.Cli 是 Onar 的单次问答命令行入口，围绕 Qwen3 拆分 ONNX 模型提供场景预设、生成控制、思考预算、结构化日志与可脚本化退出码。
+- [在 C# 中集成](/onar/cli/reference/integration.md): 引用 Onar.Inference 或源码项目，在 .NET 9 中创建 ChatAssistant、指定场景与生成配置、处理流式回调并扩展推理引擎。
+- [参数完整参考](/onar/cli/reference/parameters.md): Onar.Cli 0.4.0 全部命令行选项、默认值、取值范围、互斥关系与场景继承规则。
+- [生成控制、日志与线程](/onar/cli/usage/generation.md): Onar.Cli 的采样、思考预算、历史策略、重复与循环保护、CPU 线程、流式输出、日志分流与退出码。
+- [命令实例与脚本配方](/onar/cli/usage/recipes.md): 可直接套用的 Onar.Cli 示例：发布后调用、环境变量、深思考、日志、PowerShell 批处理与退出码检查。
+- [场景与思考模式](/onar/cli/usage/scenes.md): Onar.Cli 的五个生成场景、默认参数、基于规则的场景检测，以及 --think-mode 的优先级与边界。
+- [下载与安装](/onar/client/download.md): 获取 Onar.Desktop 的方式、Windows 环境要求、安装程序与免安装版步骤，以及当前可直接使用的源码构建方法。
+- [账户、数据与安全](/onar/client/guide/accounts.md): Onar.Desktop 的访客与本地账户、会话、用户中心、数据目录、备份与目录迁移。
+- [聊天与生成控制](/onar/client/guide/chat.md): 掌握 Onar.Desktop 的思考模式、生成参数、流式 Markdown、停止与重新生成、重复保护及性能指标。
+- [决策与抽取](/onar/client/guide/decision.md): Onar.Desktop 的结构化决策与信息抽取研究预览：候选概率、实体区间、操作步骤、导出与限制。
+- [常见问题与排障](/onar/client/guide/faq.md): Onar.Desktop 启动、GPU/CUDA、模型加载、Qwen3.5 特殊文件、RAG 检索、性能与账号问题的排查清单。
+- [快速上手](/onar/client/guide/index.md): 从首次启动、安装模型到完成第一次本地对话，快速掌握 Onar.Desktop 的基本使用流程。
+- [知识库与 RAG](/onar/client/guide/knowledge.md): 在 Onar.Desktop 中安装 RAG 插件、准备 BGE 模型、创建知识库、导入文档，并在聊天中完成带来源的混合检索与重排。
+- [模型管理](/onar/client/guide/models.md): Onar.Desktop 的模型目录、下载机制、校验、更新、删除限制、自定义模型与按模型保存的提示词设置。
+- [Onar.Desktop 客户端](/onar/client/index.md): Onar.Desktop 是 Onar 的 Windows 桌面工作台，支持本地对话、模型管理、知识库检索、结构化决策与本地账户。
+- [Chinese Decision Unified 0.8B](/onar/models/decision/decision-unified.md): Onar 中决策与抽取模型的研究预览、独立引擎、专用头与校准文件、CPU / CUDA 条目和当前发布状态。
+- [量化、引擎与 CPU/GPU 后端](/onar/models/deployment/backends.md): Onar 的拆分 ONNX 与 ONNX Runtime GenAI 两条推理路线、INT8/INT4/W4A32/FP16 选择，以及 CPU、CUDA 12、CUDA 13 的构建差异。
+- [模型目录与文件校验](/onar/models/deployment/model-directory.md): 拆分 ONNX、GenAI、BGE 与决策模型的目录布局、必需文件、环境变量、CLI 限制与桌面端下载校验。
+- [模型加载与兼容性排障](/onar/models/deployment/troubleshooting.md): 针对 Onar 的模型文件缺失、decoder 契约不匹配、CUDA / tokenizer 原生库、Qwen3.5 MTP、BGE 与重排异常的排查清单。
+- [模型选型指南](/onar/models/guide/index.md): 根据任务、参数规模、量化方式、引擎与硬件后端，在 Onar 的内置模型目录中做选择。
+- [模型库](/onar/models/index.md): Onar 模型库：按任务检索内置的 37 条模型目录，查阅 LLM、嵌入、重排与决策模型说明。
+- [DeepSeek-R1-Distill 系列](/onar/models/llm/deepseek-r1.md): Onar 中 DeepSeek-R1-Distill-Qwen 1.5B 与 7B 的 CPU / CUDA GenAI 导出，以及蒸馏推理模型的使用边界。
+- [Gemma 3-1B-IT](/onar/models/llm/gemma-3.md): Onar 中 Gemma 3 1B 指令微调模型的 INT4 CPU GenAI 导出、特殊 tokenizer 文件与结束符说明。
+- [Llama 3.2 系列](/onar/models/llm/llama-3-2.md): Onar 中 Llama 3.2 1B / 3B Instruct 的 CPU INT4 与 CUDA INT4 / FP16 GenAI 条目，模板、文件与使用说明。
+- [Phi-4-mini](/onar/models/llm/phi-4.md): Onar 中微软 Phi-4-mini Instruct 的 INT4 CPU GenAI 导出、文件清单与本地对话使用边界。
+- [Qwen2.5 系列](/onar/models/llm/qwen2-5.md): Onar 中的 Qwen2.5 0.5B / 1.5B Instruct INT4 CPU GenAI 导出，以及它如何用于知识库问题整理。
+- [Qwen3.5 小模型](/onar/models/llm/qwen3-5.md): Onar 中 Qwen3.5-0.8B 的 CPU / CUDA INT4 与 Weight-Space Programming 变体，MTP 文件、文本边界与 CUDA 13 要求。
+- [Qwen3 系列](/onar/models/llm/qwen3.md): Onar 中 Qwen3 的拆分 ONNX 与 ONNX Runtime GenAI 版本、量化选择、思考模式与上下文边界。
+- [Unee 0.8B](/onar/models/llm/unee.md): Onar 内置的社区 Qwen3.5 衍生模型 Unee 0.8B INT4 CPU 导出，以及它与通用对话模型的选择边界。
+- [BGE-M3 嵌入模型](/onar/models/retrieval/bge-m3.md): Onar 中 BGE-M3 INT8 / FP32 三头 ONNX 模型的结构、输出、检索用法与知识库集成边界。
+- [BGE reranker-v2-m3](/onar/models/retrieval/bge-reranker-v2-m3.md): Onar 中 BGE-reranker-v2-m3 INT8 / FP32 重排模型的句对打分、Logit 含义、512 token 截断与聊天知识库集成。
