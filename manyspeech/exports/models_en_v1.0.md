@@ -1,23 +1,142 @@
 ## v1.0/en/models/getting-started/index.md
 
-# Getting Started
+# Model Library: Start With the Task, Find the Model That Runs
 
-This section is under construction. Content will be added soon.
+The ManySpeech model library catalogues **ONNX models that can be loaded by the ManySpeech CLI and components**. They come from different upstream research teams and training communities; after conversion, quantization and inference adaptation, they share one naming scheme, download location and command-line workflow. You do not need to memorize every model name — start from the task below.
+
+## 1. Enter by Task
+
+| What you want to do | Where to go | What you will find |
+| :--- | :--- | :--- |
+| Turn audio or microphone speech into text and subtitles | [Speech Recognition (ASR)](../asr/index.md) | Paraformer, Fun-ASR, Whisper, Parakeet, Zipformer, Dolphin, Moonshine, WeNet, FireRedASR, MedASR and Cohere Transcribe families |
+| Keep only spoken segments in long recordings | [Voice Activity Detection (VAD)](../vad/index.md) | FSMN-VAD and Silero-VAD, usable before ASR or on their own |
+| Add punctuation to unpunctuated text | [Punctuation Processing (PUNC)](../punc/index.md) | CT-Transformer and FireRedPunc families |
+| Check the roadmap for synthesis and separation | [Speech Synthesis (TTS)](../tts/index.md) · [Audio Separation & Enhancement](../audio-sep/index.md) | Planning documents for now; available CLI models are mainly ASR, VAD and PUNC |
+
+> Suffixes such as `int8`, `kv` and `opt` mark different quantized or optimized inference variants. Use `--model` for the main model, `--vad` / `--punc` for pre- and post-processing, and `--model2` for the secondary model in 2pass mode.
+
+## 2. Distinguish Three Kinds of “Model”
+
+When reading a model page, keep three layers separate:
+
+1. **The upstream model**: OpenAI Whisper, NVIDIA Parakeet, Google MedASR, Alibaba Paraformer and others. Their specifications, papers, training data and original licenses are defined by their official repositories and model cards.
+2. **The ManySpeech ONNX conversion**: model pages under `manyeyes/...` on ModelScope, with ONNX files, quantized variants and configs that ManySpeech can load. These are community exports; their capabilities may differ from the full upstream runtime, and the conversion page governs licensing.
+3. **The model field notes on this blog**: we separate “what the upstream team officially published”, “what ManySpeech actually provides” and “how to use it in your scenario”. Filter by “Model field notes” on the [blog](/blog/).
+
+## 3. Read the Five Columns of a Model Table
+
+| Column | How to use it |
+| :--- | :--- |
+| **Model name** | Copy the full name to `--model`; suffixes such as `int8`, `opt`, `timestamp` and `kv` change resource use and output capabilities |
+| **Type** | `Streaming` suits microphones and low latency; `non-streaming` prioritises accuracy on complete audio; ManySpeech also supports `2pass` combinations |
+| **Languages** | Chinese, English, Cantonese, Japanese, Korean, 25 European languages, 40 Eastern languages and more; a specialised model is often more accurate than a broad one |
+| **Punctuation / timestamps** | These describe native model capability, not necessarily final CLI output. The CLI enables a punctuation model by default; SRT/VTT needs timing and models marked “No” usually rely on segmentation |
+| **Download** | Open the ModelScope page to check file lists, versions, licenses and provenance. The CLI downloads a model automatically on first use of `--model` |
+
+## 4. Three Shortest Paths by Scenario
+
+### Path A: Chinese long-form audio, meetings, interviews
+
+Start with the newer **Fun-ASR-Nano** and **FireRedASR2-AED** field notes, then compare the mature **Paraformer timestamp** offline setup. When noise, dialects, hotwords or subtitle timing matter in different ways, run an A/B test on a small sample first.
+
+- [Fun-ASR-Nano: 800M parameters, dialects and far-field recognition](/blog/post-002)
+- [FireRedASR2-AED: Chinese-English, dialects and character-level timestamps](/blog/post-003)
+- [The FunASR family: how to choose between Paraformer and SenseVoice](/blog/post-006)
+
+### Path B: live microphone recognition and 2pass
+
+Look at **K2TransducerAsr / Zipformer online**, **Paraformer online** and **WeNet U2++ online**; then use an offline model as `--model2` for 2pass refinement. If 160ms / 480ms latency tiers matter, check the X-ASR entries in the K2 model table.
+
+- [K2TransducerAsr and Zipformer: streaming engines](/blog/post-007)
+- [WeNet and U2++: unified two-pass decoding](/blog/post-011)
+- [X-ASR-zh-en: a 0.16B bilingual streaming/offline model](/blog/post-001)
+
+### Path C: multilingual, English and low-resource edge devices
+
+- [Whisper and Distil-Whisper: multilingual baselines and ONNX variant selection](/blog/post-012)
+- [Parakeet-TDT: high-throughput English and 25 European languages](/blog/post-010)
+- [Dolphin: 40 Eastern languages and 22 Chinese dialects](/blog/post-005)
+- [Cohere Transcribe: 2B parameters, 14 languages and long audio](/blog/post-004)
+- [Moonshine: compact models for short edge speech](/blog/post-009)
+- [MedASR: the 105M medical dictation model and its boundaries](/blog/post-008)
+
+## 5. Next Steps
+
+- Not installed yet? Read the [installation guide](/cli/getting-started/installation) and [first use](/cli/getting-started/first-use).
+- Want to filter by language, latency, hardware and timestamps? Open the [model selection guide](/cli/models/selection-guide/).
+- Want the papers, benchmarks and limits behind each model? Browse [all articles](/blog/).
 
 
 ---
 
 ## v1.0/en/models/asr/index.md
 
-# Speech Recognition Models
+# Speech Recognition Models at a Glance
 
-Welcome to the speech recognition model catalog. Select a model series from the left sidebar.
+ManySpeech currently offers **11 ASR model families**: from Dolphin for Eastern languages, through the Chinese-focused FunASR / Fun-ASR / FireRedASR lines, to streaming Zipformer, two-pass WeNet, globally multilingual Whisper, Parakeet and Cohere Transcribe, and domain-specific MedASR.
 
-> **Note**  
-> - `int8` = quantized version, smaller size, faster speed  
-> - `kv` / `selfcrosskv` / `selfcrosskvstack` / `opt` = inference optimization versions  
-> - Some models provide HuggingFace or GitHub sources; see each table.
+The table answers three questions: **What is each family best at? Which languages, modes and outputs does it cover? Where can I read the official material and our field notes?** For exact parameters, memory use and model-by-model filenames, open each series page.
 
+| Family | What stands out | Languages, mode and outputs | Model page | Field notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dolphin** | 40 Eastern languages + 22 Chinese dialects; E-Branchformer with joint CTC-Attention; base 0.1B / small 0.4B | Multilingual, offline; timestamps yes, native punctuation no | [DolphinAsr](./dolphin) | [Dolphin model note](/blog/post-005) |
+| **FunASR** | Paraformer non-autoregressive parallel decoding; SeACo-Paraformer Chinese hotwords; SenseVoiceSmall adds rich output such as emotion and audio events | zh/en/yue/ja/ko; Paraformer offline and online, SenseVoice offline; some Paraformer variants add timestamps | [FunASR series](./funasr) | [The FunASR family](/blog/post-006) |
+| **Fun-ASR** | Tongyi Lab's newer end-to-end models; Nano around 800M with dialects/accents, far-field speech and lyrics in music; MLT multilingual sibling | Chinese/English/Japanese and dialects; MLT covers 31 languages; offline; ManySpeech exports support punctuation and timestamps | [Fun-ASR series](./fun-asr) | [Fun-ASR-Nano: an 800M real-speech model](/blog/post-002) |
+| **K2TransducerAsr** | k2-fsa / icefall + sherpa-onnx ecosystem; LSTM, Conformer, Zipformer and CTC branches; large zh/en and multilingual catalogue | zh/en/yue/ko/th/ja/ru/vi and more; online and offline; most have no native punctuation or timestamps | [K2TransducerAsr series](./k2) | [K2TransducerAsr & Zipformer: streaming engines](/blog/post-007) · [X-ASR-zh-en](/blog/post-001) |
+| **FireRedAsr** | Xiaohongshu FireRedTeam AED family; v1/v2 bilingual Chinese-English; v2 adds 20+ dialects/accents, character-level timestamps and singing recognition | Chinese, English and dialects; offline; v2 supports timestamps; some variants add KV optimization | [FireRedAsr series](./fireredasr) | [FireRedASR2-AED model note](/blog/post-003) |
+| **MedAsr** | Google HAI-DEF 105M Conformer specialised for medical dictation; about 5,000 hours of de-identified physician dictation | English medical dictation; offline; site table lists no native punctuation or timestamps; HAI-DEF terms apply | [MedAsr series](./medasr) | [MedASR: a 105M medical model and its boundaries](/blog/post-008) |
+| **moonshine** | On-device / live-command encoder-decoder Transformer with RoPE and variable-length input without padding; tiny/base and multilingual exports | English plus zh/vi/uk/ko/ja/ar/fr exports; offline; punctuation yes, native timestamps no | [moonshine series](./moonshine) | [Moonshine: spending edge compute on speech](/blog/post-009) |
+| **Parakeet** | NVIDIA FastConformer + TDT high-throughput architecture; v2 English, v3 25 European languages; also 110M TDT-CTC and Japanese 0.6B hybrids | English / 25 European languages / Japanese; offline; punctuation, casing and timestamps | [Parakeet series](./parakeet) | [Parakeet-TDT: NVIDIA's 0.6B throughput family](/blog/post-010) |
+| **WeNet** | Production-first U2 / U2++ unified two-pass framework; Conformer streaming and offline models; classic and lightweight | Chinese AISHELL / WenetSpeech, English GigaSpeech; online and offline; site table lists no native punctuation or timestamps | [WeNet series](./wenet) | [WeNet and U2++: serving both ends](/blog/post-011) |
+| **Whisper** | OpenAI large-scale weak supervision; tiny→large and turbo; Distil-Whisper English distillation; community multilingual/Cantonese/Chinese fine-tunes | Multilingual (~99/106 language counts in our tables), English-only and Distil English variants; offline; punctuation and timestamps; some KV variants | [Whisper series](./whisper) | [Whisper and Distil-Whisper: an ONNX selection list](/blog/post-012) |
+| **cohere-transcribe** | Cohere Labs dedicated ASR trained from scratch; 2B, 14 languages, automatic long-audio chunking, high throughput | 14 languages across Europe, Asia and the Middle East; ManySpeech exports are offline; no built-in language ID, native timestamps or diarization | [cohere-transcribe series](./cohere-transcribe) | [cohere-transcribe: a 2B multilingual model](/blog/post-004) |
+
+## Narrowing the Options Quickly
+
+1. **Language first**: Chinese long-form → Fun-ASR / FireRedASR / Paraformer; live speech → Paraformer online / Zipformer / WeNet; English and European languages → Parakeet / Whisper / Dolphin; medical English → MedASR.
+2. **Mode next**: `online` for microphones and low latency, `offline` for archives and accuracy, and `2pass` with an online + offline pair when both matter.
+3. **Check the output**: for SRT/VTT prefer timestamp-capable Paraformer, FireRedASR, Whisper, Parakeet or Dolphin; add `--punc` or a dedicated SeACo model for punctuation and hotwords.
+
+> Always rely on the [model selection guide](/cli/models/selection-guide/asr) and the latest ModelScope pages for exact names. “Native” here describes the model itself, not the final CLI output; ManySpeech still applies post-processing such as punctuation by default.
+
+
+---
+
+## v1.0/en/models/asr/cohere-transcribe.md
+
+# cohere-transcribe Series
+> **Notes**
+>
+> - License: Apache 2.0, available for commercial use and redistribution
+> - Base model sourced from [`CohereLabs/cohere-transcribe-03-2026`](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026), a **2B-parameter Conformer encoder + lightweight Transformer decoder**. Trained from scratch on 500k hours of high-quality audio-text pairs. It delivers up to 3× higher inference throughput compared to other ASR models of similar parameter size.
+> - Input preprocessing: Audio is automatically resampled to 16kHz; multi-channel stereo inputs are averaged to mono and converted to log-Mel spectrograms. Long audio is automatically chunked and reassembled, supporting hour-long transcription tasks.
+> - Output features: **Punctuation is enabled by default and can be disabled via parameter**.
+> - Limitations: **No built-in timestamps, speaker diarization, or automatic language detection**. The target language must be manually specified before inference. Performance is unstable on code-switched audio. Background noise may be hallucinated as transcribed text; VAD (Voice Activity Detection) is recommended as a preprocessing step.
+> - Model performance: Achieves an overall average WER of 5.42% on the official ASR leaderboard. It delivers strong accuracy for meeting recordings and long-form audio, outperforming mainstream open-source ASR models such as Whisper Large v3.
+> - Ecosystem support: Natively compatible with Transformers, vLLM, MLX, Rust and WebGPU. Deployable on web browsers, Apple Silicon, servers and other platforms.
+
+Full supported language & locale mapping:
+```
+zh-CN: Mandarin Chinese
+en-US: English (US), en-GB: English (UK)
+fr-FR: French (France)
+de-DE: German (Germany)
+it-IT: Italian (Italy)
+es-ES: Spanish (Spain)
+pt-PT: Portuguese (Portugal)
+el-GR: Greek (Greece)
+nl-NL: Dutch (Netherlands)
+pl-PL: Polish (Poland)
+ja-JP: Japanese
+ko-KR: Korean
+vi-VN: Vietnamese
+ar-GLA: Arabic, ar-MA: Arabic (Morocco), ar-SA: Arabic (Saudi Arabia), ar-EG: Arabic (Egypt), ar-KW: Arabic (Kuwait), ar-LY: Arabic (Libya), ar-JO: Arabic (Jordan), ar-AE: Arabic (UAE), ar-LVT: Arabic (Levant)
+```
+
+### cohere-transcribe Models
+| Model Name | Type | Supported Languages | Punctuation | Timestamps | Download Link |
+| ----------------------------- | --- | ---- | -- | --- | ------------------------------------------------------------------------------------- |
+| cohere-transcribe-03-2026-int8-onnx | Non-streaming | 14 languages | Toggleable | No | [modelscope](https://modelscope.cn/models/manyeyes/cohere-transcribe-03-2026-int8-onnx) |
 
 ---
 
@@ -300,7 +419,7 @@ SeACoParaformer is a next-generation non-autoregressive speech recognition model
 > - Version identifiers:  
 >   - `v2`: English model, supports punctuation, capitalization, timestamps  
 >   - `v3` / `multilingual`: multilingual model, supports 25 European languages, automatic language detection, punctuation, capitalization, timestamps  
-> - License: v2 and v3 models use **CC-BY-4.0**; CTC models mostly use Apache License 2.0 (check each model page)  
+> - License: varies by version and distribution channel. The current NVIDIA NIM cards list v2 under the **NVIDIA Community Model License** and v3 under the **NVIDIA Open Model License**; the official Hugging Face cards for the 110M English and 0.6B Japanese hybrids state **CC-BY-4.0**. Check the official card matching the downloaded version and the ManySpeech model page  
 > - Use cases: high‑throughput speech transcription, multilingual conversational AI, subtitle generation, voice analytics, etc.
 
 ### 1. Parakeet-TDT English Model (v2)
@@ -313,9 +432,9 @@ SeACoParaformer is a next-generation non-autoregressive speech recognition model
 > - **Architecture**: FastConformer encoder + TDT decoder, 600M parameters  
 > - **Input**: 16 kHz mono‑channel .wav or .flac  
 > - **Output**: text string with punctuation and capitalization  
-> - **Performance**: RTFx of 3380 on the Hugging Face ASR leaderboard  
+> - **Performance**: RTFx of 3386.02 on the Hugging Face ASR leaderboard (NVIDIA technical blog figure)  
 > - **Release**: 2025-05-01  
-> - **License**: CC-BY-4.0, commercial and non‑commercial use allowed  
+> - **License**: the current NVIDIA NIM card lists the NVIDIA Community Model License; the earlier Hugging Face card listed CC-BY-4.0. Check the official card for the downloaded version  
 
 | Model Name | Type | Supported Language | Punctuation | Timestamp | Download Link |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -334,7 +453,7 @@ SeACoParaformer is a next-generation non-autoregressive speech recognition model
 > - **Input**: 16 kHz mono‑channel .wav or .flac  
 > - **Output**: text string with punctuation and capitalization  
 > - **Release**: 2025-08-14 (Hugging Face)  
-> - **License**: CC-BY-4.0, commercial and non‑commercial use allowed  
+> - **License**: NVIDIA Open Model License  
 
 | Model Name | Type | Supported Language | Punctuation | Timestamp | Download Link |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -353,7 +472,7 @@ SeACoParaformer is a next-generation non-autoregressive speech recognition model
 > - **Performance**: average RTFx ~5300 on Hugging Face ASR evaluation sets (A100)  
 > - **Input**: 16 kHz mono‑channel .wav or .flac  
 > - **Output**: text string with punctuation and capitalization  
-> - **License**: Apache License 2.0  
+> - **License**: CC-BY-4.0 (NVIDIA official Hugging Face model card)  
 
 | Model Name | Type | Supported Language | Punctuation | Timestamp | Download Link |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -375,7 +494,7 @@ SeACoParaformer is a next-generation non-autoregressive speech recognition model
 > - **Long audio**: not explicitly specified  
 > - **Input**: 16 kHz mono‑channel .wav or .flac  
 > - **Output**: text string with punctuation  
-> - **License**: Apache License 2.0  
+> - **License**: CC-BY-4.0 (NVIDIA official Hugging Face model card)  
 
 | Model Name | Type | Supported Language | Punctuation | Timestamp | Download Link |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -391,8 +510,9 @@ SeACoParaformer is a next-generation non-autoregressive speech recognition model
 >   - ✅ **CTC 110M English model**: punctuation, capitalization; timestamps via TDT decoder  
 >   - ✅ **CTC 0.6B Japanese model**: punctuation; timestamps via TDT decoder  
 > - All ONNX models are suitable for edge and cloud deployment; int8 versions are smaller and faster  
-> - Licenses: v2/v3 recommend CC-BY-4.0; CTC models mostly Apache 2.0 – check each model page  
+> - Licenses change by version and channel: current NIM cards list v2 under the NVIDIA Community Model License and v3 under the NVIDIA Open Model License; the 110M and Japanese 0.6B official cards state CC-BY-4.0. Before commercial use, check the model card for the downloaded version and its ModelScope page  
 > - The Japanese model’s TDT duration of 4 frames provides significant inference speedup; see NVIDIA official documentation for detailed performance metrics
+
 
 ---
 
@@ -488,7 +608,16 @@ SeACoParaformer is a next-generation non-autoregressive speech recognition model
 
 # Voice Activity Detection (VAD) Models
 
-VAD (Voice Activity Detection) is used to detect human speech segments in audio streams, reducing ASR computation and improving real-time performance.
+VAD (Voice Activity Detection) finds where speech starts and ends in audio. It can run before ASR to remove silence and meaningless noise, or be called on its own through `manyspeech vad` to output speech segments.
+
+## Available Models
+
+| Model | Characteristics | Best for | Documentation |
+| :--- | :--- | :--- | :--- |
+| FSMN-VAD | Balanced accuracy and speed; the ManySpeech default | Meetings, lectures and quiet recordings | [FSMN-VAD series](./fsmn-vad) |
+| Silero-VAD | More robust in noisy environments | Phone, outdoor, far-field and multi-speaker audio | [Silero-VAD series](./silero-vad) |
+
+Use the global `--vad` option to switch VAD inside ASR, for example `manyspeech --vad silero-vad-v6-onnx asr -t online -i mic`. See the [model selection guide](/cli/models/selection-guide/) for full parameters and guidance.
 
 
 ---
@@ -535,7 +664,16 @@ VAD (Voice Activity Detection) is used to detect human speech segments in audio 
 
 # Punctuation Restoration Models
 
-Punctuation models are used for post-processing ASR results to restore punctuation in text, improving readability.
+Punctuation models post-process ASR results or arbitrary text, turning an unpunctuated stream into readable sentences. ManySpeech enables a punctuation model by default in the ASR pipeline and also exposes it separately through `manyspeech punc`.
+
+## Available Models
+
+| Model | Characteristics | Documentation |
+| :--- | :--- | :--- |
+| CT-Transformer | General Chinese/English punctuation restoration with INT8 quantization; the ManySpeech default | [CT-Transformer series](./ct-transformer-punc) |
+| FireRedPunc | Standalone BERT-based punctuation module from FireRedASR2S, supporting Chinese and English restoration | [FireRedPunc series](./firered-punc) |
+
+Example: `manyspeech punc --text "今天天气不错一起去郊游吧"`. To inspect an ASR model's raw output, pass `--punc ""` before the ASR command to disable post-processing. See the [model selection guide](/cli/models/selection-guide/) for more.
 
 
 ---
@@ -585,9 +723,15 @@ Punctuation models are used for post-processing ASR results to restore punctuati
 
 ## v1.0/en/models/tts/index.md
 
-# Tts
+# Speech Synthesis (TTS)
 
-This section is under construction. Content will be added soon.
+> **Status: planned.** The stable ManySpeech-CLI commands and model tables currently focus on speech recognition (ASR), voice activity detection (VAD) and punctuation restoration (PUNC). This TTS section is reserved for future text-to-speech models; no downloadable placeholder models are listed until weights, ONNX exports and CLI parameters are officially available.
+
+While waiting for TTS support, you can explore:
+
+- [Speech Recognition models](../asr/index.md) to prepare reference transcripts for evaluating generated speech;
+- the [model selection guide](/cli/models/selection-guide/) to understand how ManySpeech organises models, languages and deployment tiers;
+- [all articles](/blog/) for papers, benchmarks and deployment boundaries.
 
 
 ---
@@ -621,9 +765,11 @@ TODO: Add content for indextts.
 
 ## v1.0/en/models/audio-sep/index.md
 
-# Audio Sep
+# Audio Separation & Enhancement
 
-This section is under construction. Content will be added soon.
+> **Status: planned for the CLI.** The wider ManySpeech .NET ecosystem has component directions for audio separation, denoising and enhancement, but the current ManySpeech-CLI model tables and subcommands focus on ASR, VAD and PUNC. Audio separation is not yet exposed as a stable CLI feature. This section is reserved for future documentation and lists no unreleased ONNX placeholder models.
+
+Speech enhancement and separation usually sit before ASR: reduce noise or isolate the target speaker, then feed the result to recognition. Explore [VAD models](../vad/index.md) to locate speech, and the AudioSep roadmap notes in the [model selection guide](/cli/models/selection-guide/). This page will be updated when official models and commands are released.
 
 
 ---
@@ -643,44 +789,6 @@ TODO: Add content for mossformer.
 
 TODO: Add content for splitter-voiceprint-sep.
 
-
----
-
-## v1.0/en/models/asr/cohere-transcribe.md
-
-# cohere-transcribe Series
-> **Notes**
->
-> - License: Apache 2.0, available for commercial use and redistribution
-> - Base model sourced from [`CohereLabs/cohere-transcribe-03-2026`](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026), a **2B-parameter Conformer encoder + lightweight Transformer decoder**. Trained from scratch on 500k hours of high-quality audio-text pairs. It delivers up to 3× higher inference throughput compared to other ASR models of similar parameter size.
-> - Input preprocessing: Audio is automatically resampled to 16kHz; multi-channel stereo inputs are averaged to mono and converted to log-Mel spectrograms. Long audio is automatically chunked and reassembled, supporting hour-long transcription tasks.
-> - Output features: **Punctuation is enabled by default and can be disabled via parameter**.
-> - Limitations: **No built-in timestamps, speaker diarization, or automatic language detection**. The target language must be manually specified before inference. Performance is unstable on code-switched audio. Background noise may be hallucinated as transcribed text; VAD (Voice Activity Detection) is recommended as a preprocessing step.
-> - Model performance: Achieves an overall average WER of 5.42% on the official ASR leaderboard. It delivers strong accuracy for meeting recordings and long-form audio, outperforming mainstream open-source ASR models such as Whisper Large v3.
-> - Ecosystem support: Natively compatible with Transformers, vLLM, MLX, Rust and WebGPU. Deployable on web browsers, Apple Silicon, servers and other platforms.
-
-Full supported language & locale mapping:
-```
-zh-CN: Mandarin Chinese
-en-US: English (US), en-GB: English (UK)
-fr-FR: French (France)
-de-DE: German (Germany)
-it-IT: Italian (Italy)
-es-ES: Spanish (Spain)
-pt-PT: Portuguese (Portugal)
-el-GR: Greek (Greece)
-nl-NL: Dutch (Netherlands)
-pl-PL: Polish (Poland)
-ja-JP: Japanese
-ko-KR: Korean
-vi-VN: Vietnamese
-ar-GLA: Arabic, ar-MA: Arabic (Morocco), ar-SA: Arabic (Saudi Arabia), ar-EG: Arabic (Egypt), ar-KW: Arabic (Kuwait), ar-LY: Arabic (Libya), ar-JO: Arabic (Jordan), ar-AE: Arabic (UAE), ar-LVT: Arabic (Levant)
-```
-
-### cohere-transcribe Models
-| Model Name | Type | Supported Languages | Punctuation | Timestamps | Download Link |
-| ----------------------------- | --- | ---- | -- | --- | ------------------------------------------------------------------------------------- |
-| cohere-transcribe-03-2026-int8-onnx | Non-streaming | 14 languages | Toggleable | No | [modelscope](https://modelscope.cn/models/manyeyes/cohere-transcribe-03-2026-int8-onnx) |
 
 ---
 

@@ -1020,7 +1020,8 @@ A：[ModelScope](https://modelscope.cn/profile/manyeyes?tab=model) から手動�
 動作結果が想定通りでない場合は、選定条件を調整し別のモデルを試してください。
 
 ## 次のステップ
-- [モデルライブラリ](/models/getting-started) - モデルの詳細説明
+- [モデルライブラリ](/models/getting-started/index.md) - モデルの詳細説明
+
 
 ---
 

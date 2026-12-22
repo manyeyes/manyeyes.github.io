@@ -17,7 +17,7 @@
 > - Version identifiers:
 >   - `v2`: English model, supports punctuation, capitalization, timestamps
 >   - `v3` / `multilingual`: multilingual model, supports 25 European languages, automatic language detection, punctuation, capitalization, timestamps
-> - License: v2 and v3 models use **CC-BY-4.0**; CTC models mostly use Apache License 2.0 (check each model page)
+> - License: varies by version and distribution channel. The current NVIDIA NIM cards list v2 under the **NVIDIA Community Model License** and v3 under the **NVIDIA Open Model License**; the official Hugging Face cards for the 110M English and 0.6B Japanese hybrids state **CC-BY-4.0**. Check the official card matching the downloaded version and the ManySpeech model page
 > - Use cases: high‑throughput speech transcription, multilingual conversational AI, subtitle generation, voice analytics, etc.
 
 ### 1. Parakeet-TDT English Model (v2)
@@ -31,9 +31,9 @@
 > - **Architecture**: FastConformer encoder + TDT decoder, 600M parameters
 > - **Input**: 16 kHz mono‑channel .wav or .flac
 > - **Output**: text string with punctuation and capitalization
-> - **Performance**: RTFx of 3380 on the Hugging Face ASR leaderboard
+> - **Performance**: RTFx of 3386.02 on the Hugging Face ASR leaderboard (NVIDIA technical blog figure)
 > - **Release**: 2025-05-01
-> - **License**: CC-BY-4.0, commercial and non‑commercial use allowed
+> - **License**: the current NVIDIA NIM card lists the NVIDIA Community Model License; the earlier Hugging Face card listed CC-BY-4.0. Check the official card for the downloaded version
 
 | Model Name                        | Type    | Supported Language | Punctuation | Timestamp | Download Link                                                                             |
 | --------------------------------- | ------- | ------------------ | ----------- | --------- | ----------------------------------------------------------------------------------------- |
@@ -53,7 +53,7 @@
 > - **Input**: 16 kHz mono‑channel .wav or .flac
 > - **Output**: text string with punctuation and capitalization
 > - **Release**: 2025-08-14 (Hugging Face)
-> - **License**: CC-BY-4.0, commercial and non‑commercial use allowed
+> - **License**: NVIDIA Open Model License
 
 | Model Name                                  | Type    | Supported Language                | Punctuation | Timestamp | Download Link                                                                                       |
 | ------------------------------------------- | ------- | --------------------------------- | ----------- | --------- | --------------------------------------------------------------------------------------------------- |
@@ -73,7 +73,7 @@
 > - **Performance**: average RTFx \~5300 on Hugging Face ASR evaluation sets (A100)
 > - **Input**: 16 kHz mono‑channel .wav or .flac
 > - **Output**: text string with punctuation and capitalization
-> - **License**: Apache License 2.0
+> - **License**: CC-BY-4.0 (NVIDIA official Hugging Face model card)
 
 | Model Name                          | Type    | Supported Language | Punctuation | Timestamp         | Download Link                                                                              |
 | ----------------------------------- | ------- | ------------------ | ----------- | ----------------- | ------------------------------------------------------------------------------------------ |
@@ -96,7 +96,7 @@
 > - **Long audio**: not explicitly specified
 > - **Input**: 16 kHz mono‑channel .wav or .flac
 > - **Output**: text string with punctuation
-> - **License**: Apache License 2.0
+> - **License**: CC-BY-4.0 (NVIDIA official Hugging Face model card)
 
 | Model Name                          | Type    | Supported Language | Punctuation | Timestamp | Download Link                                                                              |
 | ----------------------------------- | ------- | ------------------ | ----------- | --------- | ------------------------------------------------------------------------------------------ |
@@ -113,5 +113,5 @@
 >   - ✅ **CTC 110M English model**: punctuation, capitalization; timestamps via TDT decoder
 >   - ✅ **CTC 0.6B Japanese model**: punctuation; timestamps via TDT decoder
 > - All ONNX models are suitable for edge and cloud deployment; int8 versions are smaller and faster
-> - Licenses: v2/v3 recommend CC-BY-4.0; CTC models mostly Apache 2.0 – check each model page
+> - Licenses change by version and channel: current NIM cards list v2 under the NVIDIA Community Model License and v3 under the NVIDIA Open Model License; the 110M and Japanese 0.6B official cards state CC-BY-4.0. Before commercial use, check the model card for the downloaded version and its ModelScope page
 > - The Japanese model’s TDT duration of 4 frames provides significant inference speedup; see NVIDIA official documentation for detailed performance metrics

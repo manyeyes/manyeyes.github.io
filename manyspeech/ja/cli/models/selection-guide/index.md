@@ -259,4 +259,4 @@ A：[ModelScope](https://modelscope.cn/profile/manyeyes?tab=model) から手動�
 
 ## 次のステップ
 
-- [モデルライブラリ](/manyspeech/ja/models/getting-started.md) - モデルの詳細説明
+- [モデルライブラリ](/manyspeech/ja/models/getting-started/index.md) - モデルの詳細説明

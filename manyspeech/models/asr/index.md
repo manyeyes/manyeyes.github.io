@@ -1,15 +1,27 @@
-# 语音识别模型
+# 语音识别模型总览
 
-欢迎浏览语音识别模型目录。请从左侧菜单中选择具体模型系列：
+ManySpeech 当前提供 **11 个 ASR 模型家族**：从专注东方语言的 Dolphin，到中文生态的 FunASR / Fun-ASR / FireRedASR，再到实时流式的 Zipformer、经典两遍解码的 WeNet，以及覆盖全球多语种的 Whisper、Parakeet、Cohere Transcribe 和垂直医疗的 MedASR。
 
-- [DolphinAsr](/manyspeech/models/asr/dolphin.md)
-- [FunASR (Paraformer, SenseVoice)](/manyspeech/models/asr/funasr.md)
-- [Fun-ASR (Nano/MLT)](/manyspeech/models/asr/fun-asr.md)
-- [K2TransducerAsr](/manyspeech/models/asr/k2.md)
-- [FireRedAsr](/manyspeech/models/asr/fireredasr.md)
-- [MedAsr](/manyspeech/models/asr/medasr.md)
-- [moonshine](/manyspeech/models/asr/moonshine.md)
-- [WeNet](/manyspeech/models/asr/wenet.md)
-- [Whisper](/manyspeech/models/asr/whisper.md)
+下面这张表回答三个问题：**每个系列最擅长什么？它覆盖哪些语言和模式？想深入了解时读哪篇官方资料与站内解读？** 具体参数、显存/内存与每个文件名的对应关系，请进入各系列模型页。
 
-每个页面包含详细的模型列表、参数说明和下载链接。
+| 系列                    | 最值得关注的特点                                                                        | 语言、模式与输出                                                                     | 站内模型页                                                               | 深度解读                                                                                                           |
+| :-------------------- | :------------------------------------------------------------------------------ | :--------------------------------------------------------------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------- |
+| **Dolphin**           | 40 种东方语言 + 22 种中国方言；E-Branchformer + 联合 CTC-Attention；base 0.1B / small 0.4B    | 多语种、非流式；支持时间戳，不原生输出标点                                                        | [DolphinAsr](/manyspeech/models/asr/dolphin.md)                     | [Dolphin 模型图鉴](/manyspeech/blog/post-005.md)                                                                   |
+| **FunASR**            | Paraformer 非自回归并行解码；SeACo-Paraformer 中文热词；SenseVoiceSmall 五语种、情感与音频事件等富文本能力     | 中/英/粤/日/韩；Paraformer 有 offline 与 online，SenseVoice 为非流式；部分 Paraformer 版本带时间戳 | [FunASR 系列](/manyspeech/models/asr/funasr.md)                       | [FunASR 家族：Paraformer 与 SenseVoice](/manyspeech/blog/post-006.md)                                              |
+| **Fun-ASR**           | 通义实验室新一代端到端大模型；Nano 约 800M，多方言/口音、远场与音乐背景歌词识别；另有 MLT 多语种                        | 中/英/日及方言，MLT 覆盖 31 种多语言；非流式；ManySpeech 导出支持标点与时间戳                            | [Fun-ASR 系列](/manyspeech/models/asr/fun-asr.md)                     | [Fun-ASR-Nano：800M 真实语音模型](/manyspeech/blog/post-002.md)                                                       |
+| **K2TransducerAsr**   | k2-fsa / icefall + sherpa-onnx 生态；LSTM、Conformer、Zipformer 与 CTC 分支；大量中英及多语种模型  | 中/英/粤/韩/泰/日/俄/越等；同时有 online 与 offline；多数不原生输出标点与时间戳                          | [K2TransducerAsr 系列](/manyspeech/models/asr/k2.md)                  | [K2TransducerAsr 与 Zipformer：流式引擎](/manyspeech/blog/post-007.md) · [X-ASR-zh-en](/manyspeech/blog/post-001.md) |
+| **FireRedAsr**        | 小红书 FireRedTeam 的 AED 系列；v1/v2 中英双语；v2 覆盖 20+ 方言/口音、字级时间戳与歌声识别                  | 中文、英文及方言；非流式；v2 支持时间戳，部分版本带 KV 优化                                            | [FireRedAsr 系列](/manyspeech/models/asr/fireredasr.md)               | [FireRedASR2-AED 模型解读](/manyspeech/blog/post-003.md)                                                           |
+| **MedAsr**            | Google HAI-DEF 的 105M Conformer 医疗听写专用模型；约 5,000 小时去标识化医生口述                     | 英文医疗听写；非流式；站内表标注无原生标点与时间戳；适用 HAI-DEF 条款                                      | [MedAsr 系列](/manyspeech/models/asr/medasr.md)                       | [MedASR：105M 医疗听写模型与边界](/manyspeech/blog/post-008.md)                                                          |
+| **moonshine**         | 面向端侧/实时命令的 Encoder-Decoder Transformer，RoPE 与不补零的变长输入；tiny/base 与多语种导出          | 英文及 zh/vi/uk/ko/ja/ar/fr 等；非流式；支持标点、不原生输出时间戳                                 | [moonshine 系列](/manyspeech/models/asr/moonshine.md)                 | [Moonshine：端侧 ASR 怎样花好每一毫秒](/manyspeech/blog/post-009.md)                                                      |
+| **Parakeet**          | NVIDIA FastConformer + TDT 高吞吐架构；v2 英文、v3 欧洲 25 语种；另有 110M TDT-CTC 与日文 0.6B 混合版 | 英文/25 种欧洲语言/日文；非流式；支持标点、大小写和时间戳                                              | [Parakeet 系列](/manyspeech/models/asr/parakeet.md)                   | [Parakeet-TDT：NVIDIA 的 0.6B 高吞吐家族](/manyspeech/blog/post-010.md)                                               |
+| **WeNet**             | 生产导向的 U2 / U2++ 统一两遍框架；Conformer 流式与非流式模型；经典、轻量                                 | 中文 AISHELL / WenetSpeech、英文 GigaSpeech；online 与 offline；站内表未标注原生标点与时间戳       | [WeNet 系列](/manyspeech/models/asr/wenet.md)                         | [WeNet 与 U2++：一个模型照顾两端](/manyspeech/blog/post-011.md)                                                          |
+| **Whisper**           | OpenAI 大规模弱监督模型；tiny→large 与 turbo；Distil-Whisper 英文蒸馏加速；社区多语种/粤语/中文微调          | 多语种（约 99/106 种口径）、英文专用与 Distil 英文版；非流式；支持标点与时间戳；部分带 KV 加速                    | [Whisper 系列](/manyspeech/models/asr/whisper.md)                     | [Whisper 与 Distil-Whisper：ONNX 选型清单](/manyspeech/blog/post-012.md)                                             |
+| **cohere-transcribe** | Cohere Labs 从零训练的专用 ASR；2B 参数、14 语种、长音频自动分块、高吞吐                                 | 14 种欧亚中东语言；非流式为 ManySpeech 导出；不支持自动语种检测、原生时间戳或说话人分离                          | [cohere-transcribe 系列](/manyspeech/models/asr/cohere-transcribe.md) | [cohere-transcribe：2B 多语种模型](/manyspeech/blog/post-004.md)                                                     |
+
+## 怎么快速缩小范围
+
+1. **先定语言**：中文长音频优先看 Fun-ASR / FireRedASR / Paraformer；实时看 Paraformer online / Zipformer / WeNet；英语和欧洲多语种看 Parakeet / Whisper / Dolphin；医疗英语单独看 MedASR。
+2. **再定模式**：麦克风与低延迟看 `online`；文件归档与高精度看 `offline`；既要实时又要最终质量，用 `2pass` 组合 online + offline。
+3. **最后核对输出**：要 SRT/VTT，优先选带时间戳的 Paraformer、FireRedASR、Whisper、Parakeet、Dolphin 等；做实时标点与热词时，再用 `--punc` 或专门的 SeACo 模型补齐。
+
+> 所有模型名请以[模型选型指南](/manyspeech/cli/models/selection-guide/asr.md)与各 ModelScope 模型页的最新列表为准。本文表格中“原生”指模型本身输出的能力，不代表 ManySpeech CLI 的最终输出格式；ManySpeech 默认还会进行标点等后处理。

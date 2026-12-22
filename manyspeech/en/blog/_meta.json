@@ -4,27 +4,193 @@
     "name": "post-001",
     "label": "2026-06-02 - X-ASR-zh-en: Lightweight High-Accuracy Bilingual Offline Streaming Speech Recognition Model",
     "excerpt": "X-ASR-zh-en is an ultra-lightweight Chinese-English bilingual speech recognition model developed by Shanghai Jiao Tong University, Fudan University, and Huazhong University of Science and Technology. With only 0.16B parameters, it supports unified streaming/offline dual-mode inference, natively handles code-switching, automatic punctuation, and English case normalization. Pure CPU deployment, open-sourced under Apache 2.0, free for commercial use.",
-    "tags": ["ASR", "Speech Recognition", "Bilingual", "Open Source Model", "Lightweight Deployment"]
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "Bilingual",
+      "Open Source Model",
+      "Lightweight Deployment"
+    ],
+    "category": "release"
   },
   {
     "type": "file",
     "name": "post-002",
     "label": "2026-06-04 - Fun-ASR-Nano-2512: An 800M Parameter Speech Recognition Model Trained on Tens of Millions of Hours of Real-World Speech",
     "excerpt": "Fun-ASR-Nano-2512 is a lightweight end-to-end speech recognition model released by Tongyi Lab. With only 800M parameters, it is trained on tens of millions of hours of real speech, supports Chinese, English, Japanese, 7 dialects and 26 accents, and is natively adapted for far-field noisy recognition, music background lyrics recognition, and low-latency real-time transcription. It can be flexibly deployed on pure GPU/CPU, is open-source and commercially usable.",
-    "tags": ["ASR", "Speech Recognition", "End-to-End Model", "Multilingual", "Tongyi Lab", "Lightweight Deployment"]
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "End-to-End Model",
+      "Multilingual",
+      "Tongyi Lab",
+      "Lightweight Deployment"
+    ],
+    "category": "release"
   },
   {
     "type": "file",
     "name": "post-003",
     "label": "2026-06-05 - FireRedASR2-AED: Lightweight High-Precision Chinese-English Bilingual Speech Recognition Model",
     "excerpt": "FireRedASR2-AED is a second-generation industrial-grade speech recognition model developed by Xiaohongshu's FireRedTeam. With just over 1B parameters, it supports Mandarin, over 20 dialects/accents, English, and Chinese-English mixed input, natively supporting character-level timestamps and singing voice recognition. Achieves a CER of only 0.57% on AISHELL-1 and an average dialect CER of 11.67%. Official PyTorch models and community ONNX quantized versions are available, open-sourced under Apache 2.0 for commercial use.",
-    "tags": ["ASR", "Speech Recognition", "Chinese-English Bilingual", "Dialect Recognition", "FireRedTeam", "End-to-End Model", "Lightweight Deployment"]
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "Chinese-English Bilingual",
+      "Dialect Recognition",
+      "FireRedTeam",
+      "End-to-End Model",
+      "Lightweight Deployment"
+    ],
+    "category": "release"
   },
   {
-      "type": "file",
-      "name": "post-004",
-      "label": "2026-09-23 - cohere-transcribe-03-2026: 2B Parameter High-Performance Multilingual Speech Recognition Model",
-      "excerpt": "cohere-transcribe-03-2026 is a high-performance end-to-end speech recognition model released by Cohere Labs. With 2B parameters, it supports 14 languages covering Mandarin Chinese, English, Japanese, Arabic and other languages across Europe, Asia and the Middle East. It natively supports punctuation output and automatic chunking for long-form audio. It achieves an overall WER of only 5.42% on English benchmarks and delivers outstanding performance for meeting recordings and long podcast audio. Official PyTorch weights and community ONNX quantized versions are available. It is open-sourced under Apache 2.0 license for commercial use. The model does not include built-in automatic language detection; the target language must be manually specified during inference. It does not natively output timestamps or support speaker diarization.",
-      "tags": ["ASR", "Speech Recognition", "Multilingual Recognition", "cohere-transcribe", "End-to-End Model", "Lightweight Deployment"]
+    "type": "file",
+    "name": "post-004",
+    "label": "2026-09-23 - cohere-transcribe-03-2026: 2B Parameter High-Performance Multilingual Speech Recognition Model",
+    "excerpt": "cohere-transcribe-03-2026 is a high-performance end-to-end speech recognition model released by Cohere Labs. With 2B parameters, it supports 14 languages covering Mandarin Chinese, English, Japanese, Arabic and other languages across Europe, Asia and the Middle East. It natively supports punctuation output and automatic chunking for long-form audio. It achieves an overall WER of only 5.42% on English benchmarks and delivers outstanding performance for meeting recordings and long podcast audio. Official PyTorch weights and community ONNX quantized versions are available. It is open-sourced under Apache 2.0 license for commercial use. The model does not include built-in automatic language detection; the target language must be manually specified during inference. It does not natively output timestamps or support speaker diarization.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "Multilingual Recognition",
+      "cohere-transcribe",
+      "End-to-End Model",
+      "Lightweight Deployment"
+    ],
+    "category": "release"
+  },
+  {
+    "type": "file",
+    "name": "post-005",
+    "label": "2026-10-08 - Dolphin: 0.1B/0.4B Multilingual Speech Recognition Models for Eastern Languages",
+    "excerpt": "Dolphin is a multilingual speech recognition model jointly developed by Dataocean AI and Tsinghua University, covering 40 Eastern languages and 22 Chinese dialects with more than 210,000 hours of training data. Its base/small models have about 0.1B/0.4B parameters and use an E-Branchformer encoder with a joint CTC-Attention architecture. This article reviews the official specifications and capability boundaries, along with INT8/opt selection and subtitle commands for DolphinAsr ONNX in ManySpeech.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "Dolphin",
+      "Multilingual Recognition",
+      "Eastern Languages",
+      "Open Source Model",
+      "ONNX"
+    ],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-006",
+    "label": "2026-10-16 - The FunASR Family: How Paraformer and SenseVoice Put Speed, Timestamps and Rich Text in One Selection Table",
+    "excerpt": "FunASR is more than a single model name: Paraformer uses a CIF predictor and GLM sampler for non-autoregressive parallel recognition, SeACo-Paraformer targets Chinese hotwords, and SenseVoiceSmall offers five languages plus rich-text capabilities such as emotion and audio events. Drawing on the official papers and the ManySpeech model table, this article clarifies training data, speed claims, licensing boundaries and how to use the offline, streaming and 2pass modes.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "FunASR",
+      "Paraformer",
+      "SenseVoice",
+      "SeACo",
+      "Open Source Model"
+    ],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-007",
+    "label": "2026-10-24 - K2TransducerAsr and Zipformer: Streaming Recognition Engines Built for Real-Time Speech",
+    "excerpt": "K2TransducerAsr is backed by the k2-fsa ecosystem, with icefall for training and sherpa-onnx for deployment. Zipformer uses a U-Net-like multi-scale encoder, BiasNorm, Swoosh activations and the ScaledAdam optimizer to reduce compute and memory overhead. This article explains the differences between Transducer and CTC, ManySpeech's online and offline model landscape, 2pass dual-model fusion, and the key boundaries for real-time subtitle selection.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "K2",
+      "Zipformer",
+      "Transducer",
+      "Streaming Recognition",
+      "Open Source Model"
+    ],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-008",
+    "label": "2026-11-01 - MedASR: Google's 105M Medical Dictation Model and the Boundaries You Must Understand Before Local Deployment",
+    "excerpt": "MedASR is a 105M-parameter Conformer model from Google Health AI Developer Foundations, trained on about 5,000 hours of de-identified physician dictation. It reports a WER of 5.2% on chest X-ray dictation, but it is an English medical dictation model under HAI-DEF terms rather than Apache/MIT. This article also covers how to use ManySpeech's medasr-onnx, along with privacy compliance and manual review checklists.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "MedASR",
+      "Medical Speech",
+      "English Recognition",
+      "Vertical Domain",
+      "Conformer",
+      "ONNX"
+    ],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-009",
+    "label": "2026-11-09 - Moonshine: No 30-Second Padding — How On-Device ASR Spends Every Millisecond on Speech",
+    "excerpt": "Moonshine uses a RoPE encoder-decoder and variable-length training without zero padding to focus on-device real-time transcription compute on actual speech. The official paper reports that transcribing 10 seconds of audio takes about one-fifth of the computation of Whisper tiny-en. This article compares the new 2026 Moonshine Voice streaming models with ManySpeech's older tiny/base ONNX exports, clarifying language coverage, licensing, and real-time capabilities so the two generations are not confused.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "Moonshine",
+      "On-Device AI",
+      "Lightweight Model",
+      "RoPE",
+      "ONNX",
+      "Open Source Model"
+    ],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-010",
+    "label": "2026-11-17 - Parakeet-TDT: NVIDIA's 0.6B High-Throughput Speech Recognition Family — How It Achieves Both Speed and Accuracy",
+    "excerpt": "Parakeet-TDT pairs a FastConformer encoder with a TDT decoder that predicts both tokens and frame durations. v2 achieved 6.05% average WER and 3386.02 RTFx in the official blog, while v3 expands to 25 European languages with an official leaderboard average WER of 6.34%. This article compares v2/v3, the 110M hybrid model, and the Japanese version, explains ManySpeech ONNX usage, and clarifies easily confused licensing and long-audio boundaries.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "Parakeet",
+      "NVIDIA",
+      "FastConformer",
+      "TDT",
+      "Multilingual Recognition",
+      "ONNX",
+      "Open Source Model"
+    ],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-011",
+    "label": "2026-11-25 - WeNet and U2++: How One Model Serves Both Streaming and Offline",
+    "excerpt": "WeNet is designed with production deployment as a core principle: U2 unifies streaming CTC and offline attention two-pass decoding with a shared encoder, and U2++ adds a right-to-left attention decoder. The WeNet 2.0 paper reports up to about 10% relative improvement. This article explains how U2++ works, reviews ManySpeech's AISHELL, WenetSpeech, and GigaSpeech ONNX models, and clarifies how they differ from new upstream features in 2026.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "WeNet",
+      "U2++",
+      "Conformer",
+      "Streaming Recognition",
+      "ONNX",
+      "Open Source Model"
+    ],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-012",
+    "label": "2026-12-22 - Whisper and Distil-Whisper: Classic Baselines for Multilingual Recognition — How to Choose the Right ONNX Version",
+    "excerpt": "Whisper is trained on 680,000 hours of weakly supervised data and offers six model sizes from tiny to large and turbo; Distil-Whisper uses knowledge distillation for about 6x speed and a smaller footprint, but the official versions target English only. This article summarizes official specifications and the hallucination and translation limitations of both models, then reviews ManySpeech's KV, INT8, multilingual, Cantonese, and community fine-tuned ONNX versions to provide an actionable selection checklist.",
+    "tags": [
+      "ASR",
+      "Speech Recognition",
+      "Whisper",
+      "Distil-Whisper",
+      "OpenAI",
+      "Multilingual Recognition",
+      "ONNX",
+      "Open Source Model"
+    ],
+    "category": "model"
   }
 ]

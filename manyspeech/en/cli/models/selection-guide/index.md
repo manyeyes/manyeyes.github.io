@@ -275,4 +275,4 @@ Follow this order to filter models in the list, put the resulting model name aft
 
 ## Next Steps
 
-- [Model Library](/manyspeech/en/models/getting-started.md) - Detailed model documentation
+- [Model Library](/manyspeech/en/models/getting-started/index.md) - Detailed model documentation

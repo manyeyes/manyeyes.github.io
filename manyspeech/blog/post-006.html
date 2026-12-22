@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunASR 家族：Paraformer 与 SenseVoice，怎样把速度、时间戳和富文本放进同一张选型表 - ManySpeech</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const isDark = !saved || saved === 'auto' ? preferDark : saved === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<script>var _hmt=_hmt||[];(function(){var h=document.createElement("script");h.src="https://hm.baidu.com/hm.js?c5cc9be664702972dd979661253d614b";var d=document.getElementsByTagName("script")[0];d.parentNode.insertBefore(h,d);})();</script>
+<link href="/manyspeech/static/css/styles.4df3f17698.css" rel="stylesheet">
+<script defer src="/manyspeech/static/js/styles.33f491dfde.js"></script>
+<script defer src="/manyspeech/static/js/lib-react.6183db352a.js"></script>
+<script defer src="/manyspeech/static/js/lib-router.1d1d7bfd6f.js"></script>
+<script defer src="/manyspeech/static/js/7359.8ce7ac8eb2.js"></script>
+<script defer src="/manyspeech/static/js/index.8b55a36b4f.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.12">
+<link rel="icon" href="/manyspeech/manyspeech-icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FunASR 家族：Paraformer 与 SenseVoice，怎样把速度、时间戳和富文本放进同一张选型表 - ManySpeech">
+<meta name="description" content="轻量化本地语音识别工具">
+<meta property="og:description" content="轻量化本地语音识别工具"></head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preload" as="image" href="/manyspeech/manyspeech-light-logo.webp"/><link rel="preload" as="image" href="/manyspeech/manyspeech-dark-logo.webp"/><div class="ms-reading-progress" aria-hidden="true"><span style="transform:scaleX(0)"></span></div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/manyspeech/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/manyspeech/manyspeech-light-logo.webp" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/manyspeech/manyspeech-dark-logo.webp" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">搜索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item"><a href="/manyspeech/cli/getting-started/index.html" class="rp-nav-menu__item__container rp-link">命令行</a></li><li class="rp-nav-menu__item"><a href="/manyspeech/models/getting-started/index.html" class="rp-nav-menu__item__container rp-link">模型库</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/manyspeech/blog/index.html" class="rp-nav-menu__item__container rp-link">博客</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">简体中文<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/manyspeech/en/blog/post-006.html" class="rp-hover-group__item__link rp-link" aria-label="English" lang="en" hrefLang="en" rel="alternate">English</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/manyspeech/post-006.html" class="rp-hover-group__item__link rp-link" aria-label="简体中文" lang="zh" hrefLang="zh" rel="alternate">简体中文</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/manyspeech/ja/blog/post-006.html" class="rp-hover-group__item__link rp-link" aria-label="日本語" lang="ja" hrefLang="ja" rel="alternate">日本語</a></li></ul></li><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/manyeyes/manyspeech" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-langs"><div class="rp-nav-screen-langs__left">语言</div><div class="rp-nav-screen-langs__right">简体中文<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-screen-langs__icon "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div></div><div class="rp-nav-screen-langs-group" style="display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-nav-screen-langs-group__inner"><a href="/manyspeech/en/blog/post-006.html" class="rp-nav-screen-langs-group__item rp-link" hrefLang="en" lang="en" rel="alternate">English</a><span class="rp-nav-screen-langs-group__item rp-nav-screen-langs-group__item--active" aria-current="page" aria-disabled="true">简体中文</span><a href="/manyspeech/ja/blog/post-006.html" class="rp-nav-screen-langs-group__item rp-link" hrefLang="ja" lang="ja" rel="alternate">日本語</a></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/manyeyes/manyspeech" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/manyspeech/blog/post-001.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-02 - X-ASR-zh-en：轻量高精度中英双语离线流式语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-002.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-04 - Fun-ASR-Nano-2512：千万小时真实语音训练的800M参数语音识别大模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-003.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-05 - FireRedASR2-AED：轻量高精度中英双语语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-004.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-09-23 - cohere-transcribe-03-2026：2B参数高性能多语种语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-005.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-08 - Dolphin：面向东方语言的 0.1B / 0.4B 多语种语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-006.html" class="rp-sidebar-item rp-sidebar-item--active rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-16 - FunASR 家族：Paraformer 与 SenseVoice，怎样把速度、时间戳和富文本放进同一张选型表</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-007.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-24 - K2TransducerAsr 与 Zipformer：为实时语音而生的流式识别引擎</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-008.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-01 - MedASR：Google 的 105M 医疗听写模型，以及本地部署前必须弄清的边界</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-009.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-09 - Moonshine：不做 30 秒填充，端侧 ASR 怎样把每一毫秒都花在说话上</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-010.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-17 - Parakeet-TDT：NVIDIA 的 0.6B 高吞吐语音识别家族，快与准怎样同时成立</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-011.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-25 - WeNet 与 U2++：一个模型，怎样同时照顾流式与离线两端</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-012.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-12-22 - Whisper 与 Distil-Whisper：多语种识别的经典基线，怎样在 ONNX 上选对版本</span></div><div class="rp-sidebar-item__right"></div></a></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="funasr-家族paraformer-与-sensevoice怎样把速度时间戳和富文本放进同一张选型表"><a href="#funasr-家族paraformer-与-sensevoice怎样把速度时间戳和富文本放进同一张选型表" class="rp-header-anchor rp-link" aria-hidden="true">#</a>FunASR 家族：Paraformer 与 SenseVoice，怎样把速度、时间戳和富文本放进同一张选型表<!-- --> </h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<h2 class="rp-toc-include" id="一项目背景与研发团队"><a href="#一项目背景与研发团队" class="rp-header-anchor rp-link" aria-hidden="true">#</a>一、项目背景与研发团队</h2>
+<p><strong>FunASR</strong> 是由阿里巴巴达摩院语音实验室开源并持续维护的基础端到端语音识别工具包。按照官方仓库介绍，它不只做语音识别，还提供 VAD、标点恢复、语言模型、说话人验证、说话人分离与多说话人 ASR 等能力，目标是把学术研究与工业应用连接起来。其代表性模型 <strong>Paraformer-large</strong> 是工业级非自回归端到端语音识别模型，论文发表于 INTERSPEECH 2022。</p>
+<p><strong>SenseVoice</strong> 则属于 <strong>FunAudioLLM</strong> 模型家族，论文题为 <em>FunAudioLLM: Voice Understanding and Generation Foundation Models for Natural Interaction Between Humans and LLMs</em>（<a href="https://arxiv.org/abs/2407.04051" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2407.04051</a>）。目前公开的 checkpoint 是 <strong>SenseVoiceSmall</strong>，官方仓库已迁移至 QwenAudio/SenseVoice；ManySpeech 将它与其他 FunASR 模型统一归在“FunASR 系列”页面下，方便按 ONNX 文件名选型。本文也沿用这一站内归类，但会区分二者在上游的团队、论文与许可口径。</p>
+<h2 class="rp-toc-include" id="二家族里到底有哪些模型"><a href="#二家族里到底有哪些模型" class="rp-header-anchor rp-link" aria-hidden="true">#</a>二、家族里到底有哪些模型</h2>
+<p>初学者最容易把“FunASR”当成某一个模型名。实际上，它更像一个工具箱加一组模型；在 ManySpeech 的模型表中，和它直接相关的是以下几类：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">类别</th><th style="text-align:left">代表模型</th><th style="text-align:left">官方公开定位</th><th style="text-align:left">ManySpeech 里的常见形态</th></tr></thead><tbody><tr><td style="text-align:left">Paraformer</td><td style="text-align:left">Paraformer-large</td><td style="text-align:left">220M 参数，非流式/流式，擅长中文与英文；官方仓库列出中文 6 万小时、英文 5 万小时训练口径</td><td style="text-align:left"><code>paraformer-large-zh-en-…-offline</code>、<code>…-online</code>，部分带 <code>timestamp</code></td></tr><tr><td style="text-align:left">多语言/方言 Paraformer</td><td style="text-align:left">zh / yue / en 多语言版</td><td style="text-align:left">面向中、粤、英混合场景的社区训练版本</td><td style="text-align:left"><code>paraformer-large-zh-yue-en-…</code> 系列</td></tr><tr><td style="text-align:left">SeACo-Paraformer</td><td style="text-align:left"><code>paraformer-seaco-large-zh-…</code></td><td style="text-align:left">面向中文的热词定制模型，解耦热词模块与 ASR，用后验概率融合进行激励</td><td style="text-align:left"><code>paraformer-seaco-large-zh-timestamp-onnx-offline</code></td></tr><tr><td style="text-align:left">SenseVoice</td><td style="text-align:left">SenseVoiceSmall</td><td style="text-align:left">非自回归、多语种、带情感与音频事件等富文本输出能力</td><td style="text-align:left"><code>sensevoice-small-onnx</code>、<code>sensevoice-small-int8-onnx</code> 等</td></tr></tbody></table></div>
+<p>一个非常重要的口径差异：SenseVoice 的研究论文描述的是覆盖 <strong>50 多种语言</strong>、使用超过 40 万小时数据的更广泛研究，但当前对外发布的 <strong>SenseVoiceSmall checkpoint 只支持中文、粤语、英文、日文和韩文</strong> 的 ASR 与语种识别。不能把论文中的研究范围直接写成“这个开源权重支持 50 多种语言”。</p>
+<h2 class="rp-toc-include" id="三架构一条更快地并行输出一条读出更多信息"><a href="#三架构一条更快地并行输出一条读出更多信息" class="rp-header-anchor rp-link" aria-hidden="true">#</a>三、架构：一条“更快地并行输出”，一条“读出更多信息”</h2>
+<h3 class="rp-toc-include" id="31-paraformer非自回归并不等于牺牲精度"><a href="#31-paraformer非自回归并不等于牺牲精度" class="rp-header-anchor rp-link" aria-hidden="true">#</a>3.1 Paraformer：非自回归并不等于牺牲精度</h3>
+<p>自回归（AR）Transformer 逐 token 生成，精度好，但推理时延难以压缩。单步非自回归（NAR）虽然能并行输出，却有两个难点：一是不知道该生成多少个 token，二是输出 token 之间缺少上下文依赖建模。</p>
+<p>Paraformer 的论文给出了两项关键设计：</p>
+<ol>
+<li><strong>CIF-based predictor</strong>：用连续积分与激发（Continuous Integrate-and-Fire）预测输出 token 数量，并生成对应的隐变量；</li>
+<li><strong>Glancing Language Model（GLM）sampler</strong>：生成语义嵌入，加强非自回归解码器对上下文相互依赖的建模。</li>
+</ol>
+<p>论文还引入负样本策略做最小词错误率训练，并在 AISHELL-1、AISHELL-2 与一个工业级 2 万小时任务上报告：在达到与当时最先进 AR Transformer 可比性能的同时，实现 <strong>10 倍以上加速</strong>。这是一个有明确实验条件的论文结论，不应理解为“在任何机器、任一模型上都比所有自回归模型快 10 倍”。</p>
+<h3 class="rp-toc-include" id="32-sensevoicesmall识别之外还输出标签"><a href="#32-sensevoicesmall识别之外还输出标签" class="rp-header-anchor rp-link" aria-hidden="true">#</a>3.2 SenseVoiceSmall：识别之外还输出标签</h3>
+<p>SenseVoiceSmall 采用非自回归端到端框架。官方 README 列出的能力包括：</p>
+<ul>
+<li>中文、粤语、英文、日文、韩文五语种语音识别；</li>
+<li>语种识别（LID）；</li>
+<li>语音情感识别（SER）；</li>
+<li>声学事件分类与检测（AEC / AED），如音乐、掌声、笑声、哭声、咳嗽等。</li>
+</ul>
+<p>官方给出的效率对比是：在所设定的 benchmark 中，SenseVoiceSmall 的推理速度比 Whisper-Small 快 5 倍以上、比 Whisper-Large 快 15 倍。这里同样要连同模型配置、硬件与测试脚本一起理解，不能当作所有部署环境下的固定倍数。</p>
+<p>需要特别提醒：<strong>ManySpeech 当前模型表主要承诺的是 ASR 转写、标点与时间戳等信息；是否输出情感/音频事件标签，不在这些 ONNX 模型页的统一能力说明里。</strong> 如果你的业务需要 SER/AED，请先在目标转换版上验证输出结构，或者回到官方 FunASR/SenseVoice 运行时评估，不要仅凭上游论文推断 ManySpeech CLI 已暴露这些富文本字段。</p>
+<h2 class="rp-toc-include" id="四许可代码模型权重和转换版要分开看"><a href="#四许可代码模型权重和转换版要分开看" class="rp-header-anchor rp-link" aria-hidden="true">#</a>四、许可：代码、模型权重和转换版要分开看</h2>
+<p>FunASR 仓库代码采用 <strong>MIT License</strong>，但它的预训练模型另有独立的模型许可协议。SenseVoice 的代码同样采用 MIT，模型权重则单独发布，当前官方仓库明确提醒：SenseVoiceSmall 的许可讨论仍在进行，使用前应核对具体模型卡、版本与 <code>MODEL_LICENSE</code> 文本。ManySpeech 的 ONNX 导出又是另一层产物，需核对它在 ModelScope 上的模型页说明。</p>
+<p>因此，企业落地时不要只看到“项目是 MIT”就认为所有模型都可无条件商用。更稳妥的做法是：分别记录“代码许可、上游权重许可、ManySpeech 转换版权重许可”，并把你实际下载的模型版本号一起归档。</p>
+<h2 class="rp-toc-include" id="五在-manyspeech-中选择与调用"><a href="#五在-manyspeech-中选择与调用" class="rp-header-anchor rp-link" aria-hidden="true">#</a>五、在 ManySpeech 中选择与调用</h2>
+<p>ManySpeech 把 Paraformer、SeACo-Paraformer 与 SenseVoice 都做成了 ONNX 模型，统一通过 <code>manyspeech asr</code> 调用。站内模型表给出的关键差异可以浓缩成这张表：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">你的首要目标</th><th style="text-align:left">建议优先看</th><th style="text-align:left">注意点</th></tr></thead><tbody><tr><td style="text-align:left">中文/英文离线转写 + 原生时间戳</td><td style="text-align:left"><code>paraformer-large-zh-en-timestamp-onnx-offline</code></td><td style="text-align:left">模型表标注非流式；输出时间戳，适合做字幕与段落定位</td></tr><tr><td style="text-align:left">麦克风低延迟</td><td style="text-align:left"><code>paraformer-large-zh-en-onnx-online</code></td><td style="text-align:left">流式精度通常与离线会有差异，重要内容可用 2pass 精修</td></tr><tr><td style="text-align:left">中文热词/专名</td><td style="text-align:left"><code>paraformer-seaco-large-zh-timestamp-onnx-offline</code></td><td style="text-align:left">热词能力来自 SeACo；具体热词参数以当前 CLI 帮助为准</td></tr><tr><td style="text-align:left">中/粤/英混合</td><td style="text-align:left"><code>paraformer-large-zh-yue-en-…</code></td><td style="text-align:left">注意 2024 年社区版本的命名与来源，必要时对比质量</td></tr><tr><td style="text-align:left">短音频、多语种、富文本标签</td><td style="text-align:left"><code>sensevoice-small-int8-onnx</code></td><td style="text-align:left">五语种；ManySpeech ONNX 表未承诺情感/事件字段，需实测</td></tr></tbody></table></div>
+<p>几条可直接使用的命令：</p>
+<div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># 中文会议录音：Paraformer 离线 + 时间戳 + SRT</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> offline</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> file</span><span style="color:var(--shiki-token-string)"> -f</span><span style="color:var(--shiki-token-string-expression)"> &quot;meeting_zh.wav&quot;</span><span style="color:var(--shiki-token-string)"> --format</span><span style="color:var(--shiki-token-string)"> srt</span><span style="color:var(--shiki-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  --model</span><span style="color:var(--shiki-token-string)"> paraformer-large-zh-en-timestamp-onnx-offline</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)"># 麦克风实时出字：Paraformer online</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> online</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> mic</span><span style="color:var(--shiki-token-string)"> --model</span><span style="color:var(--shiki-token-string)"> paraformer-large-zh-en-onnx-online</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)"># 短音频多语种：SenseVoiceSmall 的 INT8 ONNX 版</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> offline</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> file</span><span style="color:var(--shiki-token-string)"> -f</span><span style="color:var(--shiki-token-string-expression)"> &quot;short_multilingual.wav&quot;</span><span style="color:var(--shiki-token-string)"> --model</span><span style="color:var(--shiki-token-string)"> sensevoice-small-int8-onnx</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)"># 2pass：online 负责快速草稿，离线 SeACo-Paraformer 负责最终精修与时间戳</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> 2pass</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> mic</span><span style="color:var(--shiki-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  --model</span><span style="color:var(--shiki-token-string)"> paraformer-large-zh-en-onnx-online</span><span style="color:var(--shiki-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  --model2</span><span style="color:var(--shiki-token-string)"> paraformer-seaco-large-zh-timestamp-onnx-offline</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>ManySpeech CLI 默认会启用标点恢复；如果你要评估模型原生标点，可以在全局选项中传入 <code>--punc &quot;&quot;</code> 关闭它。对于 SenseVoice 这种自带标点与逆文本正则化能力的模型，建议分别测试“原生输出”和“再经过 PUNC”的差异，避免重复处理或把中文/英文标点规则混在一起。</p>
+<h2 class="rp-toc-include" id="六典型应用场景"><a href="#六典型应用场景" class="rp-header-anchor rp-link" aria-hidden="true">#</a>六、典型应用场景</h2>
+<ul>
+<li><strong>会议与课程录音转写</strong>：Paraformer 离线带时间戳版本配合 VAD 分块和 SRT 输出，适合长音频归档与回看；</li>
+<li><strong>实时字幕、语音输入</strong>：Paraformer online 做低延迟草稿，必要时接入 2pass 或离线后处理；</li>
+<li><strong>领域热词</strong>：品牌名、人名、产品名集中的中文场景，可优先验证 SeACo-Paraformer；</li>
+<li><strong>多语种短音频或混合语料</strong>：SenseVoiceSmall 对中、粤、英、日、韩有统一模型，适合先做基线；</li>
+<li><strong>情感/事件分析研究</strong>：请使用官方 SenseVoice 运行时，或在转换版中确认支持这些输出后再投入生产。</li>
+</ul>
+<h2 class="rp-toc-include" id="七开源渠道与许可信息"><a href="#七开源渠道与许可信息" class="rp-header-anchor rp-link" aria-hidden="true">#</a>七、开源渠道与许可信息</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">资源</th><th style="text-align:left">地址</th></tr></thead><tbody><tr><td style="text-align:left">FunASR 官方仓库</td><td style="text-align:left"><a href="https://github.com/modelscope/FunASR" target="_blank" rel="noopener noreferrer" class="rp-link">github.com/modelscope/FunASR</a></td></tr><tr><td style="text-align:left">Paraformer 论文</td><td style="text-align:left"><a href="https://arxiv.org/abs/2206.08317" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2206.08317</a></td></tr><tr><td style="text-align:left">SenseVoice 官方仓库</td><td style="text-align:left"><a href="https://github.com/QwenAudio/SenseVoice" target="_blank" rel="noopener noreferrer" class="rp-link">github.com/QwenAudio/SenseVoice</a></td></tr><tr><td style="text-align:left">FunAudioLLM 论文</td><td style="text-align:left"><a href="https://arxiv.org/abs/2407.04051" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2407.04051</a></td></tr><tr><td style="text-align:left">ManySpeech 模型文档</td><td style="text-align:left"><a href="/manyspeech/models/asr/funasr.html" class="rp-link">FunASR 系列</a></td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="八参考资料"><a href="#八参考资料" class="rp-header-anchor rp-link" aria-hidden="true">#</a>八、参考资料</h2>
+<ol>
+<li>Gao Z, Zhang S, McLoughlin I, Yan Z. <em>Paraformer: Fast and Accurate Parallel Transformer for Non-autoregressive End-to-End Speech Recognition</em>[C]. INTERSPEECH 2022. <a href="https://arxiv.org/abs/2206.08317" target="_blank" rel="noopener noreferrer" class="rp-link">https://arxiv.org/abs/2206.08317</a>。</li>
+<li>An K, Chen Q, Deng C, et al. <em>FunAudioLLM: Voice Understanding and Generation Foundation Models for Natural Interaction Between Humans and LLMs</em>[EB/OL]. arXiv:2407.04051, 2024. <a href="https://arxiv.org/abs/2407.04051" target="_blank" rel="noopener noreferrer" class="rp-link">https://arxiv.org/abs/2407.04051</a>。</li>
+<li>modelscope/FunASR. <em>FunASR: A Fundamental End-to-End Speech Recognition Toolkit</em> README[EB/OL]. <a href="https://github.com/modelscope/FunASR" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/modelscope/FunASR</a>，访问日期：2026-12-22。</li>
+<li>QwenAudio/SenseVoice. <em>SenseVoice</em> README[EB/OL]. <a href="https://github.com/QwenAudio/SenseVoice" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/QwenAudio/SenseVoice</a>，访问日期：2026-12-22。</li>
+<li>ManySpeech 文档. <em>FunASR 系列</em>与<em>模型选型指南</em>[EB/OL]. 站内路径：<code>/models/asr/funasr</code>、<code>/cli/models/selection-guide/</code>，访问日期：2026-12-22。</li>
+</ol>
+<blockquote>
+<p>说明：本文的模型规格、训练数据口径、论文结论与许可以官方论文/仓库为准；ManySpeech 模型名、导出形态与命令来自本站文档。上游 README 与许可声明可能更新，正式发布前请再次核对对应模型卡。</p>
+</blockquote><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/manyspeech/blog/post-005.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>2026-10-08 - Dolphin：面向东方语言的 0.1B / 0.4B 多语种语音识别模型</span></span></a><a href="/manyspeech/blog/post-007.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>2026-10-24 - K2TransducerAsr 与 Zipformer：为实时语音而生的流式识别引擎</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#一项目背景与研发团队" class="rp-toc-item rp-link" title="一、项目背景与研发团队" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">一、项目背景与研发团队</span></a><a href="#二家族里到底有哪些模型" class="rp-toc-item rp-link" title="二、家族里到底有哪些模型" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">二、家族里到底有哪些模型</span></a><a href="#三架构一条更快地并行输出一条读出更多信息" class="rp-toc-item rp-link" title="三、架构：一条“更快地并行输出”，一条“读出更多信息”" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">三、架构：一条“更快地并行输出”，一条“读出更多信息”</span></a><a href="#31-paraformer非自回归并不等于牺牲精度" class="rp-toc-item rp-link" title="3.1 Paraformer：非自回归并不等于牺牲精度" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">3.1 Paraformer：非自回归并不等于牺牲精度</span></a><a href="#32-sensevoicesmall识别之外还输出标签" class="rp-toc-item rp-link" title="3.2 SenseVoiceSmall：识别之外还输出标签" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">3.2 SenseVoiceSmall：识别之外还输出标签</span></a><a href="#四许可代码模型权重和转换版要分开看" class="rp-toc-item rp-link" title="四、许可：代码、模型权重和转换版要分开看" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">四、许可：代码、模型权重和转换版要分开看</span></a><a href="#五在-manyspeech-中选择与调用" class="rp-toc-item rp-link" title="五、在 ManySpeech 中选择与调用" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">五、在 ManySpeech 中选择与调用</span></a><a href="#六典型应用场景" class="rp-toc-item rp-link" title="六、典型应用场景" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">六、典型应用场景</span></a><a href="#七开源渠道与许可信息" class="rp-toc-item rp-link" title="七、开源渠道与许可信息" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">七、开源渠道与许可信息</span></a><a href="#八参考资料" class="rp-toc-item rp-link" title="八、参考资料" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">八、参考资料</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div><div class="blog-post-footer"><div class="blog-post-footer__inner"><p>读到这里，不妨回到全部文章，继续探索另一个模型。</p><a href="/manyspeech/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg><span>返回博客列表</span></a></div></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

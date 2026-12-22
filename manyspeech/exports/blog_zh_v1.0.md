@@ -1025,6 +1025,933 @@ cohere-transcribe-03-2026 模型基于 **500,000 小时人工筛选高质量音�
 
 ---
 
+## v1.0/zh/blog/post-005.md
+
+# Dolphin：面向东方语言的 0.1B / 0.4B 多语种语音识别模型
+
+## 一、项目背景与研发团队
+
+Dolphin 是由 **Dataocean AI 与清华大学**联合研发的多语种、多任务语音识别模型，相关技术报告于 **2025 年 3 月 26 日**公开（[arXiv:2503.20212](https://arxiv.org/abs/2503.20212)）。它不是只针对单一语言的通用 Whisper 复刻，而是把研究重点放在东亚、南亚、东南亚与中东的 **40 种东方语言**，并同时覆盖 **22 种中国方言**。
+
+官方仓库明确以 **Apache 2.0** 协议开放代码与模型权重。到 2026 年 5 月，上游又发布了 Dolphin-CN-Dialect 系列，加入中文方言的 base、small 以及 streaming、prompt 等变体。需要区分的是：**ManySpeech 当前模型表收录的是 DolphinAsr 的 base 与 small 两个多语种 ONNX 系列**；上游新增的方言、流式或热词变体，是否已有对应 ONNX 导出，应以 ManySpeech 模型页为准。
+
+## 二、模型概览与能力边界
+
+根据官方 README 与论文，Dolphin 的主要规格如下：
+
+| 项目 | 官方公开信息 |
+| :--- | :--- |
+| 研发方 | Dataocean AI、清华大学 |
+| 语言覆盖 | 40 种东方语言，另支持 22 种中国方言 |
+| 已公开的通用型号 | base：0.1B 参数；small：0.4B 参数 |
+| 训练数据 | 超过 210,000 小时，包含 DataoceanAI 自有数据与开源数据集 |
+| 任务 | 语音识别、语音活动检测（VAD）、语音分段、语种识别（LID） |
+| 许可 | Apache 2.0 |
+
+上游 README 的型号表中，medium（0.9B）与 large（1.7B）列在规划中，未标注为已公开。因此，当我们在 ManySpeech 里讨论 Dolphin 的“轻量部署”时，对象主要是 **base 与 small**，不宜把未发布的 larger 型号算进可选范围。
+
+Dolphin 的一个关键设计是**两级语言标记**：第一级指定语言（如 `<zh>`、`<ja>`），第二级再指定地区（如 `<CN>`、`<JP>`）。这样做是为了在同一套模型中更细致地区分地区差异与方言变体，也解释了为什么论文强调“Eastern languages”而不是笼统的多语言。官方同时明确，Dolphin **不支持翻译任务**，并移除了 Whisper 中的 previous text 及其相关 token。
+
+## 三、架构与训练思路
+
+按官方论文与仓库说明，Dolphin 整体沿用 Whisper / OWSM 一类 Encoder-Decoder 思路，但做了面向东方语言的多项调整：
+
+1. **联合 CTC-Attention 架构**：编码器输出同时服务 CTC 与 Attention 解码，而不是纯自回归解码一条路径。
+2. **E-Branchformer 编码器 + 标准 Transformer 解码器**：官方 README 明确写出这一组合，而不是简单照搬 Whisper 的编码器。
+3. **多任务数据格式**：一个模型除了转写，还能完成 VAD、分段与语种识别；这让 Dolphin 不只是一段“声学模型 + 语言模型”的拼接。
+4. **两层语言与地区 token**：把“说什么语言”和“带哪里的口音”拆开建模，更适合东方语言中相近语种、跨地区口音并存的场景。
+5. **不预测 previous text、不做翻译**：减少 Whisper 式多任务中与 Dolphin 目标无关的分支，把容量集中在目标语言方向的识别上。
+
+训练数据方面，官方只给出“超过 21 万小时、自有与开源数据结合”的总体口径，没有在 README 中逐项披露语言配比、私有/公开数据比例或训练轮数。因此更严谨的写法是：**21 万小时是官方公开的数据规模口径，不能据此推算每个语种的实际监督时长，也不能直接推导某一个语种的精度排名。**
+
+## 四、公开评测应该怎么读
+
+论文摘要给出的核心结论是：Dolphin 在多种东方语言上相较当时的开源模型取得更好的识别表现。但这不是一个可以脱离测试集、语言和指标口径直接引用的“总冠军”数字：不同语言的书写系统、分词方式与 CER/WER 定义差异很大，同一个词错误率并不能跨语言直接比较。
+
+更可靠的选型方式，是把自己的真实音频切成一小批验证集，用同一套文本归一化与评测脚本比较：
+
+- 你的目标语种或方言是否在模型的语言/地区标记表内；
+- 近场、远场、噪声、口音与语速是否与官方训练口径接近；
+- 如果使用 int8 或 `opt` 导出，量化后字错率与吞吐是否仍可接受；
+- 是否需要默认标点后处理，以及标点是否会改变专有名词或数字的可读性。
+
+## 五、在 ManySpeech 中如何使用 Dolphin
+
+ManySpeech 把官方权重转换为 ONNX，并在模型表中提供 `base` / `small` 的 FP32、INT8 以及 `opt` 版本，识别类型均为**非流式**。其中：
+
+- `DolphinAsr-base-onnx`、`DolphinAsr-small-onnx`：标准 ONNX 导出；
+- 名称带 `int8`：INT8 量化，适合 CPU 与内存受限环境；
+- 名称带 `opt`：站内文档说明为优化版本，把音频特征提取模块移出模型以降低推理开销。
+
+站内模型表还标注 Dolphin 的两个能力边界：**不原生输出标点、支持时间戳**。ManySpeech CLI 默认会调用标点模型进行后处理，所以“模型不输出标点”不等于最终结果一定没有标点。若你要做字幕，可以在离线识别时直接输出 SRT：
+
+```bash
+# 先用 base + int8 + opt 做低成本验证
+manyspeech asr -t offline -i file -f "east_asia_sample.wav" --model DolphinAsr-base-int8-onnx-opt
+
+# 对质量要求更高、需要字幕的长音频，再切到 small 并输出 SRT
+manyspeech asr -t offline -m chunk --format srt -f "documentary.wav" --model DolphinAsr-small-onnx-opt
+```
+
+第一条命令使用 `-f` 指定文件，`-t offline` 表示完整音频非流式识别；第二条通过 `-m chunk` 分块处理，`--format srt` 生成字幕。首次使用某个 `--model` 时，ManySpeech 会按需从 ModelScope 下载对应模型包，之后即可在本地离线推理。
+
+## 六、适用场景与部署建议
+
+Dolphin 的定位决定了它适合以下任务：
+
+- **跨区域的多语种语音归档**：同一批录音里包含南亚、东南亚或中东语言，希望用一个本地模型减少多套工具链的切换；
+- **方言与口音研究**：需要覆盖多种中国方言或地区变体，且可接受先进行语言/地区标记；
+- **离线字幕与内容审核预处理**：需要时间戳，且愿意通过 ManySpeech 的标点模型补齐可读性；
+- **CPU 或边缘设备原型**：先用 base / int8 验证资源与精度，再决定是否换 small 或 FP32。
+
+需要注意，ManySpeech 当前 Dolphin 模型不是流式模型。如果目标是麦克风边说边出字，应优先选择模型表中的 online 系列（如 Paraformer online、K2/Zipformer online 等），或使用站内文档所述的离线模型 + chunk 分块方案，但要接受延迟与精度权衡。对极低资源环境，建议先用 `int8`，再在真实数据上做 A/B；不要仅凭“参数量小”就认为识别质量一定满足业务。
+
+## 七、开源渠道与许可
+
+| 资源 | 地址 |
+| :--- | :--- |
+| Dolphin 官方 GitHub | [github.com/DataoceanAI/Dolphin](https://github.com/DataoceanAI/Dolphin) |
+| 技术报告 | [arXiv:2503.20212](https://arxiv.org/abs/2503.20212) |
+| ManySpeech ONNX 模型页（示例） | [manyeyes/DolphinAsr-base-int8-onnx-opt](https://www.modelscope.cn/models/manyeyes/DolphinAsr-base-int8-onnx-opt) |
+| ManySpeech 离线模型列表 | [DolphinAsr 系列](/models/asr/dolphin) |
+
+上游代码和模型权重为 Apache 2.0；ManySpeech 的 ONNX 转换版是社区导出产物，具体模型文件、量化方式与再分发条款请以 ModelScope 模型页为准，不要把它等同于上游官方仓库发布。
+
+## 八、参考资料
+
+1. DataoceanAI, Tsinghua University. *Dolphin* GitHub README[EB/OL]. [https://github.com/DataoceanAI/Dolphin](https://github.com/DataoceanAI/Dolphin)，访问日期：2026-12-22。
+2. Meng Y, Li J, Lin G, et al. *Dolphin: A Large-Scale Automatic Speech Recognition Model for Eastern Languages*[EB/OL]. arXiv:2503.20212, 2025-03-26. [https://arxiv.org/abs/2503.20212](https://arxiv.org/abs/2503.20212)。
+3. ManySpeech 文档. *DolphinAsr 系列*[EB/OL]. 站内路径：`/models/asr/dolphin`，访问日期：2026-12-22。
+4. ManySpeech 文档. *模型选型指南与 ASR 模型表*[EB/OL]. 站内路径：`/cli/models/selection-guide/`，访问日期：2026-12-22。
+
+> 说明：本文涉及官方模型规格、语言覆盖、数据规模与许可的内容来自上游 README 与论文；ManySpeech 的 ONNX 名称、量化/优化后缀及命令来自本站模型表与 CLI 文档。上游能力与站内导出能力并不总是同步，实际使用前请以对应模型页与当前版本 `manyspeech asr --help` 为准。
+
+
+---
+
+## v1.0/zh/blog/post-006.md
+
+# FunASR 家族：Paraformer 与 SenseVoice，怎样把速度、时间戳和富文本放进同一张选型表
+
+## 一、项目背景与研发团队
+
+**FunASR** 是由阿里巴巴达摩院语音实验室开源并持续维护的基础端到端语音识别工具包。按照官方仓库介绍，它不只做语音识别，还提供 VAD、标点恢复、语言模型、说话人验证、说话人分离与多说话人 ASR 等能力，目标是把学术研究与工业应用连接起来。其代表性模型 **Paraformer-large** 是工业级非自回归端到端语音识别模型，论文发表于 INTERSPEECH 2022。
+
+**SenseVoice** 则属于 **FunAudioLLM** 模型家族，论文题为 *FunAudioLLM: Voice Understanding and Generation Foundation Models for Natural Interaction Between Humans and LLMs*（[arXiv:2407.04051](https://arxiv.org/abs/2407.04051)）。目前公开的 checkpoint 是 **SenseVoiceSmall**，官方仓库已迁移至 QwenAudio/SenseVoice；ManySpeech 将它与其他 FunASR 模型统一归在“FunASR 系列”页面下，方便按 ONNX 文件名选型。本文也沿用这一站内归类，但会区分二者在上游的团队、论文与许可口径。
+
+## 二、家族里到底有哪些模型
+
+初学者最容易把“FunASR”当成某一个模型名。实际上，它更像一个工具箱加一组模型；在 ManySpeech 的模型表中，和它直接相关的是以下几类：
+
+| 类别 | 代表模型 | 官方公开定位 | ManySpeech 里的常见形态 |
+| :--- | :--- | :--- | :--- |
+| Paraformer | Paraformer-large | 220M 参数，非流式/流式，擅长中文与英文；官方仓库列出中文 6 万小时、英文 5 万小时训练口径 | `paraformer-large-zh-en-…-offline`、`…-online`，部分带 `timestamp` |
+| 多语言/方言 Paraformer | zh / yue / en 多语言版 | 面向中、粤、英混合场景的社区训练版本 | `paraformer-large-zh-yue-en-…` 系列 |
+| SeACo-Paraformer | `paraformer-seaco-large-zh-…` | 面向中文的热词定制模型，解耦热词模块与 ASR，用后验概率融合进行激励 | `paraformer-seaco-large-zh-timestamp-onnx-offline` |
+| SenseVoice | SenseVoiceSmall | 非自回归、多语种、带情感与音频事件等富文本输出能力 | `sensevoice-small-onnx`、`sensevoice-small-int8-onnx` 等 |
+
+一个非常重要的口径差异：SenseVoice 的研究论文描述的是覆盖 **50 多种语言**、使用超过 40 万小时数据的更广泛研究，但当前对外发布的 **SenseVoiceSmall checkpoint 只支持中文、粤语、英文、日文和韩文** 的 ASR 与语种识别。不能把论文中的研究范围直接写成“这个开源权重支持 50 多种语言”。
+
+## 三、架构：一条“更快地并行输出”，一条“读出更多信息”
+
+### 3.1 Paraformer：非自回归并不等于牺牲精度
+
+自回归（AR）Transformer 逐 token 生成，精度好，但推理时延难以压缩。单步非自回归（NAR）虽然能并行输出，却有两个难点：一是不知道该生成多少个 token，二是输出 token 之间缺少上下文依赖建模。
+
+Paraformer 的论文给出了两项关键设计：
+
+1. **CIF-based predictor**：用连续积分与激发（Continuous Integrate-and-Fire）预测输出 token 数量，并生成对应的隐变量；
+2. **Glancing Language Model（GLM）sampler**：生成语义嵌入，加强非自回归解码器对上下文相互依赖的建模。
+
+论文还引入负样本策略做最小词错误率训练，并在 AISHELL-1、AISHELL-2 与一个工业级 2 万小时任务上报告：在达到与当时最先进 AR Transformer 可比性能的同时，实现 **10 倍以上加速**。这是一个有明确实验条件的论文结论，不应理解为“在任何机器、任一模型上都比所有自回归模型快 10 倍”。
+
+### 3.2 SenseVoiceSmall：识别之外还输出标签
+
+SenseVoiceSmall 采用非自回归端到端框架。官方 README 列出的能力包括：
+
+- 中文、粤语、英文、日文、韩文五语种语音识别；
+- 语种识别（LID）；
+- 语音情感识别（SER）；
+- 声学事件分类与检测（AEC / AED），如音乐、掌声、笑声、哭声、咳嗽等。
+
+官方给出的效率对比是：在所设定的 benchmark 中，SenseVoiceSmall 的推理速度比 Whisper-Small 快 5 倍以上、比 Whisper-Large 快 15 倍。这里同样要连同模型配置、硬件与测试脚本一起理解，不能当作所有部署环境下的固定倍数。
+
+需要特别提醒：**ManySpeech 当前模型表主要承诺的是 ASR 转写、标点与时间戳等信息；是否输出情感/音频事件标签，不在这些 ONNX 模型页的统一能力说明里。** 如果你的业务需要 SER/AED，请先在目标转换版上验证输出结构，或者回到官方 FunASR/SenseVoice 运行时评估，不要仅凭上游论文推断 ManySpeech CLI 已暴露这些富文本字段。
+
+## 四、许可：代码、模型权重和转换版要分开看
+
+FunASR 仓库代码采用 **MIT License**，但它的预训练模型另有独立的模型许可协议。SenseVoice 的代码同样采用 MIT，模型权重则单独发布，当前官方仓库明确提醒：SenseVoiceSmall 的许可讨论仍在进行，使用前应核对具体模型卡、版本与 `MODEL_LICENSE` 文本。ManySpeech 的 ONNX 导出又是另一层产物，需核对它在 ModelScope 上的模型页说明。
+
+因此，企业落地时不要只看到“项目是 MIT”就认为所有模型都可无条件商用。更稳妥的做法是：分别记录“代码许可、上游权重许可、ManySpeech 转换版权重许可”，并把你实际下载的模型版本号一起归档。
+
+## 五、在 ManySpeech 中选择与调用
+
+ManySpeech 把 Paraformer、SeACo-Paraformer 与 SenseVoice 都做成了 ONNX 模型，统一通过 `manyspeech asr` 调用。站内模型表给出的关键差异可以浓缩成这张表：
+
+| 你的首要目标 | 建议优先看 | 注意点 |
+| :--- | :--- | :--- |
+| 中文/英文离线转写 + 原生时间戳 | `paraformer-large-zh-en-timestamp-onnx-offline` | 模型表标注非流式；输出时间戳，适合做字幕与段落定位 |
+| 麦克风低延迟 | `paraformer-large-zh-en-onnx-online` | 流式精度通常与离线会有差异，重要内容可用 2pass 精修 |
+| 中文热词/专名 | `paraformer-seaco-large-zh-timestamp-onnx-offline` | 热词能力来自 SeACo；具体热词参数以当前 CLI 帮助为准 |
+| 中/粤/英混合 | `paraformer-large-zh-yue-en-…` | 注意 2024 年社区版本的命名与来源，必要时对比质量 |
+| 短音频、多语种、富文本标签 | `sensevoice-small-int8-onnx` | 五语种；ManySpeech ONNX 表未承诺情感/事件字段，需实测 |
+
+几条可直接使用的命令：
+
+```bash
+# 中文会议录音：Paraformer 离线 + 时间戳 + SRT
+manyspeech asr -t offline -i file -f "meeting_zh.wav" --format srt \
+  --model paraformer-large-zh-en-timestamp-onnx-offline
+
+# 麦克风实时出字：Paraformer online
+manyspeech asr -t online -i mic --model paraformer-large-zh-en-onnx-online
+
+# 短音频多语种：SenseVoiceSmall 的 INT8 ONNX 版
+manyspeech asr -t offline -i file -f "short_multilingual.wav" --model sensevoice-small-int8-onnx
+
+# 2pass：online 负责快速草稿，离线 SeACo-Paraformer 负责最终精修与时间戳
+manyspeech asr -t 2pass -i mic \
+  --model paraformer-large-zh-en-onnx-online \
+  --model2 paraformer-seaco-large-zh-timestamp-onnx-offline
+```
+
+ManySpeech CLI 默认会启用标点恢复；如果你要评估模型原生标点，可以在全局选项中传入 `--punc ""` 关闭它。对于 SenseVoice 这种自带标点与逆文本正则化能力的模型，建议分别测试“原生输出”和“再经过 PUNC”的差异，避免重复处理或把中文/英文标点规则混在一起。
+
+## 六、典型应用场景
+
+- **会议与课程录音转写**：Paraformer 离线带时间戳版本配合 VAD 分块和 SRT 输出，适合长音频归档与回看；
+- **实时字幕、语音输入**：Paraformer online 做低延迟草稿，必要时接入 2pass 或离线后处理；
+- **领域热词**：品牌名、人名、产品名集中的中文场景，可优先验证 SeACo-Paraformer；
+- **多语种短音频或混合语料**：SenseVoiceSmall 对中、粤、英、日、韩有统一模型，适合先做基线；
+- **情感/事件分析研究**：请使用官方 SenseVoice 运行时，或在转换版中确认支持这些输出后再投入生产。
+
+## 七、开源渠道与许可信息
+
+| 资源 | 地址 |
+| :--- | :--- |
+| FunASR 官方仓库 | [github.com/modelscope/FunASR](https://github.com/modelscope/FunASR) |
+| Paraformer 论文 | [arXiv:2206.08317](https://arxiv.org/abs/2206.08317) |
+| SenseVoice 官方仓库 | [github.com/QwenAudio/SenseVoice](https://github.com/QwenAudio/SenseVoice) |
+| FunAudioLLM 论文 | [arXiv:2407.04051](https://arxiv.org/abs/2407.04051) |
+| ManySpeech 模型文档 | [FunASR 系列](/models/asr/funasr) |
+
+## 八、参考资料
+
+1. Gao Z, Zhang S, McLoughlin I, Yan Z. *Paraformer: Fast and Accurate Parallel Transformer for Non-autoregressive End-to-End Speech Recognition*[C]. INTERSPEECH 2022. [https://arxiv.org/abs/2206.08317](https://arxiv.org/abs/2206.08317)。
+2. An K, Chen Q, Deng C, et al. *FunAudioLLM: Voice Understanding and Generation Foundation Models for Natural Interaction Between Humans and LLMs*[EB/OL]. arXiv:2407.04051, 2024. [https://arxiv.org/abs/2407.04051](https://arxiv.org/abs/2407.04051)。
+3. modelscope/FunASR. *FunASR: A Fundamental End-to-End Speech Recognition Toolkit* README[EB/OL]. [https://github.com/modelscope/FunASR](https://github.com/modelscope/FunASR)，访问日期：2026-12-22。
+4. QwenAudio/SenseVoice. *SenseVoice* README[EB/OL]. [https://github.com/QwenAudio/SenseVoice](https://github.com/QwenAudio/SenseVoice)，访问日期：2026-12-22。
+5. ManySpeech 文档. *FunASR 系列*与*模型选型指南*[EB/OL]. 站内路径：`/models/asr/funasr`、`/cli/models/selection-guide/`，访问日期：2026-12-22。
+
+> 说明：本文的模型规格、训练数据口径、论文结论与许可以官方论文/仓库为准；ManySpeech 模型名、导出形态与命令来自本站文档。上游 README 与许可声明可能更新，正式发布前请再次核对对应模型卡。
+
+
+---
+
+## v1.0/zh/blog/post-007.md
+
+# K2TransducerAsr 与 Zipformer：为实时语音而生的流式识别引擎
+
+## 一、项目背景：k2-fsa 生态里的“训练”和“部署”
+
+很多读者第一次看到 `k2transducer-zipformer-…-online-…` 这样的文件名，会以为它是一个单独的模型或公司产品。更准确的理解是：它来自 **k2-fsa** 开源生态，底层训练框架主要是 **icefall**，面向端侧和多语言部署的推理运行时则是 **sherpa-onnx**；ManySpeech 把这些生态中由不同研究者与社区训练、发布的模型统一转换为 ONNX，并以 `K2TransducerAsr` 这一推理类别进行封装。
+
+因此，K2TransducerAsr 并不是“一个模型”，而是一整个模型仓库：既有 LSTM、Conformer，也有大量 **Zipformer** 与 Zipformer-CTC 模型；既有英文、中文，也有粤语、泰语、日语、俄语、越南语、韩语等语种；既有在线流式版，也有离线非流式版。ManySpeech 的价值，是把这些原本分散在 sherpa-onnx / icefall 的成果整理成同一套 CLI 与模型命名后，可以用 `--model` 直接切换。
+
+## 二、Transducer 与 Zipformer 各自解决什么问题
+
+### 2.1 Transducer：把“边听边出字”写进模型结构
+
+Transducer（RNN-T 及其后续变体）通常由三部分组成：
+
+- **Encoder**：把音频帧映射为声学表示；
+- **Predictor / Decoder**：根据已经输出的 token 维护预测状态；
+- **Joiner**：将 Encoder 与 Predictor 的输出结合，联合预测“下一个 token 是什么”或“输出 blank（继续听）”。
+
+这种结构天然支持流式：只要 Encoder 按块（chunk）接收音频，Joiner 就能随着时间步不断产生新 token，不必等整句话结束。也正因为如此，Transducer 特别适合麦克风实时字幕、语音输入与语音命令。代价是解码路径与训练目标比 CTC 更复杂；ManySpeech 文档中带有 `ctc` 后缀的 Zipformer 模型，则是采用 CTC 解码目标的另一条分支，通常更简单直接，但不能与 Transducer 版混为一谈。
+
+### 2.2 Zipformer：把 Encoder 做得更快、更省内存
+
+Zipformer 是 k2-fsa 团队发表在 **ICLR 2024** 的 Encoder 结构，论文标题是 *Zipformer: A faster and better encoder for automatic speech recognition*（[arXiv:2310.11230](https://arxiv.org/abs/2310.11230)）。按论文摘要，它相对 Conformer 的主要改动包括：
+
+1. **类 U-Net 的多尺度结构**：中间若干层在更低的帧率上运算，减少计算量；
+2. **重排的 Block 结构**：模块更多，同时复用注意力权重以提升效率；
+3. **BiasNorm**：改良 LayerNorm，以保留一定的长度信息；
+4. **SwooshR / SwooshL 激活函数**：论文报告优于 Swish；
+5. **ScaledAdam 优化器**：按张量当前尺度缩放更新，帮助更快收敛。
+
+论文在 LibriSpeech、AISHELL-1 与 WenetSpeech 上报告了相比其他当时先进 ASR 模型的效果。需要强调的是，这是**Encoder 层面的研究结论**，不是一个可以直接套用到所有 ManySpeech `K2TransducerAsr` 模型上的统一精度承诺。不同 Zipformer 模型的参数量、训练数据、语言与是否量化都不同，最终要看具体模型卡与自己的测试集。
+
+## 三、ManySpeech 里的 K2TransducerAsr 模型版图
+
+站内模型表把 K2TransducerAsr 分为流式与非流式两组，覆盖了从经典小模型到 2025–2026 年新发布模型的一条很长的产品线。按用途可以这样理解：
+
+| 需求 | 可优先关注的系列 | 说明 |
+| :--- | :--- | :--- |
+| 中文/英文麦克风实时识别 | `k2transducer-zipformer-…-online-…` | 包含中文、英文与中英混合的在线模型；部分带 `large` / `xlarge` 或 `ctc` |
+| 中文离线转写 | `k2transducer-zipformer-…-zh…-offline-…` | 如 zipformer、WenetSpeech、multi-zh-hans 等训练版本 |
+| 粤语、泰语、日语、俄语、越南语等 | 对应语言后缀的非流式模型 | ManySpeech 表中有多语种离线模型，适合按语言直接选 |
+| 低延迟中英双语 | 带 `x-asr-zh-en-160ms` / `480ms` 的在线模型 | 2026 年新增条目，名称中的毫秒数提示了其对延迟档位的定位 |
+| 希望用 2pass 兼顾实时与精度 | 一个 online 模型 + 一个 offline 模型 | 通过 `--model` 与 `--model2` 分别指定 |
+
+站内表还列出了一个容易被忽略的点：ManySpeech 的 K2TransducerAsr **通常不原生输出标点，也不原生输出时间戳**。因此它更适合实时识别引擎本身，而不是“开箱即用生成精确字级字幕”的模型。CLI 默认的标点模型会为结果补标点；若要生成 SRT，则通常依赖 VAD 或流式分块形成的时间边界，字幕粒度与精度应以实际输出来判断。
+
+## 四、在 ManySpeech 中跑起来
+
+### 4.1 在线麦克风识别
+
+```bash
+manyspeech asr -t online -i mic \
+  --model k2transducer-zipformer-ctc-large-zh-onnx-online-yuekai-20250630
+```
+
+`-t online` 与麦克风输入配合，适合边说边出字。这里的 `ctc-large-zh` 是 Zipformer-CTC 在线模型；若你更看重 Transducer 的统一解码框架，也可以在表中换成非 `ctc` 的 `k2transducer-zipformer-large-zh-…-online-…` 版本，重点是比较延迟、资源占用与目标口音下的准确率。
+
+### 4.2 离线文件转写
+
+```bash
+manyspeech asr -t offline -i file -f "podcast_zh_en.wav" \
+  --model k2transducer-zipformer-zh-en-onnx-offline-20231122
+```
+
+这是一条中英双语离线模型命令。对于长音频，可以加上 `-m chunk` 让 ManySpeech 按块处理；但要注意，ManySpeech 的 chunk 是推理编排层，不等同于模型原生流式能力。离线模型一次看到更多上下文，通常更适合归档与转写。
+
+### 4.3 2pass：在线草稿 + 离线精修
+
+```bash
+manyspeech asr -t 2pass -i mic \
+  --model k2transducer-zipformer-ctc-large-zh-onnx-online-yuekai-20250630 \
+  --model2 k2transducer-zipformer-zh-onnx-offline-wenetspeech-20230615
+```
+
+2pass 的核心不是“两个模型同时说话”，而是：online 模型负责低延迟的首轮结果，offline 模型在 utterance 结束后对同一段音频进行更高质量的重打分/重识别。ManySpeech 的参数说明中，`--model2` 就是 2pass 的副模型。具体融合策略与输出刷新行为，建议在桌面端或 2pass 模式下实地观察。
+
+## 五、选型建议：什么时候选 K2/Zipformer
+
+**适合的场景：**
+
+- 需要**麦克风实时字幕、语音输入、语音命令**，且对延迟敏感；
+- 需要**多语种、多地区模型**，不想为每种语言接入不同框架；
+- 希望使用 **ONNX / ONNX Runtime** 在 CPU、边缘设备或桌面端运行，且可接受按模型分别验证精度；
+- 希望对比 **Transducer 与 CTC、small/large/xlarge、量化与非量化** 的延迟—精度曲线。
+
+**不太适合直接套用的场景：**
+
+- 需要模型原生输出高精度逐字时间戳与现成字幕：请看 Paraformer timestamp、Whisper、Parakeet 等原生支持时间戳的模型，或先验证 K2 在 VAD/chunk 下的字幕效果；
+- 需要内置标点、富文本或热词：K2TransducerAsr 在 ManySpeech 表中不以这些为强项，需要靠 CLI 后处理或另选 SeACo-Paraformer 等模型；
+- 只要中文离线长音频且追求更成熟的现成组合：Paraformer/FunASR 与 Fun-ASR 系列可能更省心；K2 更适合愿意自己调流式参数与模型档位的团队。
+
+## 六、开源渠道与许可
+
+| 资源 | 地址 |
+| :--- | :--- |
+| k2-fsa / icefall 训练框架 | [github.com/k2-fsa/icefall](https://github.com/k2-fsa/icefall) |
+| k2-fsa / sherpa-onnx 推理运行时 | [github.com/k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) |
+| Zipformer 在线模型列表（sherpa 文档） | [Zipformer-transducer-based Models](https://k2-fsa.github.io/sherpa/onnx/pretrained_models/online-transducer/zipformer-transducer-models.html) |
+| Zipformer 论文 | [arXiv:2310.11230](https://arxiv.org/abs/2310.11230) |
+| ManySpeech 离线/在线模型表 | [K2TransducerAsr 系列](/models/asr/k2) |
+
+K2 生态中的代码与模型许可并不统一：icefall、sherpa-onnx 是开源项目，但每个预训练模型还可能有自己的来源、训练数据与许可声明。ManySpeech 的 ModelScope 模型页是转换版的实际发布页，商业使用前必须逐个模型核对，而不是笼统地写“K2 全家桶可商用”。
+
+## 七、进一步阅读
+
+1. Yao Z, Guo L, Yang X, et al. *Zipformer: A faster and better encoder for automatic speech recognition*[C]. ICLR 2024. [https://arxiv.org/abs/2310.11230](https://arxiv.org/abs/2310.11230)。
+2. k2-fsa. *icefall*[EB/OL]. [https://github.com/k2-fsa/icefall](https://github.com/k2-fsa/icefall)，访问日期：2026-12-22。
+3. k2-fsa. *sherpa-onnx Pretrained Models*[EB/OL]. [https://k2-fsa.github.io/sherpa/onnx/pretrained_models/online-transducer/zipformer-transducer-models.html](https://k2-fsa.github.io/sherpa/onnx/pretrained_models/online-transducer/zipformer-transducer-models.html)，访问日期：2026-12-22。
+4. ManySpeech 文档. *K2TransducerAsr 系列*与*典型使用示例*[EB/OL]. 站内路径：`/models/asr/k2`、`/cli/usage/examples`，访问日期：2026-12-22。
+
+> 说明：本文架构与论文数据来自 ICLR 2024 论文与 k2-fsa 官方文档；ManySpeech 的模型名、能力表与命令来自本站文档。由于 k2-fsa 生态的模型更新频繁，模型列表与可用性请以 ManySpeech 当前模型页和各上游模型卡为准。
+
+
+---
+
+## v1.0/zh/blog/post-008.md
+
+# MedASR：Google 的 105M 医疗听写模型，以及本地部署前必须弄清的边界
+
+## 一、项目背景：为医疗口述而生的专用 ASR
+
+MedASR 是 **Google Research** 推出的医疗语音转文字模型，属于 **Health AI Developer Foundations（HAI-DEF）** 系列。Google 在 2026 年初介绍 MedGemma 1.5 的同一篇研究博客中发布了 MedASR，定位是帮助开发者构建医疗听写、临床文档等语音应用的基础模型。模型卡给出的更完整技术报告是一篇 2026 年预印本（[arXiv:2605.16555](https://arxiv.org/abs/2605.16555)）。
+
+把它理解成“医疗场景里的专用词库”是不准确的：MedASR 是一个完整的声学—文本模型，在去标识化的医生口述数据上训练，重点提升放射科、内科、家庭医学等专科听写中的医学术语与真实口述模式。它和通用 ASR 的关系更像“专科医生”与“全科医生”：通用模型覆盖广，专用模型在目标场景更细致，但不能自动胜任其他语种或通用场景。
+
+## 二、模型概览与能力边界
+
+根据 Google HAI-DEF 模型卡与官方博客，MedASR 的公开规格可以概括为：
+
+| 项目 | 官方信息 |
+| :--- | :--- |
+| 研发方 | Google Research / Health AI Developer Foundations |
+| 参数量 | 105M |
+| 架构 | 基于 **Conformer** 的语音转文本模型 |
+| 输入 | 单声道音频，16 kHz，int16 波形 |
+| 输出 | 纯文本转写（text-only） |
+| 语言 | 英语，面向医疗听写与转录 |
+| 训练数据 | 约 5,000 小时去标识化的医生口述；覆盖放射科、内科、家庭医学等多个专科 |
+| 许可 | HAI-DEF 条款（Hugging Face 模型卡标注为 `other`），并非 Apache/MIT 这类通用宽松许可证 |
+
+以上“105M、Conformer、16 kHz 单声道、5,000 小时、英语医疗听写”是官方模型卡与 Google 博客给出的口径。模型卡同时把 MedASR 定位为一个**起点模型**，鼓励开发者在此基础上继续适配自己的临床业务，而不是宣称它能对所有医院、所有专科、所有口音直接达到生产可用。
+
+需要额外注意的是，ManySpeech/ModelScope 上的 `medasr-onnx` 是社区转换版。它的输入输出约定、量化方式与下游再分发条款，应以 ManySpeech 模型页为准；官方原始模型位于 Hugging Face 且为 gated 访问，使用前通常需要登录并同意条款。
+
+## 三、它为什么值得关注：用更小的模型解决更窄的问题
+
+MedASR 只有 105M 参数，这在今天动辄数亿、数十亿参数的语音模型里非常小。它选择的是“缩小范围、做深场景”的路线：
+
+- **术语密度高**：医生口述里充满解剖结构、药物、检查名称与缩写，通用 ASR 的通用语言先验未必帮得上忙；
+- **口述结构特殊**：放射科报告常有固定句式与模板化表达，与日常对话、播客和会议差异很大；
+- **数据获取难**：高质量医疗语音—文本对昂贵且涉及隐私，公开数据集远少于通用语料；
+- **本地部署敏感**：医疗音频隐私要求高，能否在院内或本机离线处理，往往比“云端多几个点 WER”更重要。
+
+因此，MedASR 不是去和 Whisper、Parakeet 抢通用榜单，而是在医疗听写这个垂直方向上，提供一个参数效率较高、可继续微调的起点。
+
+## 四、官方公开评测：5.2% WER 应该怎样读
+
+Google Research 博客对 MedASR 的公开评测给出两组值得记住的数字：
+
+- **胸部 X 光片相关口述**：MedASR 的词错误率（WER）为 **5.2%**，对比 Whisper large-v3 的 **12.5%**，Google 称其错误数减少约 **58%**；
+- **内部多专科、多说话人医疗听写基准**：MedASR 同样为 **5.2%**，Whisper large-v3 为 **28.2%**，Google 称错误数减少约 **82%**。
+
+这两个结果传递的信号很明确：在医疗口述这一分布上，专用模型的收益远大于一味堆大通用模型。但它并不等于：
+
+1. 不是“MedASR 在任何医疗音频上都是 5.2% WER”——5.2% 是特定评测集的点估计；
+2. 不是“MedASR 全面超过 Whisper”——通用多语种、非医疗内容、翻译或其他任务不在这个结论内；
+3. 不是“换成 ManySpeech 的 ONNX 版也保证同样数字”——导出、量化、解码实现与音频前处理都会影响实际结果。
+
+## 五、在 ManySpeech 中使用 MedASR
+
+ManySpeech 的模型库目前提供一个 `medasr-onnx` 非流式模型，表中标注支持语种为英语、标点与时间戳均为“否”。因此它的典型用法是：先把医疗音频转成 16 kHz 单声道 WAV，再用离线 ASR 得到文本。
+
+```bash
+# 用 ManySpeech 的 medasr-onnx 对一段英文医疗口述做离线转写
+manyspeech asr -t offline -i file -f "dictation_en.wav" --model medasr-onnx
+```
+
+如果输入是长录音，建议保留默认的前置 VAD 分块，或在外部先把录音切成有明确边界的段落。需要字幕时，不要假设 MedASR 原生输出时间戳：ManySpeech 表中该模型没有时间戳能力，需要用 VAD 分段信息或额外对齐工具另行生成，且要对分段误差做抽检。
+
+ManySpeech 默认会在 ASR 后接入标点模型。MedASR 的模型表虽然标注不原生输出标点，但这不影响最终文本在默认流程下被补上标点；相反，如果你要评估模型本身的标点习惯，需要使用 `--punc ""` 关闭后处理再对比。医疗文本里的药名、剂量、日期与缩写对标点非常敏感，建议把“原始输出”和“加标点后输出”都保存一份，人工核对关键数值。
+
+## 六、适用场景与上线前的风险清单
+
+**值得尝试的场景：**
+
+- 放射科、内科、家庭医学等英文口述的离线转写原型；
+- 需要处理敏感医疗音频，希望先在本地 ONNX 环境做验证；
+- 有院内标注数据，计划在 MedASR 基础上继续微调；
+- 通用 ASR 对医学术语识别不佳，想引入医疗专用模型做对比或模型集成。
+
+**上线前必须核对：**
+
+1. **合规与许可**：HAI-DEF 有专门的使用条款，不等同于 Apache 2.0；请由法务/合规确认用途、地区与再分发边界。
+2. **语言与口音**：模型卡面向英语医疗听写；非英语或强口音场景不能直接按英文效果外推。
+3. **结构化数据准确性**：ManySpeech 文档提醒，对非标准药名、日期时间等结构化信息的识别可能存在波动。涉及处方、剂量与诊断的内容必须有人工复核。
+4. **幻觉与静音**：任何生成式 ASR 都可能在静音或噪声上生成不合理文本；保留 VAD、置信度检查与关键字段校验比盲目追求速度更重要。
+5. **数据治理**：本地推理可以降低数据离开机构的风险，但录音的访问控制、去标识化、日志留存与模型文件权限仍需单独设计，工具本身不构成合规认证。
+
+MedASR 的定位不是替代医生或病历审核人员，而是把结构化程度较低的语音口述变成可编辑的初稿。把这一点写进产品流程与交互设计，比单纯宣传“医疗大模型”更有价值。
+
+## 七、资源与许可
+
+| 资源 | 地址 |
+| :--- | :--- |
+| Google HAI-DEF: MedASR 总览 | [developers.google.com/health-ai-developer-foundations/medasr](https://developers.google.com/health-ai-developer-foundations/medasr) |
+| MedASR Model Card | [developers.google.com/health-ai-developer-foundations/medasr/model-card](https://developers.google.com/health-ai-developer-foundations/medasr/model-card) |
+| Health AI Developer Foundations 条款 | [developers.google.com/health-ai-developer-foundations/terms](https://developers.google.com/health-ai-developer-foundations/terms) |
+| Google Research 发布博客 | [Next generation medical image interpretation with MedGemma 1.5 and medical speech to text with MedASR](https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/) |
+| Hugging Face 原始模型 | [google/medasr](https://huggingface.co/google/medasr) |
+| ManySpeech ONNX 模型页 | [manyeyes/medasr-onnx](https://www.modelscope.cn/models/manyeyes/medasr-onnx) |
+
+## 八、参考资料
+
+1. Google for Developers. *MedASR | Health AI Developer Foundations*[EB/OL]. 更新至 2026-01-26. [https://developers.google.com/health-ai-developer-foundations/medasr](https://developers.google.com/health-ai-developer-foundations/medasr)，访问日期：2026-12-22。
+2. Google for Developers. *MedASR Model Card*[EB/OL]. [https://developers.google.com/health-ai-developer-foundations/medasr/model-card](https://developers.google.com/health-ai-developer-foundations/medasr/model-card)，访问日期：2026-12-22。
+3. Google Research. *Next generation medical image interpretation with MedGemma 1.5 and medical speech to text with MedASR*[EB/OL]. [https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/](https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/)，访问日期：2026-12-22。
+4. Google. *google/medasr* Model Card[EB/OL]. Hugging Face. [https://huggingface.co/google/medasr](https://huggingface.co/google/medasr)，访问日期：2026-12-22。
+5. ManySpeech 文档. *MedAsr 系列*[EB/OL]. 站内路径：`/models/asr/medasr`，访问日期：2026-12-22。
+
+> 说明：官方规格、WER 与许可信息来自 Google HAI-DEF 页面/模型卡与 Google Research 博客；ManySpeech 的导出形态、能力边界与命令来自本站文档。医疗模型的实际表现高度依赖数据分布与使用流程，本文不构成医疗或法律建议。
+
+
+---
+
+## v1.0/zh/blog/post-009.md
+
+# Moonshine：不做 30 秒填充，端侧 ASR 怎样把每一毫秒都花在说话上
+
+## 一、项目背景：从 Useful Sensors 到 Moonshine AI
+
+Moonshine 最初由 **Useful Sensors**（现 **Moonshine AI**）团队在 2024 年 10 月公开，论文题为 *Moonshine: Speech Recognition for Live Transcription and Voice Commands*（[arXiv:2410.15608](https://arxiv.org/abs/2410.15608)）。它瞄准的不是云端大模型榜单，而是**实时转录与语音命令**：用户一开口就应尽快出字，模型还要足够小，能跑在手机、单板机和其他端侧设备上。
+
+ManySpeech 模型库中的 `moonshine-tiny` / `moonshine-base` ONNX 系列，是很多开发者第一次接触 Moonshine 的入口。但需要先分清时间线：**ManySpeech 表里的 tiny/base 是早期非流式架构的 ONNX 导出与多语种社区转换版；官方仓库到 2026 年已发展为 Moonshine Voice，新增了独立的 streaming 系列与更多语言。** 两者有血缘关系，却不是同一个 checkpoint，也不能把新版的流式能力自动归到旧版 ONNX 上。
+
+## 二、原始 Moonshine 的设计：为什么“不填零”也能更快
+
+Whisper 的一个经典工程做法，是把所有输入音频（包括很短的片段）补零或裁剪到 30 秒，再统一送入 Encoder。这简化了批处理，却带来了浪费：如果用户只说了一句 2 秒的“打开灯”，剩下 28 秒的静音或填充也会参与大量计算。对于实时语音命令，这种固定窗口的开销尤其突出。
+
+Moonshine 的做法是针对这个痛点设计的：
+
+1. **Encoder-Decoder Transformer 架构**：保留 Transformer 的序列建模能力；
+2. **使用 Rotary Position Embedding（RoPE）**：替代传统的绝对位置编码，更适合变长输入；
+3. **用不同长度的语音片段训练，且不做零填充**：让模型真正学会处理“短音频就是短序列”。
+
+官方论文报告，在转写 10 秒语音时，Moonshine Tiny 相比 OpenAI Whisper tiny-en 可把计算量降低约 **5 倍**，同时在标准评测集上没有增加词错误率（WER）。这是一个有明确对比对象的论文结论，不应外推成“任何音频、任何硬件都快 5 倍”。
+
+按当前 Moonshine Voice 官方模型表，原始非流式模型为：
+
+| 模型 | 参数量 | 语言 | WER（英文 Open ASR Leaderboard 平均） | 许可 |
+| :--- | :--- | :--- | :--- | :--- |
+| Moonshine Tiny | 26M | 英文 | 12.66% | MIT |
+| Moonshine Base | 58M | 英文 | 10.07% | MIT |
+
+这两个数字来自官方当前文档，适合说明 Tiny 到 Base 的精度/规模权衡；它们不构成对其他语言或 ManySpeech INT8 导出的统一承诺。同一年官方还发表了 *Flavors of Moonshine*，为多种低资源语言训练约 27M 的 Tiny 专用模型，说明“小模型按语言专门化”也是该团队的路线之一。
+
+## 三、2026 年的 Moonshine Voice：从“非流式小模型”到流式工具包
+
+截至 2026 年 12 月，官方仓库的主项目已经变成 **Moonshine Voice**：一套跨 Python、JavaScript/WASM、iOS、Android、macOS、Linux、Windows 与 Raspberry Pi 的本地语音工具包，目标是实时语音智能体与语音界面。
+
+按官方 “Available Models” 文档，当前模型表与 ManySpeech 表里的早期模型差异很大：
+
+- **流式系列（Streaming）**：Tiny Streaming 34M、Small Streaming 123M、Medium Streaming 245M；
+- 英文之外，还提供西班牙语、德语、日语、中文（普通话）、越南语、他加禄语、阿拉伯语等流式或多语种 checkpoint；
+- **许可默认是 MIT**，但官方同时明确：**非英语的旧版非流式模型**仍属于非商业的 Moonshine Community License。官方建议有新流式版本时优先使用 streaming checkpoint。
+- 官方流式模型表中，Medium Streaming（245M）的英文平均 WER 为 6.65%，Small Streaming 为 7.84%，Tiny Streaming 为 12.00%。这些数字是当前 2026 版模型在八个英文数据集的平均，与早期 Tiny/Base 不可直接混用。
+
+这对 ManySpeech 用户意味着：**不要把“2026 年官方流式模型”的指标、语言或许可，套到站内旧版 `moonshine-tiny-…` / `moonshine-base-…` 文件上。** ManySpeech 文档目前列出的是 tiny/base 的 ONNX 模型，语言覆盖包括英文以及 zh、vi、uk、ko、ja、ar、fr 等；这与官方当前模型表的语言组合并不一一对应，部分多语种转换版可能来自社区微调或旧版 Community 权重。
+
+## 四、许可要特别小心：MIT 并不覆盖全部旧权重
+
+这是 Moonshine 系列最容易被误读的一点。官方 2026 版文档写得很清楚：
+
+- 新版流式模型、英文旧版模型等默认是 **MIT**；
+- 非英语的旧版非流式模型（例如旧版中文、日文、韩文、越南语等）仍受 **Moonshine Community License** 约束，官方标注为 **非商业**；
+- 个别语言（如韩语、乌克兰语）在流式替代出现前仍默认到旧的非流式 Community 模型。
+
+因此，如果你打算把 ManySpeech 的 `moonshine-base-zh-onnx` 或 `moonshine-tiny-ja-onnx` 用于商业产品，不能看到 GitHub 首页写着 MIT 就直接使用。必须核对**该具体转换模型页的许可标签、上游 checkpoint 来源与版本**；必要时只用官方英文 MIT 模型，或向模型发布方确认商业授权。本文不构成法律意见。
+
+## 五、在 ManySpeech 中使用 Moonshine
+
+ManySpeech 文档中的 Moonshine 模型统一标注为：
+
+- **非流式**；
+- 支持标点；
+- 不支持时间戳；
+- 提供 Tiny / Base 的 FP32、INT8 版本，以及 en、zh、vi、uk、ko、ja、ar、fr 等语言版本。
+
+常用命令示例：
+
+```bash
+# 英文短语音：Tiny INT8，适合快速验证低资源场景
+manyspeech asr -t offline -i file -f "voice_command_en.wav" \
+  --model moonshine-tiny-int8-onnx
+
+# 中文短音频：使用社区转换的 Base 中文 INT8 版本
+manyspeech asr -t offline -i file -f "short_zh.wav" \
+  --model moonshine-base-zh-int8-onnx
+```
+
+如果音频比较长，建议先用 ManySpeech 的 VAD 切分为语音段；Moonshine 的优势在于短语音与端侧低延迟，不是“一次吞下几小时录音”。ManySpeech 模型表没有为这些 Moonshine 模型标注时间戳能力，所以不要直接指望它生成逐字/逐句 SRT；若要字幕，需要用 VAD 分段结果另行映射时间轴，并验证边界质量。
+
+## 六、适用场景与边界
+
+**适合：**
+
+- 端侧语音命令、唤醒后的短句识别；
+- 低算力设备上的离线转写原型，尤其是内存/存储受限的环境；
+- 英文轻量实时转录的本地验证（但请使用官方最新流式运行时做真实低延迟评估）；
+- 作为端侧 ASR 的对照基线，比较 Tiny/Base 的精度与资源开销。
+
+**需要谨慎：**
+
+- **需要麦克风真正流式出字**：ManySpeech 的 Moonshine ONNX 表是非流式；官方 2026 年的 Moonshine Streaming 是独立的新模型与运行时，不要混淆；
+- **商业使用非英语旧模型**：先确认 Community License 与转换版条款；
+- **需要原生时间戳、长音频或极高准确率**：优先考虑 Paraformer timestamp、Whisper、Parakeet 等；
+- **需要 50 种以上语言**：Moonshine 当前不是覆盖最广的选择，Whisper 或 Fun-ASR/Cohere 更合适。
+
+## 七、开源渠道与许可
+
+| 资源 | 地址 |
+| :--- | :--- |
+| Moonshine 官方 GitHub | [github.com/moonshine-ai/moonshine](https://github.com/moonshine-ai/moonshine) |
+| Moonshine Voice 文档 | [moonshine-voice.readthedocs.io](https://moonshine-voice.readthedocs.io/en/latest/) |
+| 可用模型与许可表 | [Available Models](https://moonshine-voice.readthedocs.io/en/latest/models/available-models/) |
+| 原始论文 | [arXiv:2410.15608](https://arxiv.org/abs/2410.15608) |
+| ManySpeech Moonshine 模型表 | [moonshine 系列](/models/asr/moonshine) |
+
+## 八、参考资料
+
+1. Jeffries N, King E, Kudlur M, et al. *Moonshine: Speech Recognition for Live Transcription and Voice Commands*[EB/OL]. arXiv:2410.15608, 2024. [https://arxiv.org/abs/2410.15608](https://arxiv.org/abs/2410.15608)。
+2. Moonshine AI. *Moonshine Voice — Models: Available Models*[EB/OL]. [https://moonshine-voice.readthedocs.io/en/latest/models/available-models/](https://moonshine-voice.readthedocs.io/en/latest/models/available-models/)，访问日期：2026-12-22。
+3. Moonshine AI. *moonshine* GitHub README[EB/OL]. [https://github.com/moonshine-ai/moonshine](https://github.com/moonshine-ai/moonshine)，访问日期：2026-12-22。
+4. ManySpeech 文档. *moonshine 系列*[EB/OL]. 站内路径：`/models/asr/moonshine`，访问日期：2026-12-22。
+
+> 说明：模型架构、论文数据、当前流式模型参数与许可来自 Moonshine 官方论文与文档；ManySpeech 旧版 tiny/base ONNX 的模型名、能力表来自本站文档。官方 2026 版流式模型与 ManySpeech 当前导出版本不是同一批 checkpoint，请勿混用指标与许可。
+
+
+---
+
+## v1.0/zh/blog/post-010.md
+
+# Parakeet-TDT：NVIDIA 的 0.6B 高吞吐语音识别家族，快与准怎样同时成立
+
+## 一、项目背景：来自 NVIDIA NeMo 的语音模型线
+
+**Parakeet** 是 NVIDIA NeMo 团队推出的一系列自动语音识别模型，覆盖英文、多语种与不同参数规模。它与 Canary 系列一起，是 NVIDIA 在开源语音模型与 Riva/NIM 服务中重点展示的模型家族。2025 年 6 月，NVIDIA 在技术博客中称 Parakeet TDT 0.6B v2 以 **6.05% 平均 WER** 与 **3386.02 RTFx** 登顶 Hugging Face Open ASR Leaderboard；同年 8 月，官方又发布了支持 25 种欧洲语言的 v3。
+
+ManySpeech 对这些模型做了 ONNX 转换，目前表里可以看到：
+
+- `parakeet-tdt-0.6b-v2-en-onnx` 与 INT8 版：英文，0.6B；
+- `parakeet-tdt-0.6b-v3-multilingual-onnx` 与 INT8 版：25 种欧洲语言，0.6B；
+- `parakeet-tdt_ctc-110m-en-onnx` 与 INT8 版：英文，约 110M 的 TDT-CTC 混合模型；
+- `parakeet-tdt_ctc-0.6b-ja-onnx` 与 INT8 版：日文，0.6B 的混合模型。
+
+这说明 Parakeet 在 ManySpeech 里不是单一模型，而是“英文高精度、多语种、超大吞吐”三条产品线。下面以官方资料最完整的 **TDT 0.6B v2 / v3** 为主线，再补充 ManySpeech 中的其他衍生版。
+
+## 二、架构：FastConformer + TDT，为什么能又快又准
+
+### 2.1 FastConformer 编码器
+
+Parakeet v2 / v3 采用 **FastConformer 编码器 + TDT（Token-and-Duration Transducer）解码器**。FastConformer 是对 Conformer 的高效改造，NVIDIA 在论文 *Fast Conformer with Linearly Scalable Attention for Efficient Speech Recognition* 中提出，重点是用更高效的下采样与注意力设计，降低长音频编码的计算成本。对用户而言，直观结果是：在相同硬件上可以用更高吞吐处理长录音。
+
+### 2.2 TDT：不只预测“下一个词”，还预测“说多久”
+
+传统 Transducer 在每一步预测一个 token 或 blank；TDT 则把输出建模成 **token + duration** 的联合预测：一次预测不仅告诉模型“下一个 token 是什么”，还预测该 token 占据多少个时间帧。按 NVIDIA 的 TDT 论文思路，这能跳过大量 blank 预测，从而减少解码步数、提高推理速度。
+
+这也是 ManySpeech 文档把 v2/v3 称为“非流式”模型的原因：它们主要面向完整音频的高精度、高吞吐识别，而不是流式麦克风字幕。不过 ManySpeech 可以用 VAD/chunk 分块编排长音频，实际分段方式会改变时延与边界质量。
+
+## 三、v2 与 v3：英文旗舰与 25 语种扩展
+
+| 项目 | Parakeet-TDT 0.6B v2 | Parakeet-TDT 0.6B v3 |
+| :--- | :--- | :--- |
+| 参数规模 | 约 600M | 约 600M |
+| 语言 | 英文 | 25 种欧洲语言，可自动检测语种 |
+| 标点与大小写 | 支持 | 支持 |
+| 时间戳 | 词级/字符级/片段级（官方） | 词级与片段级（官方模型卡） |
+| 长音频 | 官方称全注意力可单次处理最长约 24 分钟片段 | 官方卡称 A100 80GB 全注意力最长 24 分钟；局部注意力最长 3 小时 |
+| 许可 | 当前 NVIDIA NIM 模型卡：NVIDIA Community Model License（早期 Hugging Face 卡曾标注 CC-BY-4.0） | NVIDIA Open Model License |
+| 发布 | 2025 年 5 月 | 2025 年 8 月 14 日 |
+
+v3 的 25 种语言包括：保加利亚语、克罗地亚语、捷克语、丹麦语、荷兰语、英语、爱沙尼亚语、芬兰语、法语、德语、希腊语、匈牙利语、意大利语、拉脱维亚语、立陶宛语、马耳他语、波兰语、葡萄牙语、罗马尼亚语、斯洛伐克语、斯洛文尼亚语、西班牙语、瑞典语、俄语、乌克兰语。**注意：这 25 种并不包含中文、日语或韩语。** ManySpeech 另列的日文 0.6B 混合模型是独立条目，不能用 v3 的多语种描述它。
+
+v3 官方模型卡还给出了训练数据的重要口径：它基于 **Granary** 多语种语料，并结合 NeMo ASR Set 3.0 人工转写数据；训练中使用约 66 万小时 Granary 伪标注数据与 1 万小时人工转写数据，并经过约 7,500 小时高质量人工转写数据做第二阶段微调。这套数据让 v3 不仅能识别英语，还能自动检测主要欧洲语言，而不需要在推理时显式告诉它“现在说的是德语还是法语”。
+
+## 四、官方基准怎么读
+
+### 4.1 v2：6.05% WER、RTFx 3386.02
+
+NVIDIA 2025 年 6 月技术博客明确写到：
+
+- Parakeet TDT 0.6B v2 在 Hugging Face Open ASR Leaderboard 上的平均 WER 为 **6.05%**；
+- 吞吐指标 RTFx 为 **3386.02**，并用了“比替代方案快 50 倍”的营销表述；
+- 官方还强调其词级时间戳、歌曲转歌词与标点等能力。
+
+这些指标是在特定评测集与 NVIDIA 硬件/软件栈下得到的。RTFx 尤其受 batch、GPU、解码实现与运行时影响，**不能按比例换算成你笔记本 CPU 上的加速比**。ManySpeech 的 ONNX CPU 版更应关注实际延迟与内存，而不是直接套用 3386 这个数字。
+
+### 4.2 v3：多语种榜单 6.34%，但语言间差异很大
+
+v3 官方模型卡报告的 Hugging Face Open ASR Leaderboard 英文子集平均 WER 为 **6.34%**；在 Fleurs、MLS、CoVoST 多语种评测中，平均 WER 分别为 **11.97%、7.83%、11.98%**。语言间差异很明显：德语在 Fleurs 上为 5.04%，而拉脱维亚语为 22.84%。因此，做产品选型时不能只看整体平均，必须查你目标语言的官方分项，或直接做本地评测。
+
+## 五、在 ManySpeech 中使用 Parakeet
+
+ManySpeech 的 Parakeet 模型均为离线识别；表内标注 v2/v3 支持标点与时间戳，INT8 版体积更小、速度更快。常用命令：
+
+```bash
+# 英文长音频 / 高精度基线：v2 INT8
+manyspeech asr -t offline -i file -f "english_podcast.wav" --format srt \
+  --model parakeet-tdt-0.6b-v2-en-int8-onnx
+
+# 欧洲多语种：v3 INT8，模型表标注支持自动语种识别
+manyspeech asr -t offline -i file -f "european_meeting.wav" --format json \
+  --model parakeet-tdt-0.6b-v3-multilingual-int8-onnx
+
+# 资源更紧的英文场景：尝试 110M 混合模型
+manyspeech asr -t offline -i file -f "english_notes.wav" \
+  --model parakeet-tdt_ctc-110m-en-int8-onnx
+```
+
+在 ManySpeech 里，`--format srt` / `json` 可以提供带时间信息的输出；但字幕的最终可用性仍取决于你的音频与时间戳粒度。对长会议，ManySpeech 默认 VAD 会先切片，再交给 Parakeet；`-m chunk` 也能做分块处理。若需要复现官方“2 小时长音频一次处理”的局部注意力能力，要确认 ManySpeech 当前 ONNX 导出是否支持相应的长上下文设置，不能只看官方 NeMo 模型卡。
+
+## 六、选型与部署建议
+
+**优先选 Parakeet 的场景：**
+
+- **英文高吞吐离线转写**：播客、访谈、会议、字幕生产；
+- **欧洲多语种会议**：需要自动语种检测、标点与大小写，且以法、德、西、意、俄、乌等语言为主；
+- **希望用 GPU 做批量生产**：NVIDIA 官方栈的吞吐优势明显，可按需选用 NeMo / Riva；
+- **需要在 CPU/边缘设备上用 ONNX 推理**：ManySpeech 的 INT8/FP32 导出提供了低门槛路径，但要用你的硬件重新测 RTF 与内存。
+
+**需要注意：**
+
+- **中文、日文、韩文不在 v3 的 25 种语言里**。中文场景请看 Fun-ASR、Paraformer、FireRedASR 等；日文可单独验证 ManySpeech 的 `parakeet-tdt_ctc-0.6b-ja`，但不要混同 v3；
+- **许可因版本与发布渠道而异**：当前 NVIDIA NIM 模型卡把 v2 列为 NVIDIA Community Model License，把 v3 列为 NVIDIA Open Model License；110M 英文与日语 0.6B 的 Hugging Face 官方卡则标注 CC-BY-4.0。早期 v2 的 Hugging Face 卡曾标注 CC-BY-4.0，ManySpeech 文档的旧汇总表还有把混合模型写作 Apache 2.0 的情况。请以实际下载版本对应的官方模型卡和 ModelScope 模型页为准；
+- **标点和时间戳能力不等于输出格式**：ManySpeech 的 `--format` 与模型能力要一起看；例如模型原生无时间戳时，输出 SRT 可能依赖分段而非原生对齐；
+- **长音频显存/内存**：官方“24 分钟 / 3 小时”是模型在指定 GPU 和注意力模式下的测试上限，不等于 ManySpeech CPU ONNX 的默认能力。
+
+## 七、资源与许可
+
+| 资源 | 地址 |
+| :--- | :--- |
+| NVIDIA 技术博客（v2 发布与榜单） | [NVIDIA Speech AI Models Deliver Industry-Leading Accuracy and Performance](https://developer.nvidia.com/blog/nvidia-speech-ai-models-deliver-industry-leading-accuracy-and-performance/) |
+| Parakeet TDT 0.6B v3 官方模型卡 | [build.nvidia.com/nvidia/parakeet-tdt-0_6b/modelcard](https://build.nvidia.com/nvidia/parakeet-tdt-0_6b/modelcard) |
+| Parakeet TDT 0.6B v2 官方模型卡 | [build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2/modelcard](https://build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2/modelcard) |
+| NVIDIA NeMo 开源仓库 | [github.com/NVIDIA/NeMo](https://github.com/NVIDIA/NeMo) |
+| ManySpeech Parakeet 模型表 | [Parakeet 系列](/models/asr/parakeet) |
+
+## 八、参考资料
+
+1. Margolin A, Motamedi M, Koluguri N R. *NVIDIA Speech AI Models Deliver Industry-Leading Accuracy and Performance*[EB/OL]. NVIDIA Technical Blog, 2025-06-04. [https://developer.nvidia.com/blog/nvidia-speech-ai-models-deliver-industry-leading-accuracy-and-performance/](https://developer.nvidia.com/blog/nvidia-speech-ai-models-deliver-industry-leading-accuracy-and-performance/)，访问日期：2026-12-22。
+2. NVIDIA. *Model Card: parakeet-tdt-0.6b-v3*[EB/OL]. [https://build.nvidia.com/nvidia/parakeet-tdt-0_6b/modelcard](https://build.nvidia.com/nvidia/parakeet-tdt-0_6b/modelcard)，访问日期：2026-12-22。
+3. NVIDIA. *Parakeet TDT 0.6B v2*[EB/OL]. Hugging Face. [https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2)，访问日期：2026-12-22。
+4. ManySpeech 文档. *Parakeet 系列*[EB/OL]. 站内路径：`/models/asr/parakeet`，访问日期：2026-12-22。
+
+> 说明：本文的参数量、语言、训练数据、许可与基准数字来自 NVIDIA 官方技术博客与模型卡；ManySpeech 的导出名称、能力表与命令来自本站文档。NVIDIA 官方模型卡更新频繁，尤其许可与长音频能力，请以实际下载版本的模型卡为准。
+
+
+---
+
+## v1.0/zh/blog/post-011.md
+
+# WeNet 与 U2++：一个模型，怎样同时照顾流式与离线两端
+
+## 一、项目背景：为“落地”而生的语音识别工具包
+
+**WeNet** 是由 WeNet 开源社区维护的端到端语音识别工具包，口号是 *Production First and Production Ready*。它的第一篇论文发表于 INTERSPEECH 2021，介绍了统一的 **U2（Unified Two-pass）** 框架与内置运行时；2022 年的 **WeNet 2.0** 又提出了 U2++、n-gram/WFST 解码、上下文偏置与统一 IO 等生产能力。
+
+与许多只关注模型结构的研究项目不同，WeNet 从第一天就把“如何部署到真实产品”放在核心位置：训练框架、流式/非流式统一、C++ 运行时、ONNX 导出，以及后来的语言模型与热词偏置，都是围绕生产落地展开的。这也是 ManySpeech 模型库选择其 U2++ Conformer 模型做 ONNX 转换的原因。
+
+ManySpeech 目前收录的 WeNet 模型包括：
+
+- AISHELL 中文、WenetSpeech 中文、GigaSpeech 英文的 U2++ Conformer；
+- 上述主要模型的 **online / offline** 两种导出；
+- WenetSpeech 的 **INT8** 版（online 与 offline 各一）。
+
+这些是 WeNet 在 2021–2022 年前后公开的 U2++ 模型资产，不是 2026 年 WeNet 仓库里的全部最新模型。理解这一点很重要：**选 ManySpeech 的 WeNet，就是选一组成熟、轻量、经典的流式/非流式统一方案；它不是追踪 WeNet 最新榜单的唯一入口。**
+
+## 二、U2 与 U2++：为什么需要“双向”两遍解码
+
+### 2.1 原始 U2：共享 Encoder，两种解码
+
+在传统流式 ASR 中，模型通常只使用从左到右的注意力，因果性限制了它对未来上下文的利用；离线模型可以使用完整双向上下文，精度往往更好，但不能实时。U2 的要点是：
+
+- Encoder 共享；
+- 流式时使用 **CTC 前缀贪心解码**，逐块输出，时延低；
+- 非流式时使用 **Attention Decoder** 对整个序列重新打分，精度更高；
+- 同一个模型，可通过开关切换两种模式。
+
+这解决了一个生产痛点：过去往往要维护一套流式模型和一套离线模型，现在可以只用一套编码器。当然，流式与离线最终用的解码器不同，性能与行为也不同；ManySpeech 目前把 online 与 offline 分别导出成两个模型文件，并不是在同一个 ONNX 文件里动态切换。
+
+### 2.2 U2++：加入从右到左的注意力解码器
+
+U2++ 的改动是：在原有从左到右的 Attention Decoder 之外，再加入一个**从右到左的注意力解码器**。论文的解释是，这可以把未来上下文信息引入共享 Encoder，并改进第二轮重打分（rescoring）的质量。WeNet 2.0 论文报告：在多个语料上，U2++ 相对原始 WeNet 取得最高约 **10% 的相对识别性能提升**。
+
+WeNet 2.0 同时加入了几项很“产品”的能力：
+
+- **n-gram 语言模型 + WFST Decoder**：把大规模纯文本语料用于解码，提高领域适配能力；
+- **统一上下文偏置（Contextual Biasing）**：利用联系人、术语表等用户上下文快速适配；
+- **统一 IO**：支撑大规模数据训练；
+- **U2++ 双向解码**：提高最终重打分精度。
+
+这些是论文与官方仓库展示的 2.0 更新。ManySpeech 的 ONNX 模型是否启用 WFST、LM 或上下文偏置，取决于转换实现与 CLI 暴露的参数；从模型表看，ManySpeech 当前主要提供的是模型本身的推理，不能因为有热词/语言模型就推断 ONNX 版默认带上了全部 2.0 组件。
+
+## 三、ManySpeech 中的 WeNet 模型怎么选
+
+站内模型表相对简洁：
+
+| 语言 / 训练集 | 流式 | 非流式 |
+| :--- | :--- | :--- |
+| 中文 AISHELL | `wenet-u2pp-conformer-aishell-onnx-online-20210601` | `wenet-u2pp-conformer-aishell-onnx-offline-20210601` |
+| 中文 WenetSpeech | `…-wenetspeech-onnx-online-20220506`、`…-wenetspeech-int8-onnx-online-20220506` | `…-wenetspeech-onnx-offline-20220506`、`…-wenetspeech-int8-onnx-offline-20220506` |
+| 英文 GigaSpeech | `wenet-u2pp-conformer-gigaspeech-onnx-online-20210728` | `wenet-u2pp-conformer-gigaspeech-onnx-offline-20210728` |
+
+选择原则很直观：
+
+- **普通话实时输入**：WenetSpeech 或 AISHELL 的 online 版；前者训练数据更大，但模型体积与耗时也更大，先用 INT8 测延迟；
+- **英文录音离线转写**：GigaSpeech offline；
+- **较长的中文录音**：WenetSpeech offline + 默认 VAD + `-m chunk`；
+- **需要低资源或快速试用**：AISHELL 模型更小，领域适配到 AISHELL 朗读风格时可能很合适；但对口音、噪声和自由对话，不要直接假设它和 WenetSpeech 版一样好。
+
+ManySpeech 表中 WeNet 模型**不原生输出标点，也不原生输出时间戳**。实际使用时，CLI 默认的 PUNC 模型会补上标点；若要字幕，需要明确它没有字级对齐，不能把 VAD 或 chunk 边界直接当作精确字幕时间戳。
+
+## 四、在 ManySpeech 中使用 WeNet
+
+```bash
+# 中文麦克风实时识别：WenetSpeech U2++ online 的 INT8 版
+manyspeech asr -t online -i mic \
+  --model wenet-u2pp-conformer-wenetspeech-int8-onnx-online-20220506
+
+# 中文长音频离线识别：WenetSpeech U2++ offline 的 INT8 版
+manyspeech asr -t offline -i file -f "lecture_zh.wav" \
+  --model wenet-u2pp-conformer-wenetspeech-int8-onnx-offline-20220506
+
+# 英文文件识别：GigaSpeech U2++ offline
+manyspeech asr -t offline -i file -f "talk_en.wav" \
+  --model wenet-u2pp-conformer-gigaspeech-onnx-offline-20210728
+```
+
+首次使用 `--model` 指定的模型时，ManySpeech 会从 ModelScope 下载对应模型包并缓存。若想先验证 U2++ 的“同一模型兼顾两端”理念在 ManySpeech 中能否一套模型通用，需要查看当前 CLI 是否支持将同一个 ONNX 文件同时用于 online 与 offline；从现有模型表看，两种模式分别提供了独立的模型名称，建议按表分别选择。
+
+## 五、WeNet 在今天的位置：适合谁，不适合谁
+
+**适合：**
+
+- 需要一套**国产开源、文档与论文完整、可离线部署**的中英文 ASR 基线；
+- 中文实时字幕、语音输入、长音频转写的教学与工程原型；
+- 低资源 CPU 部署：U2++ Conformer 模型规模适中，配 INT8 很适合拿来建立性能基线；
+- 希望理解“流式 CTC + 离线 Attention 重打分”这类统一两遍架构的开发者。
+
+**需要注意：**
+
+- **不是 2026 年的最新模型排行**：ManySpeech 收录的 WeNet 权重较老；对精度有高要求，应同时比较 Fun-ASR、FireRedASR、Paraformer 等更新模型；
+- **没有原生时间戳**：WeNet 表未标注时间戳能力，做精细字幕要准备额外的强制对齐工具，或换选有时间戳的模型；
+- **2026 年官方 WeNet 仓库已扩展**：官方当前已支持更多模型与部署路线（README 中出现了 `paraformer`、`firered`、`whisper-large-v3` 等模型名），但这不等于 ManySpeech 的 WeNet 系列同样已更新；
+- **许可要逐个模型看**：WeNet 仓库为 Apache 2.0，但预训练模型可能各有来源和条款，ModelScope 转换版也需单独核对。
+
+## 六、开源渠道与论文
+
+| 资源 | 地址 |
+| :--- | :--- |
+| WeNet 官方 GitHub | [github.com/wenet-e2e/wenet](https://github.com/wenet-e2e/wenet) |
+| WeNet 文档 | [wenet-e2e.github.io/wenet](https://wenet-e2e.github.io/wenet) |
+| WeNet 论文（Interspeech 2021） | [WeNet: Production Oriented Streaming and Non-streaming End-to-End Speech Recognition Toolkit](https://www.isca-archive.org/interspeech_2021/yao21_interspeech.pdf) |
+| WeNet 2.0 论文 | [arXiv:2203.15455](https://arxiv.org/abs/2203.15455) |
+| ManySpeech WeNet 模型表 | [WeNet 系列](/models/asr/wenet) |
+
+WeNet 的代码仓库采用 Apache 2.0。站点内的 ManySpeech WeNet 模型是社区 ONNX 导出，具体版权与使用条件请以 [ModelScope 模型页](https://www.modelscope.cn/models/manyeyes/wenet-u2pp-conformer-wenetspeech-int8-onnx-online-20220506) 为准。
+
+## 七、参考资料
+
+1. Yao Z, Wu D, Wang X, et al. *WeNet: Production Oriented Streaming and Non-streaming End-to-End Speech Recognition Toolkit*[C]. Interspeech 2021. [https://www.isca-archive.org/interspeech_2021/yao21_interspeech.pdf](https://www.isca-archive.org/interspeech_2021/yao21_interspeech.pdf)。
+2. Zhang B, Wu D, Peng Z, et al. *WeNet 2.0: More Productive End-to-End Speech Recognition Toolkit*[EB/OL]. arXiv:2203.15455, 2022. [https://arxiv.org/abs/2203.15455](https://arxiv.org/abs/2203.15455)。
+3. WeNet 开源社区. *WeNet* GitHub README[EB/OL]. [https://github.com/wenet-e2e/wenet](https://github.com/wenet-e2e/wenet)，访问日期：2026-12-22。
+4. ManySpeech 文档. *WeNet 系列*[EB/OL]. 站内路径：`/models/asr/wenet`，访问日期：2026-12-22。
+
+> 说明：WeNet/U2++ 的架构与论文结论来自原始论文及官方仓库；ManySpeech 的模型名称、能力表与命令来自本站模型文档。ManySpeech 中的 WeNet 模型是特定历史版本的 ONNX 导出，不应与 WeNet 上游 2026 年的全部功能混同。
+
+
+---
+
+## v1.0/zh/blog/post-012.md
+
+# Whisper 与 Distil-Whisper：多语种识别的经典基线，怎样在 ONNX 上选对版本
+
+## 一、项目背景：大规模弱监督带来的通用语音模型
+
+**Whisper** 是 OpenAI 在 2022 年 9 月公开的通用语音识别模型系列，论文题为 *Robust Speech Recognition via Large-Scale Weak Supervision*（[arXiv:2212.04356](https://arxiv.org/abs/2212.04356)）。它的核心思路是用互联网上大量带噪声的音频—文本对做**弱监督训练**，将规模扩展到 **680,000 小时**，从而获得较强的零样本泛化能力。官方模型卡显示，这些数据中约 65%（43.8 万小时）是英语音频配英文文本，约 18%（12.6 万小时）是非英语音频配英文文本，其余约 17%（11.7 万小时）是非英语音频配对应语言文本，覆盖 98 种不同语言。
+
+官方代码与模型权重均采用 **MIT License**。这使得 Whisper 成为过去几年本地语音转写、字幕工具与多语种原型的默认基线之一。 ManySpeech 也提供了 Whisper 的 ONNX 版本，并额外加入了 `kv` 缓存、INT8 量化以及若干社区微调版。
+
+## 二、六档模型与两个关键分支
+
+官方 README 列出的模型规格如下：
+
+| 型号 | 参数量（README） | 英语专用 | 多语种 | 说明 |
+| :--- | :---: | :---: | :---: | :--- |
+| `tiny` | 39 M | `tiny.en` | ✓ | 最小最快，适合低资源或快速草稿 |
+| `base` | 74 M | `base.en` | ✓ | 比 tiny 略稳，端侧常见起点 |
+| `small` | 244 M | `small.en` | ✓ | 精度与速度的常用折中 |
+| `medium` | 769 M | `medium.en` | ✓ | 更高精度，资源占用明显增加 |
+| `large` | 1550 M | — | ✓ | 原始多语种大模型 |
+| `turbo` | 官方不同页面标注 798M / 809M | — | ✓ | large-v3 的推理加速优化版 |
+
+几点容易踩的坑：
+
+1. **`.en` 不是“更强的英语版”这么简单**：官方说明，`.en` 模型在英语专用任务上更好，尤其 tiny/base；但如果你需要混合语种或非英语，应该用多语种型号。
+2. **`turbo` 不是翻译模型**：官方 README 明确写到 turbo 没有为翻译任务训练，即使指定 `--task translate` 也会返回原语言；需要非英语到英语翻译时，应使用 `medium` / `large` 等多语种型号。
+3. **`large-v3` 与 `large-v2` 不同**：官方模型卡记录 large-v2 发布于 2022 年 12 月、large-v3 发布于 2023 年 11 月、turbo 发布于 2024 年 9 月；ManySpeech 表里分别列出了 v1、v2、v3 的 ONNX 文件，不要只写 `whisper-large`。
+
+## 三、架构与训练：多任务为何能放进同一个模型
+
+官方 README 把 Whisper 描述为一个 Transformer 序列到序列（Encoder-Decoder）模型，在多种语音处理任务上联合训练：多语种语音识别、语音翻译、口语语种识别与语音活动检测。这些任务通过特殊 token 的任务说明符统一表达，由 Decoder 预测 token 序列。这样做的结果是：Whisper 不仅能转写，也能在模型内部完成“语言是什么”“是不是语音”“是否翻译成英文”等判断。
+
+但“多任务训练”也带来了使用上的边界。ManySpeech 当前是本地语音识别 CLI，主要暴露的是 ASR 转写能力；不要因为 Whisper 上游支持翻译，就默认 `manyspeech asr` 已经提供翻译参数或同等质量的翻译输出。若要使用翻译任务，应基于官方 openai-whisper 或相应的 ONNX 推理脚本另行验证。
+
+Whisper 的另一个经典工程细节是**30 秒滑动窗口**：`transcribe()` 将整段音频按 30 秒窗口切分，再自回归预测每个窗口的结果。这也是为什么它会比某些非自回归模型慢，并且对长音频、静音和跨窗口上下文比较敏感。ManySpeech 在 ONNX 推理层通过 VAD、chunk 与 KV Cache 等优化来缓解这些问题，但模型本身的结构并没有变成流式实时模型。
+
+## 四、Distil-Whisper：把大模型蒸馏成更快的英文转写器
+
+**Distil-Whisper** 是 Hugging Face 团队提出的蒸馏版本，官方仓库与论文为 [github.com/huggingface/distil-whisper](https://github.com/huggingface/distil-whisper) 和 [arXiv:2311.00430](https://arxiv.org/abs/2311.00430)。按官方 README，它在英语 ASR 上做到了：
+
+- 比 Whisper 教师模型 **约 6 倍更快**；
+- 模型体积缩小约 **49%**；
+- 在分布外语料上词错误率与教师模型相差约 **1% 以内**；
+- 使用 **MIT** 许可。
+
+它的训练方法并不神秘：复制并冻结 Whisper 的 Encoder，只保留初始化自教师模型首尾两层的 Decoder，再用教师模型生成的大规模伪标签，通过 KL 散度与交叉熵做知识蒸馏。官方报告训练用了约 22,000 小时伪标注音频，并用 WER 过滤掉教师模型错转或幻觉的片段。
+
+Distil-Whisper 的重要边界是 **只面向英语语音识别**。官方 README 明确建议：多语种场景应使用 OpenAI 的 Whisper Turbo，而不是把 Distil-Whisper 当成多语种模型。ManySpeech 表里出现的 `distil-whisper-large-v2-multi-hans-onnx`、`distil-whisper-small-cantonese-onnx-…` 等，属于社区微调/转换版本，不能直接等同于官方英文 Distil-Whisper 的能力与结论；使用前要分别核对来源、许可与目标语言精度。
+
+## 五、ManySpeech 中的 Whisper 系列怎么选
+
+站内模型表的目录很清楚：
+
+- **Tiny / Small / Medium**：各有标准多语种、部分英文专用、部分 INT8/KV 优化版；
+- **Large**：v1、v2、v3、v3-turbo，以及带中文微调标识的版本（如 `…-zh-onnx`、`…-belle-20241016`）；
+- **Distil-Whisper**：small/medium/large-v2/large-v3 的英文 ONNX 版本，以及若干社区多语种/粤语微调；
+- 表中还列出了粤语 Whisper small/medium 等社区版本。
+
+以下命令覆盖最常见的三条路线：
+
+```bash
+# 1) 轻量多语种草稿：tiny 的 KV 优化版
+manyspeech asr -t offline -i file -f "voice_note_multilingual.wav" \
+  --model whisper-tiny-onnx-kv
+
+# 2) 多语种高质量转写 + 字幕：large-v3
+manyspeech asr -t offline -i file -f "interview_multilingual.wav" \
+  --format srt --model whisper-large-v3-onnx
+
+# 3) 英文高吞吐离线转写：Distil-Whisper large-v3
+manyspeech asr -t offline -i file -f "english_podcast.wav" \
+  --format srt --model distil-whisper-large-v3-en-onnx
+```
+
+ManySpeech 文档中的 Whisper 系列默认带有标点与时间戳，并支持输出 SRT、VTT 等格式。`kv` 后缀表示启用了 KV Cache 的推理优化导出，`int8` 表示量化版本；它们的实际加速与内存占用受处理器、线程数和模型大小影响，建议在当前机器上用同一段音频分别测 RTF 与结果一致性。
+
+## 六、选型建议与避坑清单
+
+**什么时候优先选 Whisper：**
+
+- 需要**广泛的多语种覆盖**，尤其是小语种、混合语种和零样本场景；
+- 需要成熟的时间戳与字幕工作流，且能接受离线/批量处理；
+- 想用一个模型同时做语言识别、转写，或基于官方任务做翻译研究；
+- 做多语种项目的**通用基线**，再与 Paraformer、Parakeet、Fun-ASR、Cohere 等专用模型对比。
+
+**什么时候选 Distil-Whisper：**
+
+- 目标音频**确定为英语**，更看重速度与显存/内存；
+- 已有 Whisper 管线，希望作为近似的 drop-in 替代；
+- 关注官方蒸馏版时，优先选 `distil-large-v3` / `distil-small.en` 等上游明确列出的型号；对 ManySpeech 中的社区改版要单独评估。
+
+**上线前务必注意：**
+
+- **幻觉是官方明确的局限**：Whisper 模型卡指出，弱监督训练会生成音频中并未说出的文本，序列到序列结构也容易产生重复，在低资源语言、静音与噪声上可能更严重。ManySpeech 默认 VAD 与分块对缓解有帮助，但不能替代抽检。
+- **语言表现差异大**：官方模型卡写的是约 10 种语言有较强 ASR 结果，低资源语言会明显下降；不要按“支持 98/99 种语言”就假设所有语言同等可用。
+- **许可要看转换版**：OpenAI 原始权重与官方 Distil-Whisper 是 MIT；ManySpeech 的社区微调（Cantonese、Belle、多语种 Distil 等）可能来自第三方，权重许可与来源需要逐个核对。
+- **turbo 不要用于翻译**：官方 README 明确限制；如需翻译，用 medium/large 并确认你的推理工具真正暴露该任务。
+
+## 七、资源与许可
+
+| 资源 | 地址 |
+| :--- | :--- |
+| Whisper 官方 GitHub | [github.com/openai/whisper](https://github.com/openai/whisper) |
+| Whisper 官方模型卡 | [model-card.md](https://github.com/openai/whisper/blob/main/model-card.md) |
+| Whisper 论文 | [arXiv:2212.04356](https://arxiv.org/abs/2212.04356) |
+| Distil-Whisper 官方仓库 | [github.com/huggingface/distil-whisper](https://github.com/huggingface/distil-whisper) |
+| Distil-Whisper 论文 | [arXiv:2311.00430](https://arxiv.org/abs/2311.00430) |
+| ManySpeech Whisper 模型表 | [Whisper 系列](/models/asr/whisper) |
+
+## 八、参考资料
+
+1. Radford A, Kim J W, Xu T, et al. *Robust Speech Recognition via Large-Scale Weak Supervision*[EB/OL]. arXiv:2212.04356, 2022. [https://arxiv.org/abs/2212.04356](https://arxiv.org/abs/2212.04356)。
+2. OpenAI. *Whisper* GitHub README 与 Model Card[EB/OL]. [https://github.com/openai/whisper](https://github.com/openai/whisper)、[model-card.md](https://github.com/openai/whisper/blob/main/model-card.md)，访问日期：2026-12-22。
+3. Gandhi S, von Platen P, Rush A M. *Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling*[EB/OL]. arXiv:2311.00430, 2023. [https://arxiv.org/abs/2311.00430](https://arxiv.org/abs/2311.00430)。
+4. Hugging Face. *Distil-Whisper* GitHub README[EB/OL]. [https://github.com/huggingface/distil-whisper](https://github.com/huggingface/distil-whisper)，访问日期：2026-12-22。
+5. ManySpeech 文档. *Whisper 系列*[EB/OL]. 站内路径：`/models/asr/whisper`，访问日期：2026-12-22。
+
+> 说明：Whisper 与 Distil-Whisper 的参数量、训练数据、论文结论、任务限制与许可来自 OpenAI / Hugging Face 官方 README、Model Card 与论文；ManySpeech 的 ONNX 名称、KV/INT8 版本、社区微调与能力表来自本站文档。官方 README 与 Model Card 对 turbo 参数量的记法存在细微差异，本文已并列标注。
+
+
+---
+
 ## v1.0/zh/blog/index.mdx
 
 ---

@@ -1,16 +1,16 @@
-# ManySpeech
+# MANYSPEECH / LOCAL SPEECH TOOLKIT
 
-Lightweight Local<br/>Speech Processing Toolkit
+Keep the voice local.<br/>Turn it into usable text.
 
-> Native offline recognition & real-time streaming recognition, no cloud dependency, zero-config startup
+> Offline file transcription, live microphone recognition, subtitle export and punctuation restoration — one ONNX pipeline on your machine. No GPU, no cloud account, no audio leaving your device.
 
-[Quick Start](/getting-started/) | [GitHub](https://github.com/manyeyes/ManySpeech)
+[Quick start](/en/cli/getting-started/) | [Choose a model](/en/cli/models/selection-guide/)
 
 ## Features
 
-- **🎯 Dual-Core Driven**: Offline audio recognition + microphone real-time streaming recognition, covering all scenarios
-- **🤖 Smart Model Management**: Automatically detect and download required ONNX models, fully offline local inference
-- **📝 Multiple Output Formats**: Supports SRT subtitles, JSON, plain text, and more
-- **⚡ ONNX High-Performance Inference**: Supports multi-threaded inference, auto-detects CPU core count for intelligent adaptation
-- **🔧 Dual Mode Usage**: Interactive mode + CLI mode, flexibly adapting to different scenarios
-- **📦 Zero Config, Out-of-the-Box**: Unzip and run, no complex environment setup required
+- **Offline file transcription**: VAD segmentation plus ASR, with long-audio chunking and text, JSON, SRT or VTT output.
+- **Microphone, live**: Online streaming and 2pass refinement: see text as you speak, then let an offline model polish the result.
+- **Models that fit**: Local inference with ONNX Runtime: Whisper, Paraformer, Fun-ASR, Parakeet, Moonshine and Zipformer families.
+- **Download once, run offline**: Name a model with --model, download and cache it on first use, then keep every recording on your machine.
+- **VAD and punctuation**: FSMN-VAD, Silero-VAD and CT-Transformer punctuation are built in, and can also be called through the vad and punc commands.
+- **Cross-platform, zero setup**: Start on Windows or Linux without a GPU or cloud account. C# components are available for .NET applications.

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper と Distil-Whisper：多言語認識の古典的ベースラインを、ONNX で正しく選ぶには - ManySpeech</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const isDark = !saved || saved === 'auto' ? preferDark : saved === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<script>var _hmt=_hmt||[];(function(){var h=document.createElement("script");h.src="https://hm.baidu.com/hm.js?c5cc9be664702972dd979661253d614b";var d=document.getElementsByTagName("script")[0];d.parentNode.insertBefore(h,d);})();</script>
+<link href="/manyspeech/static/css/styles.4df3f17698.css" rel="stylesheet">
+<script defer src="/manyspeech/static/js/styles.33f491dfde.js"></script>
+<script defer src="/manyspeech/static/js/lib-react.6183db352a.js"></script>
+<script defer src="/manyspeech/static/js/lib-router.1d1d7bfd6f.js"></script>
+<script defer src="/manyspeech/static/js/7359.8ce7ac8eb2.js"></script>
+<script defer src="/manyspeech/static/js/index.8b55a36b4f.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.12">
+<link rel="icon" href="/manyspeech/manyspeech-icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Whisper と Distil-Whisper：多言語認識の古典的ベースラインを、ONNX で正しく選ぶには - ManySpeech">
+<meta name="description" content="軽量なローカル音声認識ツール">
+<meta property="og:description" content="軽量なローカル音声認識ツール"></head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preload" as="image" href="/manyspeech/manyspeech-light-logo.webp"/><link rel="preload" as="image" href="/manyspeech/manyspeech-dark-logo.webp"/><div class="ms-reading-progress" aria-hidden="true"><span style="transform:scaleX(0)"></span></div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/manyspeech/ja/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/manyspeech/manyspeech-light-logo.webp" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/manyspeech/manyspeech-dark-logo.webp" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">検索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item"><a href="/manyspeech/ja/cli/getting-started/index.html" class="rp-nav-menu__item__container rp-link">CLIツール</a></li><li class="rp-nav-menu__item"><a href="/manyspeech/ja/models/getting-started/index.html" class="rp-nav-menu__item__container rp-link">モデルライブラリ</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/manyspeech/ja/blog/index.html" class="rp-nav-menu__item__container rp-link">ブログ</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">日本語<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/manyspeech/en/blog/post-012.html" class="rp-hover-group__item__link rp-link" aria-label="English" lang="en" hrefLang="en" rel="alternate">English</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/manyspeech/blog/post-012.html" class="rp-hover-group__item__link rp-link" aria-label="简体中文" lang="zh" hrefLang="zh" rel="alternate">简体中文</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/manyspeech/ja/blog/post-012.html" class="rp-hover-group__item__link rp-link" aria-label="日本語" lang="ja" hrefLang="ja" rel="alternate">日本語</a></li></ul></li><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/manyeyes/manyspeech" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">テーマ</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-langs"><div class="rp-nav-screen-langs__left">言語</div><div class="rp-nav-screen-langs__right">日本語<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-screen-langs__icon "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div></div><div class="rp-nav-screen-langs-group" style="display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-nav-screen-langs-group__inner"><a href="/manyspeech/en/blog/post-012.html" class="rp-nav-screen-langs-group__item rp-link" hrefLang="en" lang="en" rel="alternate">English</a><a href="/manyspeech/blog/post-012.html" class="rp-nav-screen-langs-group__item rp-link" hrefLang="zh" lang="zh" rel="alternate">简体中文</a><span class="rp-nav-screen-langs-group__item rp-nav-screen-langs-group__item--active" aria-current="page" aria-disabled="true">日本語</span></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/manyeyes/manyspeech" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>メニュー</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目次</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/manyspeech/ja/blog/post-001.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-02 - X-ASR-zh-en：軽量かつ高精度な中英バイリンガル・オフライン＆ストリーミング音声認識モデル</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-002.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-04 - Fun-ASR-Nano-2512：数千万時間の実音声で学習した800Mパラメータの音声認識大規模モデル</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-003.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-05 - FireRedASR2-AED：軽量高精度中英バイリンガル音声認識モデル</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-004.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-09-23 - cohere-transcribe-03-2026：2Bパラメータ高性能多言語音声認識モデル</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-005.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-08 - Dolphin：東方言語に向けた 0.1B / 0.4B の多言語音声認識モデル</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-006.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-16 - FunASR ファミリー：Paraformer と SenseVoice——スピード、タイムスタンプ、リッチテキストを同じ選定表にどう収めるか</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-007.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-24 - K2TransducerAsr と Zipformer：リアルタイム音声のためのストリーミング認識エンジン</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-008.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-01 - MedASR：Google の 105M 医療ディクテーションモデル、そしてローカル導入前に必ず押さえるべき境界</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-009.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-09 - Moonshine：30秒パディングをしない、エッジASRはいかにすべてのミリ秒を発話に使うか</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-010.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-17 - Parakeet-TDT：NVIDIA の 0.6B 高スループット音声認識ファミリー、速さと正確さはどう両立するか</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-011.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-25 - WeNet と U2++：1つのモデルで、ストリーミングとオフラインの両方をどう両立させるか</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/ja/blog/post-012.html" class="rp-sidebar-item rp-sidebar-item--active rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-12-22 - Whisper と Distil-Whisper：多言語認識の古典的ベースラインを、ONNX で正しく選ぶには</span></div><div class="rp-sidebar-item__right"></div></a></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="whisper-と-distil-whisper多言語認識の古典的ベースラインをonnx-で正しく選ぶには"><a href="#whisper-と-distil-whisper多言語認識の古典的ベースラインをonnx-で正しく選ぶには" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Whisper と Distil-Whisper：多言語認識の古典的ベースラインを、ONNX で正しく選ぶには<!-- --> </h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>Markdown をコピー</span></button><button class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<h2 class="rp-toc-include" id="1-プロジェクトの背景大規模弱教師あり学習がもたらした汎用音声モデル"><a href="#1-プロジェクトの背景大規模弱教師あり学習がもたらした汎用音声モデル" class="rp-header-anchor rp-link" aria-hidden="true">#</a>1. プロジェクトの背景：大規模弱教師あり学習がもたらした汎用音声モデル</h2>
+<p><strong>Whisper</strong> は OpenAI が2022年9月に公開した汎用音声認識モデルシリーズで、論文のタイトルは <em>Robust Speech Recognition via Large-Scale Weak Supervision</em>（<a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2212.04356</a>）です。中心的な考え方は、インターネット上の大量のノイズを含む音声—テキストペアを使って <strong>弱教師あり学習</strong> を行い、規模を <strong>680,000時間</strong> に拡大することで、強いゼロショット汎化能力を得ることです。公式モデルカードによれば、これらのデータのうち約65%（43.8万時間）が英語音声に英語テキストを付けたもの、約18%（12.6万時間）が非英語音声に英語テキストを付けたもの、残りの約17%（11.7万時間）が非英語音声にその言語のテキストを付けたもので、98の異なる言語をカバーします。</p>
+<p>公式コードとモデル重みはともに <strong>MIT License</strong> を採用しています。これにより Whisper は、ここ数年のローカル音声文字起こし、字幕ツール、多言語プロトタイプのデフォルトのベースラインのひとつとなりました。ManySpeech も Whisper の ONNX 版を提供し、さらに <code>kv</code> キャッシュ、INT8 量子化、いくつかのコミュニティファインチューニング版を追加しています。</p>
+<h2 class="rp-toc-include" id="2-6段階のモデルと2つの重要な分岐"><a href="#2-6段階のモデルと2つの重要な分岐" class="rp-header-anchor rp-link" aria-hidden="true">#</a>2. 6段階のモデルと2つの重要な分岐</h2>
+<p>公式 README に記載されたモデル仕様は以下のとおりです：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">モデル</th><th style="text-align:center">パラメータ数（README）</th><th style="text-align:center">英語専用</th><th style="text-align:center">多言語</th><th style="text-align:left">説明</th></tr></thead><tbody><tr><td style="text-align:left"><code>tiny</code></td><td style="text-align:center">39 M</td><td style="text-align:center"><code>tiny.en</code></td><td style="text-align:center">✓</td><td style="text-align:left">最小・最速。低リソースや素早い下書きに適する</td></tr><tr><td style="text-align:left"><code>base</code></td><td style="text-align:center">74 M</td><td style="text-align:center"><code>base.en</code></td><td style="text-align:center">✓</td><td style="text-align:left">tiny よりやや安定。エッジの一般的な出発点</td></tr><tr><td style="text-align:left"><code>small</code></td><td style="text-align:center">244 M</td><td style="text-align:center"><code>small.en</code></td><td style="text-align:center">✓</td><td style="text-align:left">精度と速度の一般的な折衷</td></tr><tr><td style="text-align:left"><code>medium</code></td><td style="text-align:center">769 M</td><td style="text-align:center"><code>medium.en</code></td><td style="text-align:center">✓</td><td style="text-align:left">より高い精度だが、リソース消費が明らかに増加</td></tr><tr><td style="text-align:left"><code>large</code></td><td style="text-align:center">1550 M</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:left">オリジナルの多言語大規模モデル</td></tr><tr><td style="text-align:left"><code>turbo</code></td><td style="text-align:center">公式のページにより 798M / 809M と表記</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:left">large-v3 の推論高速化最適化版</td></tr></tbody></table></div>
+<p>注意すべき落とし穴：</p>
+<ol>
+<li><strong><code>.en</code> は単に「より強力な英語版」ではありません</strong>：公式の説明によれば、<code>.en</code> モデルは英語専用タスクでより良好で、特に tiny/base で顕著です。ただし混在言語や非英語が必要な場合は多言語モデルを使うべきです。</li>
+<li><strong><code>turbo</code> は翻訳モデルではありません</strong>：公式 README は、turbo が翻訳タスク用に学習されていないため、<code>--task translate</code> を指定しても元の言語が返ると明記しています。非英語から英語への翻訳が必要な場合は、<code>medium</code> / <code>large</code> などの多言語モデルを使ってください。</li>
+<li><strong><code>large-v3</code> と <code>large-v2</code> は異なります</strong>：公式モデルカードには large-v2 が2022年12月、large-v3 が2023年11月、turbo が2024年9月にリリースされたと記録されています。ManySpeech の表には v1、v2、v3 それぞれの ONNX ファイルが列挙されているので、単に <code>whisper-large</code> と書かないでください。</li>
+</ol>
+<h2 class="rp-toc-include" id="3-アーキテクチャと学習多タスクを1つのモデルに収められる理由"><a href="#3-アーキテクチャと学習多タスクを1つのモデルに収められる理由" class="rp-header-anchor rp-link" aria-hidden="true">#</a>3. アーキテクチャと学習：多タスクを1つのモデルに収められる理由</h2>
+<p>公式 README は Whisper を Transformer の系列対系列（Encoder-Decoder）モデルと説明し、多言語音声認識、音声翻訳、話し言葉の言語識別、音声活動検出という複数の音声処理タスクで同時に学習するとしています。これらのタスクは特殊トークンのタスク指定子で統一的に表現され、Decoder がトークン系列を予測します。この結果、Whisper は転写できるだけでなく、「言語は何か」「音声かどうか」「英語に翻訳するか」といった判断もモデル内部で行えます。</p>
+<p>しかし「多タスク学習」は利用上の境界ももたらします。ManySpeech は現在ローカル音声認識 CLI で、主に公開しているのは ASR 転写能力です。Whisper 上流が翻訳に対応しているからといって、<code>manyspeech asr</code> がすでに翻訳パラメータや同等品質の翻訳出力を提供していると想定してはいけません。翻訳タスクを使う場合は、公式の openai-whisper または対応する ONNX 推論スクリプトで別途検証すべきです。</p>
+<p>Whisper のもうひとつの古典的な実装上の詳細は <strong>30秒のスライディングウィンドウ</strong> です。<code>transcribe()</code> は音声全体を30秒のウィンドウに分割し、各ウィンドウの結果を自己回帰的に予測します。これが一部の非自己回帰モデルより遅い理由であり、長時間音声、無音、ウィンドウをまたぐコンテキストに敏感な理由でもあります。ManySpeech は ONNX 推論レイヤーで VAD、chunk、KV Cache などの最適化によりこれらの問題を緩和していますが、モデル自体の構造がストリーミングリアルタイムモデルになったわけではありません。</p>
+<h2 class="rp-toc-include" id="4-distil-whisper大規模モデルをより高速な英語転写器に蒸留する"><a href="#4-distil-whisper大規模モデルをより高速な英語転写器に蒸留する" class="rp-header-anchor rp-link" aria-hidden="true">#</a>4. Distil-Whisper：大規模モデルをより高速な英語転写器に蒸留する</h2>
+<p><strong>Distil-Whisper</strong> は Hugging Face チームが提案した蒸留版で、公式リポジトリと論文は <a href="https://github.com/huggingface/distil-whisper" target="_blank" rel="noopener noreferrer" class="rp-link">github.com/huggingface/distil-whisper</a> と <a href="https://arxiv.org/abs/2311.00430" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2311.00430</a> です。公式 README によれば、英語 ASR において：</p>
+<ul>
+<li>Whisper 教師モデルより <strong>約6倍高速</strong>；</li>
+<li>モデルサイズを約 <strong>49%</strong> 縮小；</li>
+<li>分布外データで単語誤り率が教師モデルとの差 <strong>1%以内</strong>；</li>
+<li><strong>MIT</strong> ライセンスを採用。</li>
+</ul>
+<p>その学習方法は決して神秘的なものではありません。Whisper の Encoder をコピーして固定し、教師モデルの最初と最後の2層から初期化した Decoder だけを残し、教師モデルが生成した大規模な擬似ラベルを使って、KL ダイバージェンスと交差エントロピーで知識蒸留を行います。公式は、学習に約22,000時間の擬似ラベル音声を使用し、WER で教師モデルが誤転写した断片や幻覚を生成した断片をフィルタリングしたと報告しています。</p>
+<p>Distil-Whisper の重要な境界は <strong>英語音声認識のみを対象としている</strong> ことです。公式 README は明確に、多言語シーンでは OpenAI の Whisper Turbo を使うべきであり、Distil-Whisper を多言語モデルとして扱うべきではないと勧めています。ManySpeech の表に現れる <code>distil-whisper-large-v2-multi-hans-onnx</code>、<code>distil-whisper-small-cantonese-onnx-…</code> などはコミュニティのファインチューニング/変換版であり、公式の英語 Distil-Whisper の能力と結論と直接同一視することはできません。使用前に出所、ライセンス、対象言語の精度をそれぞれ確認する必要があります。</p>
+<h2 class="rp-toc-include" id="5-manyspeech-の-whisper-シリーズの選び方"><a href="#5-manyspeech-の-whisper-シリーズの選び方" class="rp-header-anchor rp-link" aria-hidden="true">#</a>5. ManySpeech の Whisper シリーズの選び方</h2>
+<p>サイト内モデル表の構成は明確です：</p>
+<ul>
+<li><strong>Tiny / Small / Medium</strong>：それぞれ標準の多言語版、一部の英語専用版、一部の INT8/KV 最適化版；</li>
+<li><strong>Large</strong>：v1、v2、v3、v3-turbo、および中国語ファインチューニングの印がある版（例：<code>…-zh-onnx</code>、<code>…-belle-20241016</code>）；</li>
+<li><strong>Distil-Whisper</strong>：small/medium/large-v2/large-v3 の英語 ONNX 版、およびいくつかのコミュニティの多言語/広東語ファインチューニング；</li>
+<li>表には広東語 Whisper small/medium などのコミュニティ版も列挙されています。</li>
+</ul>
+<p>以下のコマンドは最も一般的な3つのルートをカバーします：</p>
+<div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># 1) 軽量な多言語下書き：tiny の KV 最適化版</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> offline</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> file</span><span style="color:var(--shiki-token-string)"> -f</span><span style="color:var(--shiki-token-string-expression)"> &quot;voice_note_multilingual.wav&quot;</span><span style="color:var(--shiki-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  --model</span><span style="color:var(--shiki-token-string)"> whisper-tiny-onnx-kv</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)"># 2) 多言語の高品質文字起こし + 字幕：large-v3</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> offline</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> file</span><span style="color:var(--shiki-token-string)"> -f</span><span style="color:var(--shiki-token-string-expression)"> &quot;interview_multilingual.wav&quot;</span><span style="color:var(--shiki-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  --format</span><span style="color:var(--shiki-token-string)"> srt</span><span style="color:var(--shiki-token-string)"> --model</span><span style="color:var(--shiki-token-string)"> whisper-large-v3-onnx</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)"># 3) 英語の高スループットオフライン文字起こし：Distil-Whisper large-v3</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> offline</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> file</span><span style="color:var(--shiki-token-string)"> -f</span><span style="color:var(--shiki-token-string-expression)"> &quot;english_podcast.wav&quot;</span><span style="color:var(--shiki-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  --format</span><span style="color:var(--shiki-token-string)"> srt</span><span style="color:var(--shiki-token-string)"> --model</span><span style="color:var(--shiki-token-string)"> distil-whisper-large-v3-en-onnx</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="コードをコピー"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>ManySpeech ドキュメントの Whisper シリーズはデフォルトで句読点とタイムスタンプを持ち、SRT、VTT などの形式の出力に対応しています。<code>kv</code> 接尾辞は KV Cache を有効にした推論最適化エクスポートを示し、<code>int8</code> は量子化版を示します。実際の高速化とメモリ使用量はプロセッサ、スレッド数、モデルサイズの影響を受けるため、現在のマシンで同じ音声を使って RTF と結果の一貫性をそれぞれ測定することをお勧めします。</p>
+<h2 class="rp-toc-include" id="6-選定の推奨と注意点チェックリスト"><a href="#6-選定の推奨と注意点チェックリスト" class="rp-header-anchor rp-link" aria-hidden="true">#</a>6. 選定の推奨と注意点チェックリスト</h2>
+<p><strong>Whisper を優先すべきとき：</strong></p>
+<ul>
+<li><strong>広い多言語カバレッジ</strong> が必要で、特にマイナー言語、混合言語、ゼロショットのシーン；</li>
+<li>成熟したタイムスタンプと字幕のワークフローが必要で、オフライン/バッチ処理を受け入れられる；</li>
+<li>1つのモデルで言語識別と転写を同時に行いたい、または公式タスクに基づいて翻訳を研究したい；</li>
+<li>多言語プロジェクトの <strong>汎用ベースライン</strong> を作り、Paraformer、Parakeet、Fun-ASR、Cohere などの専用モデルと比較したい。</li>
+</ul>
+<p><strong>Distil-Whisper を選ぶとき：</strong></p>
+<ul>
+<li>対象音声が <strong>英語に確定</strong> していて、速度と VRAM/メモリをより重視する；</li>
+<li>すでに Whisper パイプラインがあり、近似的な drop-in 代替として使いたい；</li>
+<li>公式の蒸留版を重視する場合は、<code>distil-large-v3</code> / <code>distil-small.en</code> など上流が明確に列挙したモデルを優先し、ManySpeech のコミュニティ改変版は個別に評価する。</li>
+</ul>
+<p><strong>リリース前に必ず注意すべき点：</strong></p>
+<ul>
+<li><strong>幻覚は公式が明示する限界</strong>：Whisper モデルカードは、弱教師あり学習が音声で実際には話されていないテキストを生成することがあり、系列対系列構造も反復を生じやすいと指摘しています。低資源言語、無音、ノイズではより深刻になる可能性があります。ManySpeech のデフォルトの VAD とチャンクは緩和に役立ちますが、抜き取り検査の代わりにはなりません。</li>
+<li><strong>言語による性能差が大きい</strong>：公式モデルカードには、約10言語が強い ASR 結果を持ち、低資源言語では明らかに低下すると書かれています。「98/99言語に対応」だからといって、すべての言語が同等に使えると仮定してはいけません。</li>
+<li><strong>ライセンスは変換版を確認</strong>：OpenAI のオリジナル重みと公式 Distil-Whisper は MIT です。ManySpeech のコミュニティファインチューニング（Cantonese、Belle、多言語 Distil など）は第三者由来の可能性があり、重みのライセンスと出所を個別に確認する必要があります。</li>
+<li><strong>turbo を翻訳に使わない</strong>：公式 README の明確な制限です。翻訳が必要な場合は medium/large を使い、推論ツールが実際にそのタスクを公開しているか確認してください。</li>
+</ul>
+<h2 class="rp-toc-include" id="7-リソースとライセンス"><a href="#7-リソースとライセンス" class="rp-header-anchor rp-link" aria-hidden="true">#</a>7. リソースとライセンス</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">リソース</th><th style="text-align:left">アドレス</th></tr></thead><tbody><tr><td style="text-align:left">Whisper 公式 GitHub</td><td style="text-align:left"><a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer" class="rp-link">github.com/openai/whisper</a></td></tr><tr><td style="text-align:left">Whisper 公式モデルカード</td><td style="text-align:left"><a href="https://github.com/openai/whisper/blob/main/model-card.md" target="_blank" rel="noopener noreferrer" class="rp-link">model-card.md</a></td></tr><tr><td style="text-align:left">Whisper 論文</td><td style="text-align:left"><a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2212.04356</a></td></tr><tr><td style="text-align:left">Distil-Whisper 公式リポジトリ</td><td style="text-align:left"><a href="https://github.com/huggingface/distil-whisper" target="_blank" rel="noopener noreferrer" class="rp-link">github.com/huggingface/distil-whisper</a></td></tr><tr><td style="text-align:left">Distil-Whisper 論文</td><td style="text-align:left"><a href="https://arxiv.org/abs/2311.00430" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2311.00430</a></td></tr><tr><td style="text-align:left">ManySpeech Whisper モデル表</td><td style="text-align:left"><a href="/manyspeech/ja/models/asr/whisper.html" class="rp-link">Whisper シリーズ</a></td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="8-参考資料"><a href="#8-参考資料" class="rp-header-anchor rp-link" aria-hidden="true">#</a>8. 参考資料</h2>
+<ol>
+<li>Radford A, Kim J W, Xu T, et al. <em>Robust Speech Recognition via Large-Scale Weak Supervision</em>[EB/OL]. arXiv:2212.04356, 2022. <a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer" class="rp-link">https://arxiv.org/abs/2212.04356</a>。</li>
+<li>OpenAI. <em>Whisper</em> GitHub README と Model Card[EB/OL]. <a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/openai/whisper</a>、<a href="https://github.com/openai/whisper/blob/main/model-card.md" target="_blank" rel="noopener noreferrer" class="rp-link">model-card.md</a>、参照日：2026-12-22。</li>
+<li>Gandhi S, von Platen P, Rush A M. <em>Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling</em>[EB/OL]. arXiv:2311.00430, 2023. <a href="https://arxiv.org/abs/2311.00430" target="_blank" rel="noopener noreferrer" class="rp-link">https://arxiv.org/abs/2311.00430</a>。</li>
+<li>Hugging Face. <em>Distil-Whisper</em> GitHub README[EB/OL]. <a href="https://github.com/huggingface/distil-whisper" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/huggingface/distil-whisper</a>、参照日：2026-12-22。</li>
+<li>ManySpeech ドキュメント. <em>Whisper シリーズ</em>[EB/OL]. サイト内パス：<code>/models/asr/whisper</code>、参照日：2026-12-22。</li>
+</ol>
+<blockquote>
+<p>注記：Whisper と Distil-Whisper のパラメータ数、学習データ、論文の結論、タスクの制限、ライセンスは OpenAI / Hugging Face の公式 README、Model Card、論文に基づきます。ManySpeech の ONNX 名、KV/INT8 バージョン、コミュニティファインチューニング、機能表は当サイトのドキュメントに基づきます。公式 README と Model Card では turbo のパラメータ数の表記に微妙な差異があるため、本記事では併記しています。</p>
+</blockquote><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/manyspeech/ja/blog/post-011.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">前のページ</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>2026-11-25 - WeNet と U2++：1つのモデルで、ストリーミングとオフラインの両方をどう両立させるか</span></span></a><div class="rp-prev-next-page__placeholder"></div></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目次<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#1-プロジェクトの背景大規模弱教師あり学習がもたらした汎用音声モデル" class="rp-toc-item rp-link" title="1. プロジェクトの背景：大規模弱教師あり学習がもたらした汎用音声モデル" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">1. プロジェクトの背景：大規模弱教師あり学習がもたらした汎用音声モデル</span></a><a href="#2-6段階のモデルと2つの重要な分岐" class="rp-toc-item rp-link" title="2. 6段階のモデルと2つの重要な分岐" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">2. 6段階のモデルと2つの重要な分岐</span></a><a href="#3-アーキテクチャと学習多タスクを1つのモデルに収められる理由" class="rp-toc-item rp-link" title="3. アーキテクチャと学習：多タスクを1つのモデルに収められる理由" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">3. アーキテクチャと学習：多タスクを1つのモデルに収められる理由</span></a><a href="#4-distil-whisper大規模モデルをより高速な英語転写器に蒸留する" class="rp-toc-item rp-link" title="4. Distil-Whisper：大規模モデルをより高速な英語転写器に蒸留する" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">4. Distil-Whisper：大規模モデルをより高速な英語転写器に蒸留する</span></a><a href="#5-manyspeech-の-whisper-シリーズの選び方" class="rp-toc-item rp-link" title="5. ManySpeech の Whisper シリーズの選び方" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">5. ManySpeech の Whisper シリーズの選び方</span></a><a href="#6-選定の推奨と注意点チェックリスト" class="rp-toc-item rp-link" title="6. 選定の推奨と注意点チェックリスト" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">6. 選定の推奨と注意点チェックリスト</span></a><a href="#7-リソースとライセンス" class="rp-toc-item rp-link" title="7. リソースとライセンス" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">7. リソースとライセンス</span></a><a href="#8-参考資料" class="rp-toc-item rp-link" title="8. 参考資料" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">8. 参考資料</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div><div class="blog-post-footer"><div class="blog-post-footer__inner"><p>最後まで読んでいただきありがとうございます。記事一覧に戻って、別のモデルもぜひご覧ください。</p><a href="/manyspeech/ja/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg><span>ブログ一覧に戻る</span></a></div></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

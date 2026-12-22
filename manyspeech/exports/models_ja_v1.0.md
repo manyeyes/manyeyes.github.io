@@ -1,23 +1,142 @@
 ## v1.0/ja/models/getting-started/index.md
 
-# クイックスタート
+# モデルライブラリ：タスクから始めて、実行できるモデルを見つける
 
-このセクションは準備中です。近日中にコンテンツを追加します。
+ManySpeech のモデルライブラリは、**ManySpeech CLI とコンポーネントから読み込める ONNX モデル**を収録しています。研究チームやコミュニティが公開したモデルを、変換・量子化・推論向けの調整を経て、共通のモデル名、ダウンロード先、コマンドライン操作にまとめたものです。すべての名前を覚える必要はありません。下のタスクから辿ってください。
+
+## 1. タスクから入る
+
+| やりたいこと | 参照先 | 収録内容 |
+| :--- | :--- | :--- |
+| 音声やマイク入力をテキスト・字幕にする | [音声認識（ASR）](../asr/index.md) | Paraformer、Fun-ASR、Whisper、Parakeet、Zipformer、Dolphin、Moonshine、WeNet、FireRedASR、MedASR、Cohere Transcribe 各シリーズ |
+| 長い録音から人の声がある区間だけを残す | [音声端点検出（VAD）](../vad/index.md) | FSMN-VAD と Silero-VAD。ASR の前処理にも単独でも利用可能 |
+| 句読点のないテキストに句読点を補う | [句読点処理（PUNC）](../punc/index.md) | CT-Transformer と FireRedPunc シリーズ |
+| 音声生成・音声分離の予定を確認する | [音声生成（TTS）](../tts/index.md) · [音声分離と強調](../audio-sep/index.md) | 現時点では計画説明。CLI の利用可能なモデルは主に ASR・VAD・PUNC |
+
+> `int8`、`kv`、`opt` などの接尾辞は量子化・最適化の違いを表します。`--model` はメインモデル、`--vad` / `--punc` は前処理・後処理、`--model2` は 2pass のサブモデルを指定します。
+
+## 2. 「モデル」の三つの層を分ける
+
+モデルページを読む際は、次の三つを混同しないようにしましょう。
+
+1. **上流の元モデル**：OpenAI Whisper、NVIDIA Parakeet、Google MedASR、Alibaba Paraformer など。仕様、論文、学習データ、元のライセンスは各公式リポジトリとモデルカードが基準です。
+2. **ManySpeech の ONNX 変換版**：ModelScope の `manyeyes/...` ページで公開される ONNX ファイル、量子化版、ManySpeech 用の設定。コミュニティによる変換物であり、上流の完全なランタイムと能力が一致しない場合があります。ライセンスも変換ページを確認してください。
+3. **このブログのモデル図鑑**：「上流の公式発表」「ManySpeech が実際に提供するもの」「用途別の使い方」を分けて解説しています。[ブログ](/blog/)で「モデル図鑑」を選ぶと一覧になります。
+
+## 3. モデル表の五つの列を読む
+
+| 列 | 使い方 |
+| :--- | :--- |
+| **モデル名** | そのまま `--model` に指定します。`int8`、`opt`、`timestamp`、`kv` などの接尾辞はリソース使用量や出力能力を変えます |
+| **タイプ** | `ストリーミング` はマイク・低遅延向け、`非ストリーミング` は音声全体を使った精度重視。ManySpeech は `2pass` の組み合わせにも対応 |
+| **対応言語** | 中国語、英語、広東語、日本語、韓国語、欧州 25 言語、東方 40 言語など。専用モデルの方が精度が高いことが多いです |
+| **句読点 / タイムスタンプ** | モデル自体の能力であり、CLI の最終出力と同一とは限りません。CLI は標準で句読点モデルを追加します。SRT/VTT には時刻情報が必要で、「なし」のモデルは分割情報に依存します |
+| **ダウンロード先** | ModelScope ページでファイル一覧、バージョン、ライセンス、出典を確認します。`--model` を初めて使うとき CLI が自動で取得します |
+
+## 4. シーン別・最短ルート
+
+### A：中国語の長尺音声・会議・インタビュー
+
+まず新しい **Fun-ASR-Nano** と **FireRedASR2-AED** の解説を読み、成熟した **Paraformer timestamp** のオフライン構成と比較しましょう。雑音、方言、ホットワード、字幕の時刻について優先順位が異なる場合は、まず小さいサンプルで A/B 比較してください。
+
+- [Fun-ASR-Nano：800M パラメータ、多方言、遠隔音声](/blog/post-002)
+- [FireRedASR2-AED：中英バイリンガル、方言、文字単位タイムスタンプ](/blog/post-003)
+- [FunASR ファミリー：Paraformer と SenseVoice の選び方](/blog/post-006)
+
+### B：マイクのリアルタイム認識と 2pass
+
+**K2TransducerAsr / Zipformer online**、**Paraformer online**、**WeNet U2++ online** を確認し、オフラインモデルを `--model2` に指定して 2pass で仕上げます。160ms / 480ms の遅延段階が重要な場合は K2 のモデル表にある X-ASR の項目も見てください。
+
+- [K2TransducerAsr と Zipformer：ストリーミングエンジン](/blog/post-007)
+- [WeNet と U2++：統合された二段階デコード](/blog/post-011)
+- [X-ASR-zh-en：0.16B の中英バイリンガル・ストリーミング/オフラインモデル](/blog/post-001)
+
+### C：多言語・英語・低リソースのエッジ端末
+
+- [Whisper と Distil-Whisper：多言語の基準と ONNX 版の選び方](/blog/post-012)
+- [Parakeet-TDT：英語の高スループットと欧州 25 言語](/blog/post-010)
+- [Dolphin：東方 40 言語と中国方言 22 種](/blog/post-005)
+- [Cohere Transcribe：2B、14 言語、長尺音声](/blog/post-004)
+- [Moonshine：エッジの短い音声に向けた軽量モデル](/blog/post-009)
+- [MedASR：105M の医療ディクテーションモデルとその境界](/blog/post-008)
+
+## 5. 次のステップ
+
+- まだインストールしていない方は、[インストールガイド](/cli/getting-started/installation)と[はじめての利用](/cli/getting-started/first-use)へ。
+- 言語・遅延・ハードウェア・タイムスタンプで絞り込みたい方は、[モデル選定ガイド](/cli/models/selection-guide/)へ。
+- 各モデルの論文、指標、限界を知りたい方は、[ブログ一覧](/blog/)へ。
 
 
 ---
 
 ## v1.0/ja/models/asr/index.md
 
-# 音声認識モデル
+# 音声認識モデル一覧
 
-音声認識モデルカタログへようこそ。左サイドバーからモデルシリーズを選択してください。
+ManySpeech は現在 **11 の ASR モデルファミリー**を提供しています。東方言語に特化した Dolphin、中国語エコシステムの FunASR / Fun-ASR / FireRedASR、リアルタイム向け Zipformer、二段階デコードの WeNet、世界的な多言語モデル Whisper・Parakeet・Cohere Transcribe、医療特化の MedASR です。
 
-> **注意**  
-> - `int8` = 量子化バージョン。サイズが小さく、速度が高速  
-> - `kv` / `selfcrosskv` / `selfcrosskvstack` / `opt` = 推論最適化バージョン  
-> - 一部のモデルは HuggingFace または GitHub ソースを提供しています。各表を参照してください。
+この表は三つの問いに答えます。**各シリーズの得意分野は？ 対応言語・モード・出力は？ 詳しく読むならどの公式資料と解説を？** パラメータ数やメモリ使用量、個別ファイル名は各シリーズのモデルページを確認してください。
 
+| シリーズ | 注目ポイント | 言語・モード・出力 | モデルページ | 解説記事 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dolphin** | 東方 40 言語 + 中国方言 22 種。E-Branchformer と CTC-Attention の統合。base 0.1B / small 0.4B | 多言語・非ストリーミング。タイムスタンプ対応、句読点はネイティブ非対応 | [DolphinAsr](./dolphin) | [Dolphin モデル図鑑](/blog/post-005) |
+| **FunASR** | Paraformer の非自己回帰並列デコード、中国語ホットワード向け SeACo-Paraformer、感情・音声イベントなどのリッチ出力を備えた SenseVoiceSmall | 中・英・粤・日・韓。Paraformer は offline/online、SenseVoice は非ストリーミング。Paraformer の一部はタイムスタンプ対応 | [FunASR シリーズ](./funasr) | [FunASR ファミリー：Paraformer と SenseVoice](/blog/post-006) |
+| **Fun-ASR** | 通義実験室の新しいエンドツーエンドモデル。Nano は約 800M で多方言・アクセント、遠隔音声、音楽背景の歌詞認識に対応。多言語 MLT もあり | 中・英・日と方言、MLT は 31 言語。非ストリーミング。ManySpeech 版は句読点とタイムスタンプに対応 | [Fun-ASR シリーズ](./fun-asr) | [Fun-ASR-Nano：800M の実音声モデル](/blog/post-002) |
+| **K2TransducerAsr** | k2-fsa / icefall + sherpa-onnx エコシステム。LSTM・Conformer・Zipformer・CTC 系列。中英・多言語モデルが豊富 | 中・英・粤・韓・泰・日・露・越など。online/offline の両方。多くは句読点・タイムスタンプ非対応 | [K2TransducerAsr シリーズ](./k2) | [K2TransducerAsr と Zipformer：ストリーミングエンジン](/blog/post-007) · [X-ASR-zh-en](/blog/post-001) |
+| **FireRedAsr** | 小紅書 FireRedTeam の AED シリーズ。v1/v2 は中英バイリンガル、v2 は 20 以上の方言・アクセント、文字単位タイムスタンプ、歌声認識に対応 | 中国語・英語・方言。非ストリーミング。v2 はタイムスタンプ対応、一部 KV 最適化版あり | [FireRedAsr シリーズ](./fireredasr) | [FireRedASR2-AED モデル解説](/blog/post-003) |
+| **MedAsr** | Google HAI-DEF の 105M Conformer 医療ディクテーション特化モデル。約 5,000 時間の匿名化された医師口述で学習 | 英語医療ディクテーション。非ストリーミング。サイト表では句読点・タイムスタンプ非対応。HAI-DEF 条項を適用 | [MedAsr シリーズ](./medasr) | [MedASR：105M 医療モデルと境界](/blog/post-008) |
+| **moonshine** | エッジ・音声コマンド向け Encoder-Decoder Transformer。RoPE とパディングなしの可変長入力。tiny/base と多言語変換版 | 英語および zh/vi/uk/ko/ja/ar/fr などの変換版。非ストリーミング。句読点対応、タイムスタンプは非対応 | [moonshine シリーズ](./moonshine) | [Moonshine：エッジ ASR がミリ秒を活かす方法](/blog/post-009) |
+| **Parakeet** | NVIDIA FastConformer + TDT の高スループット構成。v2 英語、v3 欧州 25 言語、110M TDT-CTC、日本語 0.6B ハイブリッドも | 英語 / 欧州 25 言語 / 日本語。非ストリーミング。句読点・大小文字・タイムスタンプ対応 | [Parakeet シリーズ](./parakeet) | [Parakeet-TDT：NVIDIA の 0.6B 高スループット一家](/blog/post-010) |
+| **WeNet** | 生産志向の U2 / U2++ 統一二段階構成。Conformer のストリーミング・オフライン版。定番で軽量 | 中国語 AISHELL / WenetSpeech、英語 GigaSpeech。online/offline。サイト表では句読点・タイムスタンプ非対応 | [WeNet シリーズ](./wenet) | [WeNet と U2++：1 モデルで両端を支える](/blog/post-011) |
+| **Whisper** | OpenAI の大規模弱教師あり学習。tiny→large・turbo。Distil-Whisper による英語向け高速化。コミュニティ製の多言語・広東語・中国語ファインチューン | 多言語（表では約 99/106 言語）、英語専用、Distil 英語版。非ストリーミング。句読点・タイムスタンプ対応、KV 版あり | [Whisper シリーズ](./whisper) | [Whisper と Distil-Whisper：ONNX の選定リスト](/blog/post-012) |
+| **cohere-transcribe** | Cohere Labs がゼロから学習した専用 ASR。2B・14 言語・長い音声の自動チャンク・高スループット | 欧州・アジア・中東の 14 言語。ManySpeech 版は非ストリーミング。自動言語検出・ネイティブのタイムスタンプ・話者分離は非対応 | [cohere-transcribe シリーズ](./cohere-transcribe) | [cohere-transcribe：2B 多言語モデル](/blog/post-004) |
+
+## 候補を素早く絞る
+
+1. **言語で絞る**：中国語の長尺 → Fun-ASR / FireRedASR / Paraformer、リアルタイム → Paraformer online / Zipformer / WeNet、英語・欧州言語 → Parakeet / Whisper / Dolphin、医療英語 → MedASR。
+2. **モードで絞る**：マイクと低遅延は `online`、アーカイブと高精度は `offline`、両方なら online + offline の `2pass`。
+3. **出力を確認する**：SRT/VTT にはタイムスタンプ対応の Paraformer、FireRedASR、Whisper、Parakeet、Dolphin などが有利。句読点やホットワードは `--punc` や専用 SeACo モデルで補います。
+
+> 正確なモデル名は[モデル選定ガイド](/cli/models/selection-guide/asr)と各 ModelScope ページの最新一覧をご確認ください。「ネイティブ」はモデル自身の能力で、ManySpeech CLI の最終出力形式とは限りません。CLI は標準で句読点などの後処理も行います。
+
+
+---
+
+## v1.0/ja/models/asr/cohere-transcribe.md
+
+# cohere-transcribe シリーズ
+> **説明**
+>
+> - ライセンス：Apache 2.0。商用利用・再配布が可能
+> - ベースモデルは [`CohereLabs/cohere-transcribe-03-2026`](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) を採用。**2BパラメータのConformerエンコーダ + 軽量Transformerデコーダ**構成。50万時間の高品質音声テキストペアでゼロから学習。同規模のASRモデルと比較し、推論スループットを最大3倍に向上。
+> - 入力前処理：音声は自動的に16kHzにリサンプリング。ステレオなど複数チャンネル入力は平均処理でモノラル化し、log-Melスペクトログラムへ変換。長時間音声は自動的にチャンク分割・再結合され、1時間級の音声書き起こしに対応。
+> - 出力仕様：**句読点は標準で有効。パラメータにより無効化可能**。
+> - 制限事項：**タイムスタンプ、話者分離、自動言語判別機能は搭載されていません**。推論実行前に対象言語を手動で指定する必要があります。言語混在音声では認識精度が不安定。背景ノイズをテキストとして誤出力する場合があるため、VAD（音声区間検出）と併用することを推奨。
+> - モデル性能：公式ASRベンチマークで平均WER 5.42%を達成。会議録音・長文音声で高い精度を発揮し、Whisper Large v3をはじめとする主要なオープンソースASRモデルを上回る性能。
+> - エコシステム対応：Transformers、vLLM、MLX、Rust、WebGPUにネイティブ対応。ブラウザ、Apple Silicon、サーバーなど複数プラットフォームにデプロイ可能。
+
+対応言語・地域コード一覧：
+```
+zh-CN: 中国語（普通話）
+en-US: 英語（米国）、en-GB: 英語（英国）
+fr-FR: フランス語（フランス）
+de-DE: ドイツ語（ドイツ）
+it-IT: イタリア語（イタリア）
+es-ES: スペイン語（スペイン）
+pt-PT: ポルトガル語（ポルトガル）
+el-GR: ギリシャ語（ギリシャ）
+nl-NL: オランダ語（オランダ）
+pl-PL: ポーランド語（ポーランド）
+ja-JP: 日本語
+ko-KR: 韓国語
+vi-VN: ベトナム語
+ar-GLA: アラビア語、ar-MA: アラビア語（モロッコ）、ar-SA: アラビア語（サウジアラビア）、ar-EG: アラビア語（エジプト）、ar-KW: アラビア語（クウェート）、ar-LY: アラビア語（リビア）、ar-JO: アラビア語（ヨルダン）、ar-AE: アラビア語（UAE）、ar-LVT: アラビア語（レバント地域）
+```
+
+### cohere-transcribe モデル
+| モデル名 | 種別 | 対応言語 | 句読点 | タイムスタンプ | ダウンロードリンク |
+| ----------------------------- | --- | ---- | -- | --- | ------------------------------------------------------------------------------------- |
+| cohere-transcribe-03-2026-int8-onnx | 非ストリーミング | 14言語 | 切替可能 | 不可 | [modelscope](https://modelscope.cn/models/manyeyes/cohere-transcribe-03-2026-int8-onnx) |
 
 ---
 
@@ -282,6 +401,122 @@ SeACoParaformerは、アリババ音声実験室が提案した次世代のホ�
 
 ---
 
+## v1.0/ja/models/asr/parakeet.md
+
+# Parakeet シリーズ
+
+> **一般注記**  
+> - `int8` = 量子化版、サイズが小さく推論が高速  
+> - `selfcrosskv` / `selfcrosskvstack` = 推論最適化バリアント（Parakeetシリーズには該当なし）  
+> - 一部モデルは HuggingFace または GitHub のダウンロードソースを提供、各表を参照
+
+## Parakeet シリーズ
+
+> **注記**  
+> - モデルアーキテクチャ：NVIDIA **FastConformer-TDT-CTC**（ハイブリッドアーキテクチャ）  
+> - シリーズ構成：  
+>   - `tdt-0.6b`：標準 TDT モデル、0.6B パラメータ、句読点・大文字・タイムスタンプをサポート  
+>   - `tdt_ctc`：CTC を組み合わせた TDT モデル（110M / 0.6B パラメータ）。110M 英語モデルと 0.6B 日本語モデルは句読点をサポート  
+> - バージョン識別子：  
+>   - `v2`：英語モデル、句読点・大文字・タイムスタンプをサポート  
+>   - `v3` / `multilingual`：多言語モデル、欧州 25 言語をサポート、自動言語検出、句読点・大文字・タイムスタンプをサポート  
+> - ライセンス：バージョンと配布経路により異なります。現行の NVIDIA NIM カードでは v2 が **NVIDIA Community Model License**、v3 が **NVIDIA Open Model License**。110M 英語版と 0.6B 日本語版の公式 Hugging Face カードは **CC-BY-4.0**。実際にダウンロードするバージョンの公式カードと ManySpeech モデルページを確認してください  
+> - ユースケース：高スループットの音声文字起こし、多言語会話 AI、字幕生成、音声分析など
+
+### 1. Parakeet-TDT 英語モデル（v2）
+
+> **詳細特徴**  
+> - **サポート言語**：英語  
+> - **句読点と大文字**：句読点と正しい大文字小文字を出力  
+> - **タイムスタンプ**：単語レベル、文字レベル、セグメントレベルの正確なタイムスタンプ予測をサポート  
+> - **長音声**：フルアテンションにより、最大 24 分の音声を一度に文字起こし可能  
+> - **アーキテクチャ**：FastConformer エンコーダ + TDT デコーダ、600M パラメータ  
+> - **入力**：16 kHz モノラル .wav または .flac  
+> - **出力**：句読点と大文字を含むテキスト文字列  
+> - **パフォーマンス**：Hugging Face ASR リーダーボードで RTFx 3386.02（NVIDIA 技術ブログの数値）  
+> - **リリース日**：2025-05-01  
+> - **ライセンス**：現行の NVIDIA NIM カードは NVIDIA Community Model License。以前の Hugging Face カードは CC-BY-4.0。ダウンロードするバージョンの公式カードを確認してください  
+
+| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| parakeet-tdt-0.6b-v2-en-onnx | 非ストリーミング | 英語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v2-en-onnx) |
+| parakeet-tdt-0.6b-v2-en-int8-onnx | 非ストリーミング | 英語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v2-en-int8-onnx) |
+
+### 2. Parakeet-TDT 多言語モデル（v3）
+
+> **詳細特徴**  
+> - **サポート言語**（欧州 25 言語）：ブルガリア語 (bg)、クロアチア語 (hr)、チェコ語 (cs)、デンマーク語 (da)、オランダ語 (nl)、英語 (en)、エストニア語 (et)、フィンランド語 (fi)、フランス語 (fr)、ドイツ語 (de)、ギリシャ語 (el)、ハンガリー語 (hu)、イタリア語 (it)、ラトビア語 (lv)、リトアニア語 (lt)、マルタ語 (mt)、ポーランド語 (pl)、ポルトガル語 (pt)、ルーマニア語 (ro)、スロバキア語 (sk)、スロベニア語 (sl)、スペイン語 (es)、スウェーデン語 (sv)、ロシア語 (ru)、ウクライナ語 (uk)  
+> - **自動言語検出**：追加プロンプト不要、モデルが音声の言語を自動識別  
+> - **句読点と大文字**：句読点と正しい大文字小文字を出力  
+> - **タイムスタンプ**：正確な単語レベルおよびセグメントレベルのタイムスタンプをサポート  
+> - **長音声**：A100 80GB でフルアテンション使用時 24 分まで、ローカルアテンション使用時 3 時間まで処理可能  
+> - **アーキテクチャ**：FastConformer エンコーダ + TDT デコーダ、600M パラメータ、Granary データセット（670,000+ 時間）で学習  
+> - **入力**：16 kHz モノラル .wav または .flac  
+> - **出力**：句読点と大文字を含むテキスト文字列  
+> - **リリース日**：2025-08-14（Hugging Face）  
+> - **ライセンス**：NVIDIA Open Model License  
+
+| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| parakeet-tdt-0.6b-v3-multilingual-onnx | 非ストリーミング | 欧州 25 言語（上記参照） | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v3-multilingual-onnx) |
+| parakeet-tdt-0.6b-v3-multilingual-int8-onnx | 非ストリーミング | 欧州 25 言語（上記参照） | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v3-multilingual-int8-onnx) |
+
+### 3. Parakeet-TDT-CTC 英語モデル（110M）
+
+> **詳細特徴**  
+> - **モデル開発**：NVIDIA NeMo と Suno.ai チームの共同開発  
+> - **アーキテクチャ**：ハイブリッド FastConformer-TDT-CTC、約 **114M パラメータ**  
+> - **サポート言語**：英語  
+> - **句読点と大文字**：✅ 句読点と大文字（PnC）をサポート  
+> - **タイムスタンプ**：デフォルトの TDT デコーダでタイムスタンプ出力可能。CTC デコーダに切り替えるとテキストのみ（タイムスタンプなし）  
+> - **長音声**：フルアテンション、1 パスで最大 **20 分**  
+> - **パフォーマンス**：Hugging Face ASR 評価セットでの平均 RTFx ~5300（A100）  
+> - **入力**：16 kHz モノラル .wav または .flac  
+> - **出力**：句読点と大文字を含むテキスト文字列  
+> - **ライセンス**：CC-BY-4.0（NVIDIA Hugging Face 公式モデルカード）  
+
+| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| parakeet-tdt_ctc-110m-en-onnx | 非ストリーミング | 英語 | あり | あり（TDTデコーダ） | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-110m-en-onnx) |
+| parakeet-tdt_ctc-110m-en-int8-onnx | 非ストリーミング | 英語 | あり | あり（TDTデコーダ） | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-110m-en-int8-onnx) |
+
+> **注記**：ONNX エクスポート版はデフォルトで TDT デコーダを使用するため、タイムスタンプをサポートします。CTC デコーダに切り替える場合は、ネイティブの NeMo モデルの使用説明を参照してください。
+
+### 4. Parakeet-TDT-CTC 日本語モデル（0.6B）
+
+> **詳細特徴**  
+> - **モデル開発**：NVIDIA NeMo チームによる開発  
+> - **アーキテクチャ**：ハイブリッド FastConformer-TDT-CTC、**約 0.6B（600M）パラメータ**  
+>   - FastConformer：8 倍の depthwise 分離可能な畳み込みダウンサンプリングを使用し、推論を高速化  
+>   - TDT（Token-and-Duration Transducer）：トークンと duration を同時予測することで、ほとんどの blank 予測をスキップ（本モデルの duration 最大 4 フレーム）、推論を大幅に高速化  
+> - **サポート言語**：日本語  
+> - **句読点**：✅ 句読点をサポート  
+> - **タイムスタンプ**：デフォルトの TDT デコーダでタイムスタンプ出力可能  
+> - **長音声**：明確な指定なし  
+> - **入力**：16 kHz モノラル .wav または .flac  
+> - **出力**：句読点を含むテキスト文字列  
+> - **ライセンス**：CC-BY-4.0（NVIDIA Hugging Face 公式モデルカード）  
+
+| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| parakeet-tdt_ctc-0.6b-ja-onnx | 非ストリーミング | 日本語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-0.6b-ja-onnx) |
+| parakeet-tdt_ctc-0.6b-ja-int8-onnx | 非ストリーミング | 日本語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-0.6b-ja-int8-onnx) |
+
+---
+
+> **補足説明**  
+> - 句読点とタイムスタンプのサポート状況まとめ：  
+>   - ✅ **v2 英語モデル**：句読点・大文字・タイムスタンプ  
+>   - ✅ **v3 多言語モデル**：句読点・大文字・タイムスタンプ  
+>   - ✅ **CTC 110M 英語モデル**：句読点・大文字、タイムスタンプは TDT デコーダ経由  
+>   - ✅ **CTC 0.6B 日本語モデル**：句読点、タイムスタンプは TDT デコーダ経由  
+> - すべての ONNX モデルはエッジおよびクラウド展開に適しており、int8 バージョンはより小型で高速  
+> - ライセンスはバージョンと配布経路で変わります：現行 NIM カードでは v2 が NVIDIA Community Model License、v3 が NVIDIA Open Model License、110M と日本語 0.6B の公式カードは CC-BY-4.0。商用利用前に、ダウンロードするバージョンのモデルカードと ModelScope モデルページを確認してください  
+> - 日本語モデルの TDT duration は 4 フレームで、大幅な推論高速化を実現。詳細なパフォーマンス指標は NVIDIA 公式ドキュメントを参照
+
+
+---
+
 ## v1.0/ja/models/asr/wenet.md
 
 # WeNet シリーズ
@@ -372,9 +607,18 @@ SeACoParaformerは、アリババ音声実験室が提案した次世代のホ�
 
 ## v1.0/ja/models/vad/index.md
 
-# 音声端点検出 (VAD) モデル
+# 音声端点検出（VAD）モデル
 
-VAD (Voice Activity Detection) は、オーディオストリームから音声区間を検出し、ASR の計算量を削減してリアルタイム性能を向上させるために使用されます。
+VAD（Voice Activity Detection）は、音声内で発話が始まる位置と終わる位置を見つけます。ASR の前処理として無音や無意味なノイズを除くほか、`manyspeech vad` で単独実行して発話区間を出力できます。
+
+## 利用可能なモデル
+
+| モデル | 特徴 | 適したシーン | ドキュメント |
+| :--- | :--- | :--- | :--- |
+| FSMN-VAD | 精度と速度のバランスが良く、ManySpeech のデフォルト | 会議、講義、静かな録音 | [FSMN-VAD シリーズ](./fsmn-vad) |
+| Silero-VAD | 雑音の多い環境でよりロバスト | 電話、屋外、遠隔、複数話者の音声 | [Silero-VAD シリーズ](./silero-vad) |
+
+ASR 内で VAD を切り替えるにはグローバルな `--vad` オプションを使います。例：`manyspeech --vad silero-vad-v6-onnx asr -t online -i mic`。詳細は[モデル選定ガイド](/cli/models/selection-guide/)をご覧ください。
 
 
 ---
@@ -417,7 +661,16 @@ VAD (Voice Activity Detection) は、オーディオストリームから音声�
 
 # 句読点復元モデル
 
-句読点モデルは、ASR 結果の後処理に使用され、テキストに句読点を復元して可読性を向上させます。
+句読点モデルは ASR 結果や任意のテキストを後処理し、句読点のない連続した文字列を読みやすい文に整えます。ManySpeech は ASR パイプラインで標準的に句読点モデルを有効にし、`manyspeech punc` から単独で呼び出すこともできます。
+
+## 利用可能なモデル
+
+| モデル | 特徴 | ドキュメント |
+| :--- | :--- | :--- |
+| CT-Transformer | 中英対応の汎用句読点復元、INT8 量子化、ManySpeech のデフォルト | [CT-Transformer シリーズ](./ct-transformer-punc) |
+| FireRedPunc | FireRedASR2S の独立した BERT ベース句読点モジュール。中国語・英語の復元に対応 | [FireRedPunc シリーズ](./firered-punc) |
+
+例：`manyspeech punc --text "今天天气不错一起去郊游吧"`。ASR モデル本来の出力を確認したい場合は、ASR コマンドの前に `--punc ""` を渡して後処理を無効にします。詳細は[モデル選定ガイド](/cli/models/selection-guide/)へ。
 
 
 ---
@@ -465,9 +718,15 @@ VAD (Voice Activity Detection) は、オーディオストリームから音声�
 
 ## v1.0/ja/models/tts/index.md
 
-# 音声生成
+# 音声生成（TTS）
 
-このセクションは準備中です。近日中にコンテンツを追加します。
+> **現在の状態：計画中。** ManySpeech-CLI の安定したサブコマンドとモデル表は、現時点では音声認識（ASR）、音声端点検出（VAD）、句読点復元（PUNC）が中心です。TTS セクションは将来のテキスト音声合成モデル用のプレースホルダーであり、重み・ONNX エクスポート・CLI パラメータが正式公開されるまでダウンロード可能なモデルは掲載しません。
+
+公開までの間は、以下もご覧ください。
+
+- [音声認識モデル一覧](../asr/index.md)：生成音声の評価用リファレンス転写を作るために
+- [モデル選定ガイド](/cli/models/selection-guide/)：ManySpeech のモデル・言語・デプロイ階層の考え方
+- [ブログ一覧](/blog/)：既存モデルの論文解説と運用上の境界
 
 
 ---
@@ -503,7 +762,9 @@ TODO: Indextts のコンテンツを追加してください。
 
 # 音声分離と強調
 
-このセクションは準備中です。近日中にコンテンツを追加します。
+> **現在の状態：CLI では計画中。** ManySpeech の .NET エコシステムには音声分離・ノイズ除去・強調のコンポーネント構想がありますが、現行の ManySpeech-CLI モデル表とサブコマンドは ASR・VAD・PUNC が中心で、音声分離は安定機能としてまだ公開されていません。本セクションは将来のためのプレースホルダーで、未公開の ONNX モデルは掲載しません。
+
+音声強調・分離は通常 ASR の前処理です。ノイズを抑えるか対象話者を分離してから認識モデルへ渡します。まず [VAD モデル](../vad/index.md)と[モデル選定ガイド](/cli/models/selection-guide/)の AudioSep 計画をご確認ください。公式のモデルとコマンドが公開され次第、本ページを更新します。
 
 
 ---
@@ -523,159 +784,6 @@ TODO: Mossformer のコンテンツを追加してください。
 
 TODO: Splitter Voiceprint Sep のコンテンツを追加してください。
 
-
----
-
-## v1.0/ja/models/asr/cohere-transcribe.md
-
-# cohere-transcribe シリーズ
-> **説明**
->
-> - ライセンス：Apache 2.0。商用利用・再配布が可能
-> - ベースモデルは [`CohereLabs/cohere-transcribe-03-2026`](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) を採用。**2BパラメータのConformerエンコーダ + 軽量Transformerデコーダ**構成。50万時間の高品質音声テキストペアでゼロから学習。同規模のASRモデルと比較し、推論スループットを最大3倍に向上。
-> - 入力前処理：音声は自動的に16kHzにリサンプリング。ステレオなど複数チャンネル入力は平均処理でモノラル化し、log-Melスペクトログラムへ変換。長時間音声は自動的にチャンク分割・再結合され、1時間級の音声書き起こしに対応。
-> - 出力仕様：**句読点は標準で有効。パラメータにより無効化可能**。
-> - 制限事項：**タイムスタンプ、話者分離、自動言語判別機能は搭載されていません**。推論実行前に対象言語を手動で指定する必要があります。言語混在音声では認識精度が不安定。背景ノイズをテキストとして誤出力する場合があるため、VAD（音声区間検出）と併用することを推奨。
-> - モデル性能：公式ASRベンチマークで平均WER 5.42%を達成。会議録音・長文音声で高い精度を発揮し、Whisper Large v3をはじめとする主要なオープンソースASRモデルを上回る性能。
-> - エコシステム対応：Transformers、vLLM、MLX、Rust、WebGPUにネイティブ対応。ブラウザ、Apple Silicon、サーバーなど複数プラットフォームにデプロイ可能。
-
-対応言語・地域コード一覧：
-```
-zh-CN: 中国語（普通話）
-en-US: 英語（米国）、en-GB: 英語（英国）
-fr-FR: フランス語（フランス）
-de-DE: ドイツ語（ドイツ）
-it-IT: イタリア語（イタリア）
-es-ES: スペイン語（スペイン）
-pt-PT: ポルトガル語（ポルトガル）
-el-GR: ギリシャ語（ギリシャ）
-nl-NL: オランダ語（オランダ）
-pl-PL: ポーランド語（ポーランド）
-ja-JP: 日本語
-ko-KR: 韓国語
-vi-VN: ベトナム語
-ar-GLA: アラビア語、ar-MA: アラビア語（モロッコ）、ar-SA: アラビア語（サウジアラビア）、ar-EG: アラビア語（エジプト）、ar-KW: アラビア語（クウェート）、ar-LY: アラビア語（リビア）、ar-JO: アラビア語（ヨルダン）、ar-AE: アラビア語（UAE）、ar-LVT: アラビア語（レバント地域）
-```
-
-### cohere-transcribe モデル
-| モデル名 | 種別 | 対応言語 | 句読点 | タイムスタンプ | ダウンロードリンク |
-| ----------------------------- | --- | ---- | -- | --- | ------------------------------------------------------------------------------------- |
-| cohere-transcribe-03-2026-int8-onnx | 非ストリーミング | 14言語 | 切替可能 | 不可 | [modelscope](https://modelscope.cn/models/manyeyes/cohere-transcribe-03-2026-int8-onnx) |
-
----
-
-## v1.0/ja/models/asr/parakeet.md
-
-# Parakeet シリーズ
-
-> **一般注記**  
-> - `int8` = 量子化版、サイズが小さく推論が高速  
-> - `selfcrosskv` / `selfcrosskvstack` = 推論最適化バリアント（Parakeetシリーズには該当なし）  
-> - 一部モデルは HuggingFace または GitHub のダウンロードソースを提供、各表を参照
-
-## Parakeet シリーズ
-
-> **注記**  
-> - モデルアーキテクチャ：NVIDIA **FastConformer-TDT-CTC**（ハイブリッドアーキテクチャ）  
-> - シリーズ構成：  
->   - `tdt-0.6b`：標準 TDT モデル、0.6B パラメータ、句読点・大文字・タイムスタンプをサポート  
->   - `tdt_ctc`：CTC を組み合わせた TDT モデル（110M / 0.6B パラメータ）。110M 英語モデルと 0.6B 日本語モデルは句読点をサポート  
-> - バージョン識別子：  
->   - `v2`：英語モデル、句読点・大文字・タイムスタンプをサポート  
->   - `v3` / `multilingual`：多言語モデル、欧州 25 言語をサポート、自動言語検出、句読点・大文字・タイムスタンプをサポート  
-> - ライセンス：v2 および v3 モデルは **CC-BY-4.0** を使用。CTC シリーズは主に Apache License 2.0（各モデルページを確認）  
-> - ユースケース：高スループットの音声文字起こし、多言語会話 AI、字幕生成、音声分析など
-
-### 1. Parakeet-TDT 英語モデル（v2）
-
-> **詳細特徴**  
-> - **サポート言語**：英語  
-> - **句読点と大文字**：句読点と正しい大文字小文字を出力  
-> - **タイムスタンプ**：単語レベル、文字レベル、セグメントレベルの正確なタイムスタンプ予測をサポート  
-> - **長音声**：フルアテンションにより、最大 24 分の音声を一度に文字起こし可能  
-> - **アーキテクチャ**：FastConformer エンコーダ + TDT デコーダ、600M パラメータ  
-> - **入力**：16 kHz モノラル .wav または .flac  
-> - **出力**：句読点と大文字を含むテキスト文字列  
-> - **パフォーマンス**：Hugging Face ASR リーダーボードで RTFx 3380  
-> - **リリース日**：2025-05-01  
-> - **ライセンス**：CC-BY-4.0、商用・非商用利用可能  
-
-| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| parakeet-tdt-0.6b-v2-en-onnx | 非ストリーミング | 英語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v2-en-onnx) |
-| parakeet-tdt-0.6b-v2-en-int8-onnx | 非ストリーミング | 英語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v2-en-int8-onnx) |
-
-### 2. Parakeet-TDT 多言語モデル（v3）
-
-> **詳細特徴**  
-> - **サポート言語**（欧州 25 言語）：ブルガリア語 (bg)、クロアチア語 (hr)、チェコ語 (cs)、デンマーク語 (da)、オランダ語 (nl)、英語 (en)、エストニア語 (et)、フィンランド語 (fi)、フランス語 (fr)、ドイツ語 (de)、ギリシャ語 (el)、ハンガリー語 (hu)、イタリア語 (it)、ラトビア語 (lv)、リトアニア語 (lt)、マルタ語 (mt)、ポーランド語 (pl)、ポルトガル語 (pt)、ルーマニア語 (ro)、スロバキア語 (sk)、スロベニア語 (sl)、スペイン語 (es)、スウェーデン語 (sv)、ロシア語 (ru)、ウクライナ語 (uk)  
-> - **自動言語検出**：追加プロンプト不要、モデルが音声の言語を自動識別  
-> - **句読点と大文字**：句読点と正しい大文字小文字を出力  
-> - **タイムスタンプ**：正確な単語レベルおよびセグメントレベルのタイムスタンプをサポート  
-> - **長音声**：A100 80GB でフルアテンション使用時 24 分まで、ローカルアテンション使用時 3 時間まで処理可能  
-> - **アーキテクチャ**：FastConformer エンコーダ + TDT デコーダ、600M パラメータ、Granary データセット（670,000+ 時間）で学習  
-> - **入力**：16 kHz モノラル .wav または .flac  
-> - **出力**：句読点と大文字を含むテキスト文字列  
-> - **リリース日**：2025-08-14（Hugging Face）  
-> - **ライセンス**：CC-BY-4.0、商用・非商用利用可能  
-
-| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| parakeet-tdt-0.6b-v3-multilingual-onnx | 非ストリーミング | 欧州 25 言語（上記参照） | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v3-multilingual-onnx) |
-| parakeet-tdt-0.6b-v3-multilingual-int8-onnx | 非ストリーミング | 欧州 25 言語（上記参照） | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt-0.6b-v3-multilingual-int8-onnx) |
-
-### 3. Parakeet-TDT-CTC 英語モデル（110M）
-
-> **詳細特徴**  
-> - **モデル開発**：NVIDIA NeMo と Suno.ai チームの共同開発  
-> - **アーキテクチャ**：ハイブリッド FastConformer-TDT-CTC、約 **114M パラメータ**  
-> - **サポート言語**：英語  
-> - **句読点と大文字**：✅ 句読点と大文字（PnC）をサポート  
-> - **タイムスタンプ**：デフォルトの TDT デコーダでタイムスタンプ出力可能。CTC デコーダに切り替えるとテキストのみ（タイムスタンプなし）  
-> - **長音声**：フルアテンション、1 パスで最大 **20 分**  
-> - **パフォーマンス**：Hugging Face ASR 評価セットでの平均 RTFx ~5300（A100）  
-> - **入力**：16 kHz モノラル .wav または .flac  
-> - **出力**：句読点と大文字を含むテキスト文字列  
-> - **ライセンス**：Apache License 2.0  
-
-| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| parakeet-tdt_ctc-110m-en-onnx | 非ストリーミング | 英語 | あり | あり（TDTデコーダ） | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-110m-en-onnx) |
-| parakeet-tdt_ctc-110m-en-int8-onnx | 非ストリーミング | 英語 | あり | あり（TDTデコーダ） | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-110m-en-int8-onnx) |
-
-> **注記**：ONNX エクスポート版はデフォルトで TDT デコーダを使用するため、タイムスタンプをサポートします。CTC デコーダに切り替える場合は、ネイティブの NeMo モデルの使用説明を参照してください。
-
-### 4. Parakeet-TDT-CTC 日本語モデル（0.6B）
-
-> **詳細特徴**  
-> - **モデル開発**：NVIDIA NeMo チームによる開発  
-> - **アーキテクチャ**：ハイブリッド FastConformer-TDT-CTC、**約 0.6B（600M）パラメータ**  
->   - FastConformer：8 倍の depthwise 分離可能な畳み込みダウンサンプリングを使用し、推論を高速化  
->   - TDT（Token-and-Duration Transducer）：トークンと duration を同時予測することで、ほとんどの blank 予測をスキップ（本モデルの duration 最大 4 フレーム）、推論を大幅に高速化  
-> - **サポート言語**：日本語  
-> - **句読点**：✅ 句読点をサポート  
-> - **タイムスタンプ**：デフォルトの TDT デコーダでタイムスタンプ出力可能  
-> - **長音声**：明確な指定なし  
-> - **入力**：16 kHz モノラル .wav または .flac  
-> - **出力**：句読点を含むテキスト文字列  
-> - **ライセンス**：Apache License 2.0  
-
-| モデル名 | タイプ | サポート言語 | 句読点 | タイムスタンプ | ダウンロード先 |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| parakeet-tdt_ctc-0.6b-ja-onnx | 非ストリーミング | 日本語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-0.6b-ja-onnx) |
-| parakeet-tdt_ctc-0.6b-ja-int8-onnx | 非ストリーミング | 日本語 | あり | あり | [modelscope](https://www.modelscope.cn/models/manyeyes/parakeet-tdt_ctc-0.6b-ja-int8-onnx) |
-
----
-
-> **補足説明**  
-> - 句読点とタイムスタンプのサポート状況まとめ：  
->   - ✅ **v2 英語モデル**：句読点・大文字・タイムスタンプ  
->   - ✅ **v3 多言語モデル**：句読点・大文字・タイムスタンプ  
->   - ✅ **CTC 110M 英語モデル**：句読点・大文字、タイムスタンプは TDT デコーダ経由  
->   - ✅ **CTC 0.6B 日本語モデル**：句読点、タイムスタンプは TDT デコーダ経由  
-> - すべての ONNX モデルはエッジおよびクラウド展開に適しており、int8 バージョンはより小型で高速  
-> - ライセンス：v2/v3 は CC-BY-4.0 推奨、CTC モデルは主に Apache 2.0 – 各モデルページを確認  
-> - 日本語モデルの TDT duration は 4 フレームで、大幅な推論高速化を実現。詳細なパフォーマンス指標は NVIDIA 公式ドキュメントを参照
 
 ---
 

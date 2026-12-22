@@ -1,9 +1,27 @@
-# 音声認識モデル
+# 音声認識モデル一覧
 
-音声認識モデルカタログへようこそ。左サイドバーからモデルシリーズを選択してください。
+ManySpeech は現在 **11 の ASR モデルファミリー**を提供しています。東方言語に特化した Dolphin、中国語エコシステムの FunASR / Fun-ASR / FireRedASR、リアルタイム向け Zipformer、二段階デコードの WeNet、世界的な多言語モデル Whisper・Parakeet・Cohere Transcribe、医療特化の MedASR です。
 
-> **注意**
->
-> - `int8` = 量子化バージョン。サイズが小さく、速度が高速
-> - `kv` / `selfcrosskv` / `selfcrosskvstack` / `opt` = 推論最適化バージョン
-> - 一部のモデルは HuggingFace または GitHub ソースを提供しています。各表を参照してください。
+この表は三つの問いに答えます。**各シリーズの得意分野は？ 対応言語・モード・出力は？ 詳しく読むならどの公式資料と解説を？** パラメータ数やメモリ使用量、個別ファイル名は各シリーズのモデルページを確認してください。
+
+| シリーズ                  | 注目ポイント                                                                                     | 言語・モード・出力                                                                           | モデルページ                                                                   | 解説記事                                                                                                                        |
+| :-------------------- | :----------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- | :----------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| **Dolphin**           | 東方 40 言語 + 中国方言 22 種。E-Branchformer と CTC-Attention の統合。base 0.1B / small 0.4B             | 多言語・非ストリーミング。タイムスタンプ対応、句読点はネイティブ非対応                                                 | [DolphinAsr](/manyspeech/ja/models/asr/dolphin.md)                       | [Dolphin モデル図鑑](/manyspeech/ja/blog/post-005.md)                                                                            |
+| **FunASR**            | Paraformer の非自己回帰並列デコード、中国語ホットワード向け SeACo-Paraformer、感情・音声イベントなどのリッチ出力を備えた SenseVoiceSmall | 中・英・粤・日・韓。Paraformer は offline/online、SenseVoice は非ストリーミング。Paraformer の一部はタイムスタンプ対応 | [FunASR シリーズ](/manyspeech/ja/models/asr/funasr.md)                       | [FunASR ファミリー：Paraformer と SenseVoice](/manyspeech/ja/blog/post-006.md)                                                     |
+| **Fun-ASR**           | 通義実験室の新しいエンドツーエンドモデル。Nano は約 800M で多方言・アクセント、遠隔音声、音楽背景の歌詞認識に対応。多言語 MLT もあり                 | 中・英・日と方言、MLT は 31 言語。非ストリーミング。ManySpeech 版は句読点とタイムスタンプに対応                           | [Fun-ASR シリーズ](/manyspeech/ja/models/asr/fun-asr.md)                     | [Fun-ASR-Nano：800M の実音声モデル](/manyspeech/ja/blog/post-002.md)                                                                |
+| **K2TransducerAsr**   | k2-fsa / icefall + sherpa-onnx エコシステム。LSTM・Conformer・Zipformer・CTC 系列。中英・多言語モデルが豊富         | 中・英・粤・韓・泰・日・露・越など。online/offline の両方。多くは句読点・タイムスタンプ非対応                              | [K2TransducerAsr シリーズ](/manyspeech/ja/models/asr/k2.md)                  | [K2TransducerAsr と Zipformer：ストリーミングエンジン](/manyspeech/ja/blog/post-007.md) · [X-ASR-zh-en](/manyspeech/ja/blog/post-001.md) |
+| **FireRedAsr**        | 小紅書 FireRedTeam の AED シリーズ。v1/v2 は中英バイリンガル、v2 は 20 以上の方言・アクセント、文字単位タイムスタンプ、歌声認識に対応         | 中国語・英語・方言。非ストリーミング。v2 はタイムスタンプ対応、一部 KV 最適化版あり                                       | [FireRedAsr シリーズ](/manyspeech/ja/models/asr/fireredasr.md)               | [FireRedASR2-AED モデル解説](/manyspeech/ja/blog/post-003.md)                                                                    |
+| **MedAsr**            | Google HAI-DEF の 105M Conformer 医療ディクテーション特化モデル。約 5,000 時間の匿名化された医師口述で学習                   | 英語医療ディクテーション。非ストリーミング。サイト表では句読点・タイムスタンプ非対応。HAI-DEF 条項を適用                            | [MedAsr シリーズ](/manyspeech/ja/models/asr/medasr.md)                       | [MedASR：105M 医療モデルと境界](/manyspeech/ja/blog/post-008.md)                                                                     |
+| **moonshine**         | エッジ・音声コマンド向け Encoder-Decoder Transformer。RoPE とパディングなしの可変長入力。tiny/base と多言語変換版             | 英語および zh/vi/uk/ko/ja/ar/fr などの変換版。非ストリーミング。句読点対応、タイムスタンプは非対応                        | [moonshine シリーズ](/manyspeech/ja/models/asr/moonshine.md)                 | [Moonshine：エッジ ASR がミリ秒を活かす方法](/manyspeech/ja/blog/post-009.md)                                                             |
+| **Parakeet**          | NVIDIA FastConformer + TDT の高スループット構成。v2 英語、v3 欧州 25 言語、110M TDT-CTC、日本語 0.6B ハイブリッドも      | 英語 / 欧州 25 言語 / 日本語。非ストリーミング。句読点・大小文字・タイムスタンプ対応                                     | [Parakeet シリーズ](/manyspeech/ja/models/asr/parakeet.md)                   | [Parakeet-TDT：NVIDIA の 0.6B 高スループット一家](/manyspeech/ja/blog/post-010.md)                                                     |
+| **WeNet**             | 生産志向の U2 / U2++ 統一二段階構成。Conformer のストリーミング・オフライン版。定番で軽量                                    | 中国語 AISHELL / WenetSpeech、英語 GigaSpeech。online/offline。サイト表では句読点・タイムスタンプ非対応         | [WeNet シリーズ](/manyspeech/ja/models/asr/wenet.md)                         | [WeNet と U2++：1 モデルで両端を支える](/manyspeech/ja/blog/post-011.md)                                                                |
+| **Whisper**           | OpenAI の大規模弱教師あり学習。tiny→large・turbo。Distil-Whisper による英語向け高速化。コミュニティ製の多言語・広東語・中国語ファインチューン  | 多言語（表では約 99/106 言語）、英語専用、Distil 英語版。非ストリーミング。句読点・タイムスタンプ対応、KV 版あり                   | [Whisper シリーズ](/manyspeech/ja/models/asr/whisper.md)                     | [Whisper と Distil-Whisper：ONNX の選定リスト](/manyspeech/ja/blog/post-012.md)                                                     |
+| **cohere-transcribe** | Cohere Labs がゼロから学習した専用 ASR。2B・14 言語・長い音声の自動チャンク・高スループット                                   | 欧州・アジア・中東の 14 言語。ManySpeech 版は非ストリーミング。自動言語検出・ネイティブのタイムスタンプ・話者分離は非対応                | [cohere-transcribe シリーズ](/manyspeech/ja/models/asr/cohere-transcribe.md) | [cohere-transcribe：2B 多言語モデル](/manyspeech/ja/blog/post-004.md)                                                              |
+
+## 候補を素早く絞る
+
+1. **言語で絞る**：中国語の長尺 → Fun-ASR / FireRedASR / Paraformer、リアルタイム → Paraformer online / Zipformer / WeNet、英語・欧州言語 → Parakeet / Whisper / Dolphin、医療英語 → MedASR。
+2. **モードで絞る**：マイクと低遅延は `online`、アーカイブと高精度は `offline`、両方なら online + offline の `2pass`。
+3. **出力を確認する**：SRT/VTT にはタイムスタンプ対応の Paraformer、FireRedASR、Whisper、Parakeet、Dolphin などが有利。句読点やホットワードは `--punc` や専用 SeACo モデルで補います。
+
+> 正確なモデル名は[モデル選定ガイド](/manyspeech/ja/cli/models/selection-guide/asr.md)と各 ModelScope ページの最新一覧をご確認ください。「ネイティブ」はモデル自身の能力で、ManySpeech CLI の最終出力形式とは限りません。CLI は標準で句読点などの後処理も行います。

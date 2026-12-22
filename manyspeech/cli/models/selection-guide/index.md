@@ -272,4 +272,4 @@ manyspeech audiosep -i file --files "混合音频.wav" --target vocals --output 
 
 ## 下一步
 
-- [模型库](/manyspeech/models/getting-started.md) - 详细的模型说明
+- [模型库](/manyspeech/models/getting-started/index.md) - 详细的模型说明

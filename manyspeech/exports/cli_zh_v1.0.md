@@ -709,7 +709,7 @@ manyspeech --base D:\MyModels asr -t offline -f test.wav
 
 - [自动下载机制](./auto-download) - 下载流程详解
 - [手动指定模型](./manual-specify) - 高级用法
-- [支持的模型列表](./selection-guide) - 模型选型指南
+- [支持的模型列表](./selection-guide/index.md) - 模型选型指南
 
 
 ---
@@ -1063,7 +1063,8 @@ manyspeech audiosep -i file --files "混合音频.wav" --target vocals --output 
 
 ## 下一步
 
-- [模型库](/models/getting-started) - 详细的模型说明
+- [模型库](/models/getting-started/index.md) - 详细的模型说明
+
 
 ---
 

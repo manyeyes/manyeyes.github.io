@@ -1,3 +1,5 @@
+# ManySpeech
+
 ## Others
 
 - [コマンド](/manyspeech/ja/api/commands.md)
@@ -7,6 +9,14 @@
 - [Fun-ASR-Nano-2512：数千万時間の実音声で学習した800Mパラメータの音声認識大規模モデル](/manyspeech/ja/blog/post-002.md)
 - [FireRedASR2-AED：軽量高精度中英バイリンガル音声認識モデル](/manyspeech/ja/blog/post-003.md)
 - [cohere-transcribe：2Bパラメータ高性能多言語音声認識モデル](/manyspeech/ja/blog/post-004.md)
+- [Dolphin：東方言語に向けた 0.1B / 0.4B の多言語音声認識モデル](/manyspeech/ja/blog/post-005.md)
+- [FunASR ファミリー：Paraformer と SenseVoice——スピード、タイムスタンプ、リッチテキストを同じ選定表にどう収めるか](/manyspeech/ja/blog/post-006.md)
+- [K2TransducerAsr と Zipformer：リアルタイム音声のためのストリーミング認識エンジン](/manyspeech/ja/blog/post-007.md)
+- [MedASR：Google の 105M 医療ディクテーションモデル、そしてローカル導入前に必ず押さえるべき境界](/manyspeech/ja/blog/post-008.md)
+- [Moonshine：30秒パディングをしない、エッジASRはいかにすべてのミリ秒を発話に使うか](/manyspeech/ja/blog/post-009.md)
+- [Parakeet-TDT：NVIDIA の 0.6B 高スループット音声認識ファミリー、速さと正確さはどう両立するか](/manyspeech/ja/blog/post-010.md)
+- [WeNet と U2++：1つのモデルで、ストリーミングとオフラインの両方をどう両立させるか](/manyspeech/ja/blog/post-011.md)
+- [Whisper と Distil-Whisper：多言語認識の古典的ベースラインを、ONNX で正しく選ぶには](/manyspeech/ja/blog/post-012.md)
 - [バッチ処理スクリプト](/manyspeech/ja/cli/advanced/batch-processing.md)
 - [環境変数の設定](/manyspeech/ja/cli/advanced/environment-vars.md): 環境変数でグローバルパラメータを事前設定できます。
 - [高度な使い方](/manyspeech/ja/cli/advanced/index.md): この章では ManySpeech-CLI の高度な設定や統合テクニックを紹介します。 内容: 環境変数設定 - 環境変数でパラメータを事前設定バッチ処理スクリプト - 大量ファイルの自動処理パフォーマンス最適化 - 推論速度と精度のチューニング 適用シーン: CI/CD 統合大規模文字起こしサーバー運用カスタムワークフロー
@@ -39,24 +49,24 @@
 - [FireRedAsr シリーズ](/manyspeech/ja/models/asr/fireredasr.md)
 - [Fun-ASR シリーズ](/manyspeech/ja/models/asr/fun-asr.md): 説明モデル背景：通義実験室が発表したエンドツーエンド音声認識大モデル。数千万時間の実音声データで事前学習され、強力な文脈理解と業界適応能力を持つ機能特性：全シリーズ非ストリーミング、句読点対応、タイムスタンプ対応。低遅延リアルタイム書き起こしをサポートし、遠距離・高騒音環境での認識精度は93%に達するバージョン識別子の説明：int8：INT8量子化バージョン。サイズが小さく、推論速度が高速で、エッジ展開に適するLLM：大モデル強化版。文脈理解がより強力で、認識幻覚を抑制CTC：古典的なCTCアーキテクチャの軽量版。推論が軽量MLT：多言語汎用版。31言語をカバーsplit-adaptor：特徴適応モジュールを分離して展開するバージョン言語と能力の説明：Fun-ASR-Nano：中国語、英語、日本語に対応。7つの方言（呉語、広東語、閩語、客家語、贛語、湘語、晋語）。26の地方訛り（河南、山西、湖北、四川、重慶、雲南、貴州、広東、広西、陝西、河北、山東、安徽、天津、寧夏、遼寧、甘粛、湖南、黒竜江、吉林、内モンゴル、江蘇、浙江、福建、江西、海南）。歌詞認識、ラップ音声認識もサポートFun-ASR-MLT-Nano：合計31言語に対応：中国語、英語、広東語、日本語、韓国語、ベトナム語、インドネシア語、タイ語、マレー語、フィリピノ語、アラビア語、ヒンディー語、ブルガリア語、クロアチア語、チェコ語、デンマーク語、オランダ語、エストニア語、フィンランド語、ギリシャ語、ハンガリー語、アイルランド語、ラトビア語、リトアニア語、マルタ語、ポーランド語、ポルトガル語、ルーマニア語、スロバキア語、スロベニア語、スウェーデン語業界優位性：教育、金融などの垂直領域で優れた性能を発揮し、専門用語を正確に認識し、幻覚生成や言語混同の問題を効果的に抑制
 - [FunASR シリーズ](/manyspeech/ja/models/asr/funasr.md)
-- [音声認識モデル](/manyspeech/ja/models/asr/index.md): 音声認識モデルカタログへようこそ。左サイドバーからモデルシリーズを選択してください。 注意int8 = 量子化バージョン。サイズが小さく、速度が高速kv / selfcrosskv / selfcrosskvstack / opt = 推論最適化バージョン一部のモデルは HuggingFace または GitHub ソースを提供しています。各表を参照してください。
+- [音声認識モデル一覧](/manyspeech/ja/models/asr/index.md): ManySpeech は現在 11 の ASR モデルファミリーを提供しています。東方言語に特化した Dolphin、中国語エコシステムの FunASR / Fun-ASR / FireRedASR、リアルタイム向け Zipformer、二段階デコードの WeNet、世界的な多言語モデル Whisper・Parakeet・Cohere Transcribe、医療特化の MedASR です。 この表は三つの問いに答えます。各シリーズの得意分野は？ 対応言語・モード・出力は？ 詳しく読むならどの公式資料と解説を？ パラメータ数やメモリ使用量、個別ファイル名は各シリーズのモデルページを確認してください。
 - [K2TransducerAsr シリーズ](/manyspeech/ja/models/asr/k2.md)
 - [MedAsr シリーズ](/manyspeech/ja/models/asr/medasr.md): 説明モデルアーキテクチャ：Conformer ベース。Google Health が発表した医療シーン向け音声認識モデル適用シーン：放射線科の口述、医師と患者の対話、医学文書の書き起こしなど、医療向けディクテーションタスクに適合対応言語：英語のみ（主に米国英語）モデル特徴：約5000時間の医療音声データで事前学習され、医学専門用語の認識に強い。非標準的な薬品名や日時といった構造化データの認識にはばらつきがあるため、業務シーンに合わせた追加のファインチューニングを推奨
 - [moonshine シリーズ](/manyspeech/ja/models/asr/moonshine.md)
 - [Parakeet シリーズ](/manyspeech/ja/models/asr/parakeet.md): 一般注記int8 = 量子化版、サイズが小さく推論が高速selfcrosskv / selfcrosskvstack = 推論最適化バリアント（Parakeetシリーズには該当なし）一部モデルは HuggingFace または GitHub のダウンロードソースを提供、各表を参照
 - [WeNet シリーズ](/manyspeech/ja/models/asr/wenet.md)
 - [Whisper シリーズ](/manyspeech/ja/models/asr/whisper.md): 説明末尾に -kv が付くものは、KV Cache推論高速化を有効にしたバージョン全シリーズ句読点対応、タイムスタンプ対応。デフォルトで段落レベルのタイムスタンプを出力し、パラメータで単語レベルのタイムスタンプも有効化可能言語範囲：標準多言語版（tiny/small/medium/large-v1/large-v2）：合計 99言語（中国語、広東語、英語、日本語、韓国語、ロシア語、アラビア語、ベトナム語、ウクライナ語など世界の主要言語を含む）large-v3 / large-v3-turbo シリーズ：99言語に加え低リソース言語を拡張し、合計約 106言語。新たに追加されたもの：ズールー語（zu）、マオリ語（mi）、スワヒリ語（sw）、ハウサ語（ha） など。言語識別効果が顕著に向上
-- [音声分離と強調](/manyspeech/ja/models/audio-sep/index.md): このセクションは準備中です。近日中にコンテンツを追加します。
+- [音声分離と強調](/manyspeech/ja/models/audio-sep/index.md): 現在の状態：CLI では計画中。 ManySpeech の .NET エコシステムには音声分離・ノイズ除去・強調のコンポーネント構想がありますが、現行の ManySpeech-CLI モデル表とサブコマンドは ASR・VAD・PUNC が中心で、音声分離は安定機能としてまだ公開されていません。本セクションは将来のためのプレースホルダーで、未公開の ONNX モデルは掲載しません。 音声強調・分離は通常 ASR の前処理です。ノイズを抑えるか対象話者を分離してから認識モデルへ渡します。まず VAD モデルとモデル選定ガイドの AudioSep 計画をご確認ください。公式のモデルとコマンドが公開され次第、本ページを更新します。
 - [Mossformer](/manyspeech/ja/models/audio-sep/mossformer.md): TODO: Mossformer のコンテンツを追加してください。
 - [Splitter Voiceprint Sep](/manyspeech/ja/models/audio-sep/splitter-voiceprint-sep.md): TODO: Splitter Voiceprint Sep のコンテンツを追加してください。
-- [クイックスタート](/manyspeech/ja/models/getting-started/index.md): このセクションは準備中です。近日中にコンテンツを追加します。
+- [モデルライブラリ：タスクから始めて、実行できるモデルを見つける](/manyspeech/ja/models/getting-started/index.md): ManySpeech のモデルライブラリは、ManySpeech CLI とコンポーネントから読み込める ONNX モデルを収録しています。研究チームやコミュニティが公開したモデルを、変換・量子化・推論向けの調整を経て、共通のモデル名、ダウンロード先、コマンドライン操作にまとめたものです。すべての名前を覚える必要はありません。下のタスクから辿ってください。
 - [CT-Transformer シリーズ](/manyspeech/ja/models/punc/ct-transformer-punc.md): 説明モデル背景：アリババダモアカデミーがオープンソース化した句読点モデル。Controllable Time-delay Transformer（CT-Transformer） アーキテクチャをベースに、主に音声認識結果の後処理、テキストへの句読点予測と復元を目的として開発されました。機能特性：モデルは Embedding、Encoder、Predictor の3部分で構成されます。Embedding は単語ベクトルと位置ベクトルを融合。Encoder は Transformer、Conformer など複数のネットワーク構造に対応。Predictor はトークンごとに句読点タイプを予測します。従来の Transformer が抱える推論遅延の高さや句読点結果の頻繁な書き換えといった問題に対し、CT-Transformer は精度を維持しつつ制御可能な推論遅延を実現し、リアルタイム業務シナリオに適応します。汎用領域の業務データセットでのテスト結果：適合率 53.8%、再現率 60.0%、F1値 56.5%。学習サンプル総数は約3300万件。オープンソースリポジトリ：https://github.com/modelscope/FunASR 用語解説 int8：INT8量子化バージョン。モデルサイズを圧縮し推論速度を向上させるが、わずかな精度低下を伴うmge：MatMul、Gather、Embed のコアレイヤーに特化した量子化最適化。モデルサイズをさらに縮小し、ロードと推論速度を向上させる。精度はやや低下する可能性がある
 - [FireRedPunc シリーズ](/manyspeech/ja/models/punc/firered-punc.md): 説明モデル背景：FireRedPunc は FireRedASR2S 統合音声システムに含まれる独立した句読点予測モジュールです。BERT アーキテクチャをベースに開発され、音声認識の後処理シナリオに特化しており、中英バイリンガルの句読点復元をサポートします。機能特性：このモデルの総合性能は業界 SOTA 水準に達しており、平均 F1 スコア 78.90% を記録。多分野の中英文データセットで優れた性能を発揮し、さまざまなオフライン・リアルタイム音声書き起こし業務に適応します。オープンソースリポジトリ：https://github.com/FireRedTeam/FireRedASR2S
-- [句読点復元モデル](/manyspeech/ja/models/punc/index.md): 句読点モデルは、ASR 結果の後処理に使用され、テキストに句読点を復元して可読性を向上させます。
-- [音声生成](/manyspeech/ja/models/tts/index.md): このセクションは準備中です。近日中にコンテンツを追加します。
+- [句読点復元モデル](/manyspeech/ja/models/punc/index.md): 句読点モデルは ASR 結果や任意のテキストを後処理し、句読点のない連続した文字列を読みやすい文に整えます。ManySpeech は ASR パイプラインで標準的に句読点モデルを有効にし、manyspeech punc から単独で呼び出すこともできます。
+- [音声生成（TTS）](/manyspeech/ja/models/tts/index.md): 現在の状態：計画中。 ManySpeech-CLI の安定したサブコマンドとモデル表は、現時点では音声認識（ASR）、音声端点検出（VAD）、句読点復元（PUNC）が中心です。TTS セクションは将来のテキスト音声合成モデル用のプレースホルダーであり、重み・ONNX エクスポート・CLI パラメータが正式公開されるまでダウンロード可能なモデルは掲載しません。 公開までの間は、以下もご覧ください。 音声認識モデル一覧：生成音声の評価用リファレンス転写を作るためにモデル選定ガイド：ManySpeech のモデル・言語・デプロイ階層の考え方ブログ一覧：既存モデルの論文解説と運用上の境界
 - [Indextts](/manyspeech/ja/models/tts/indextts.md): TODO: Indextts のコンテンツを追加してください。
 - [Kokoro](/manyspeech/ja/models/tts/kokoro.md): TODO: Kokoro のコンテンツを追加してください。
 - [Vits](/manyspeech/ja/models/tts/vits.md): TODO: Vits のコンテンツを追加してください。
 - [FSMN-VAD シリーズ](/manyspeech/ja/models/vad/fsmn-vad.md): 説明モデル背景：アリババダモアカデミーが開発した産業レベルの音声活性検出（VAD）モデル。FSMN-Monophone アーキテクチャをベースに設計された、16k 向け中国語汎用 VAD モデルで、FunASR フレームワークおよび Paraformer-large の長音声シナリオにネイティブ対応。機能特性：FSMN構造によりコンテキスト情報を効果的に活用し、推論速度が速く、遅延を制御可能。Monophone による細分化されたモデリングユニットにより特徴の識別能力を高め、認識エラーを低減。オーディオファイル、URL、バイナリストリーム、オーディオ配列、wav.scp リストなど多様な入力に対応。末尾の無音時間、音声／雑音のしきい値などをカスタマイズ可能。Linux-x86_64、macOS、Windows と互換性があり、ASR や句読点モジュールと自由に組み合わせて使用できる。オープンソースリポジトリ：https://github.com/modelscope/FunASR
-- [音声端点検出 (VAD) モデル](/manyspeech/ja/models/vad/index.md): VAD (Voice Activity Detection) は、オーディオストリームから音声区間を検出し、ASR の計算量を削減してリアルタイム性能を向上させるために使用されます。
+- [音声端点検出（VAD）モデル](/manyspeech/ja/models/vad/index.md): VAD（Voice Activity Detection）は、音声内で発話が始まる位置と終わる位置を見つけます。ASR の前処理として無音や無意味なノイズを除くほか、manyspeech vad で単独実行して発話区間を出力できます。
 - [Silero-VAD シリーズ](/manyspeech/ja/models/vad/silero-vad.md): 説明モデル背景：オープンソースコミュニティ snakers4 が発表したディープラーニングベースの音声活性検出モデル。主流のオープンソース VAD ソリューションであり、16kHz オーディオ入力に適合。機能特性：プリエンファシス、フレーム分割、窓関数などの前処理を音声に施した後、ニューラルネットワークで音声特徴を学習し、音声区間と非音声区間を正確に判別。雑音環境に応じて検出しきい値を適応的に調整でき、騒がしいシーンで優れた性能を発揮。反復バージョンにより耐雑音性を継続的に向上。オープンソースリポジトリ：https://github.com/snakers4/silero-vad

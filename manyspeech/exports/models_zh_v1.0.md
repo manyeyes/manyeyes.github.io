@@ -1,31 +1,143 @@
 ## v1.0/zh/models/getting-started/index.md
 
-# 快速开始
+# 模型库：从任务出发，找到能运行的那一个
 
-欢迎来到模型库！这里提供了多种语音识别、标点预测、VAD等模型的索引和下载链接。
+ManySpeech 模型库收录的是**可被 ManySpeech CLI 与组件加载的 ONNX 模型**。它们来自不同的上游研究团队与训练社区，经过转换、量化与推理适配后，统一成一套模型名、下载地址与命令行用法。你不需要先记住所有模型名，按下面的路径从任务出发即可。
 
-你可以从这里找到适合你项目的 ONNX 格式模型。
+## 一、按任务进入
+
+| 你要做的事 | 去哪里 | 你会找到 |
+| :--- | :--- | :--- |
+| 把音频或麦克风语音转成文字、字幕 | [语音识别（ASR）](../asr/index.md) | Paraformer、Fun-ASR、Whisper、Parakeet、Zipformer、Dolphin、Moonshine、WeNet、FireRedASR、MedASR、Cohere Transcribe 等系列 |
+| 在长音频里只保留有人声的片段 | [语音端点检测（VAD）](../vad/index.md) | FSMN-VAD 与 Silero-VAD，可用于 ASR 前置，也可独立运行 |
+| 给没有标点的文本补标点 | [标点符号处理（PUNC）](../punc/index.md) | CT-Transformer 与 FireRedPunc 系列 |
+| 查看语音生成与音频分离的规划 | [语音生成（TTS）](../tts/index.md) · [音频分离与增强](../audio-sep/index.md) | 当前文档为功能规划说明；CLI 的可用模型仍以 ASR、VAD、PUNC 为主 |
+
+> 模型库中的 `int8`、`kv`、`opt` 等后缀表示不同的量化或推理优化版本；`--model` 指定主模型，`--vad` / `--punc` 指定前置与后处理模型，`--model2` 用于 2pass 副模型。
+
+## 二、先分清三种“模型”
+
+阅读模型页时，很容易把三层东西混为一谈：
+
+1. **上游原始模型**：例如 OpenAI Whisper、NVIDIA Parakeet、Google MedASR、阿里 Paraformer。它们的规格、论文、训练数据与原许可，以各自官方仓库和模型卡为准。
+2. **ManySpeech ONNX 转换版**：托管在 ModelScope 的 `manyeyes/...` 模型页，提供 ONNX 文件、量化版本以及 ManySpeech 能加载的配置。它们是社区导出产物，能力可能与上游完整运行时不同，许可也要以转换页为准。
+3. **站内博客的模型图鉴**：我们不只复述论文，而是把“上游官方发布了什么”“ManySpeech 实际提供了什么”“在你的场景里应该怎么用”分开写清楚。你可以在[博客](/blog/)中按“模型图鉴”筛选。
+
+## 三、读懂模型表的五列
+
+| 列 | 你应该怎么用 |
+| :--- | :--- |
+| **模型名称** | 复制完整名称给 `--model`；注意 `int8`、`opt`、`timestamp`、`kv` 等后缀会改变资源占用与输出能力 |
+| **类型** | `流式` 对应麦克风/低延迟；`非流式` 对应完整音频的精度优先；ManySpeech 还支持 `2pass` 组合 |
+| **支持语言** | 中文、英文、粤语、日文、韩文、欧洲 25 语种、40 种东方语言等；专用模型通常比“大而全”更准 |
+| **标点 / 时间戳** | 是模型原生能力，不等于 CLI 最终输出。CLI 默认会接标点模型；SRT/VTT 需要时间信息，Model 表写“否”时往往要靠分段 |
+| **下载地址** | 点进 ModelScope 模型页核对文件列表、版本、许可与来源；首次使用 `--model` 时 CLI 会自动下载 |
+
+## 四、按场景选型的三条最短路径
+
+### 路径 A：中文长音频、会议、访谈
+
+优先看 **Fun-ASR-Nano** 与 **FireRedASR2-AED** 的更新文章，再对照 **Paraformer timestamp** 的成熟离线组合。对噪声、方言、热词与字幕时间戳有不同侧重时，先在小样本上做 A/B。
+
+- [Fun-ASR-Nano：800M 参数、多方言与远场识别](/blog/post-002)
+- [FireRedASR2-AED：中英双语、方言与字级时间戳](/blog/post-003)
+- [FunASR 家族：Paraformer 与 SenseVoice 怎么选](/blog/post-006)
+
+### 路径 B：麦克风实时识别与 2pass
+
+关注 **K2TransducerAsr / Zipformer online**、**Paraformer online** 与 **WeNet U2++ online**；再把离线模型作为 `--model2` 做 2pass 精修。对 160ms / 480ms 档位有要求时，可查看 K2 模型表中的 X-ASR 条目。
+
+- [K2TransducerAsr 与 Zipformer：流式引擎](/blog/post-007)
+- [WeNet 与 U2++：统一两遍解码](/blog/post-011)
+- [X-ASR-zh-en：0.16B 中英双语流式/离线模型](/blog/post-001)
+
+### 路径 C：多语种、英文与低资源端侧
+
+- [Whisper 与 Distil-Whisper：多语种基线与 ONNX 版本选择](/blog/post-012)
+- [Parakeet-TDT：英文高吞吐与 25 种欧洲语言](/blog/post-010)
+- [Dolphin：面向东方语言的 40 语种与 22 方言](/blog/post-005)
+- [Cohere Transcribe：2B、14 语种、长音频](/blog/post-004)
+- [Moonshine：面向端侧短语音的轻量模型](/blog/post-009)
+- [MedASR：105M 医疗听写模型及其边界](/blog/post-008)
+
+## 五、下一步
+
+- 还没有安装？先读[安装指南](/cli/getting-started/installation)与[第一次使用](/cli/getting-started/first-use)。
+- 想快速按语言、实时性、硬件与时间戳筛选？打开[模型选型指南](/cli/models/selection-guide/)。
+- 想理解每个模型的论文、指标与限制？浏览[全部博客](/blog/)。
 
 
 ---
 
 ## v1.0/zh/models/asr/index.md
 
-# 语音识别模型
+# 语音识别模型总览
 
-欢迎浏览语音识别模型目录。请从左侧菜单中选择具体模型系列：
+ManySpeech 当前提供 **11 个 ASR 模型家族**：从专注东方语言的 Dolphin，到中文生态的 FunASR / Fun-ASR / FireRedASR，再到实时流式的 Zipformer、经典两遍解码的 WeNet，以及覆盖全球多语种的 Whisper、Parakeet、Cohere Transcribe 和垂直医疗的 MedASR。
 
-- [DolphinAsr](./dolphin)
-- [FunASR (Paraformer, SenseVoice)](./funasr)
-- [Fun-ASR (Nano/MLT)](./fun-asr)
-- [K2TransducerAsr](./k2)
-- [FireRedAsr](./fireredasr)
-- [MedAsr](./medasr)
-- [moonshine](./moonshine)
-- [WeNet](./wenet)
-- [Whisper](./whisper)
+下面这张表回答三个问题：**每个系列最擅长什么？它覆盖哪些语言和模式？想深入了解时读哪篇官方资料与站内解读？** 具体参数、显存/内存与每个文件名的对应关系，请进入各系列模型页。
 
-每个页面包含详细的模型列表、参数说明和下载链接。
+| 系列 | 最值得关注的特点 | 语言、模式与输出 | 站内模型页 | 深度解读 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dolphin** | 40 种东方语言 + 22 种中国方言；E-Branchformer + 联合 CTC-Attention；base 0.1B / small 0.4B | 多语种、非流式；支持时间戳，不原生输出标点 | [DolphinAsr](./dolphin) | [Dolphin 模型图鉴](/blog/post-005) |
+| **FunASR** | Paraformer 非自回归并行解码；SeACo-Paraformer 中文热词；SenseVoiceSmall 五语种、情感与音频事件等富文本能力 | 中/英/粤/日/韩；Paraformer 有 offline 与 online，SenseVoice 为非流式；部分 Paraformer 版本带时间戳 | [FunASR 系列](./funasr) | [FunASR 家族：Paraformer 与 SenseVoice](/blog/post-006) |
+| **Fun-ASR** | 通义实验室新一代端到端大模型；Nano 约 800M，多方言/口音、远场与音乐背景歌词识别；另有 MLT 多语种 | 中/英/日及方言，MLT 覆盖 31 种多语言；非流式；ManySpeech 导出支持标点与时间戳 | [Fun-ASR 系列](./fun-asr) | [Fun-ASR-Nano：800M 真实语音模型](/blog/post-002) |
+| **K2TransducerAsr** | k2-fsa / icefall + sherpa-onnx 生态；LSTM、Conformer、Zipformer 与 CTC 分支；大量中英及多语种模型 | 中/英/粤/韩/泰/日/俄/越等；同时有 online 与 offline；多数不原生输出标点与时间戳 | [K2TransducerAsr 系列](./k2) | [K2TransducerAsr 与 Zipformer：流式引擎](/blog/post-007) · [X-ASR-zh-en](/blog/post-001) |
+| **FireRedAsr** | 小红书 FireRedTeam 的 AED 系列；v1/v2 中英双语；v2 覆盖 20+ 方言/口音、字级时间戳与歌声识别 | 中文、英文及方言；非流式；v2 支持时间戳，部分版本带 KV 优化 | [FireRedAsr 系列](./fireredasr) | [FireRedASR2-AED 模型解读](/blog/post-003) |
+| **MedAsr** | Google HAI-DEF 的 105M Conformer 医疗听写专用模型；约 5,000 小时去标识化医生口述 | 英文医疗听写；非流式；站内表标注无原生标点与时间戳；适用 HAI-DEF 条款 | [MedAsr 系列](./medasr) | [MedASR：105M 医疗听写模型与边界](/blog/post-008) |
+| **moonshine** | 面向端侧/实时命令的 Encoder-Decoder Transformer，RoPE 与不补零的变长输入；tiny/base 与多语种导出 | 英文及 zh/vi/uk/ko/ja/ar/fr 等；非流式；支持标点、不原生输出时间戳 | [moonshine 系列](./moonshine) | [Moonshine：端侧 ASR 怎样花好每一毫秒](/blog/post-009) |
+| **Parakeet** | NVIDIA FastConformer + TDT 高吞吐架构；v2 英文、v3 欧洲 25 语种；另有 110M TDT-CTC 与日文 0.6B 混合版 | 英文/25 种欧洲语言/日文；非流式；支持标点、大小写和时间戳 | [Parakeet 系列](./parakeet) | [Parakeet-TDT：NVIDIA 的 0.6B 高吞吐家族](/blog/post-010) |
+| **WeNet** | 生产导向的 U2 / U2++ 统一两遍框架；Conformer 流式与非流式模型；经典、轻量 | 中文 AISHELL / WenetSpeech、英文 GigaSpeech；online 与 offline；站内表未标注原生标点与时间戳 | [WeNet 系列](./wenet) | [WeNet 与 U2++：一个模型照顾两端](/blog/post-011) |
+| **Whisper** | OpenAI 大规模弱监督模型；tiny→large 与 turbo；Distil-Whisper 英文蒸馏加速；社区多语种/粤语/中文微调 | 多语种（约 99/106 种口径）、英文专用与 Distil 英文版；非流式；支持标点与时间戳；部分带 KV 加速 | [Whisper 系列](./whisper) | [Whisper 与 Distil-Whisper：ONNX 选型清单](/blog/post-012) |
+| **cohere-transcribe** | Cohere Labs 从零训练的专用 ASR；2B 参数、14 语种、长音频自动分块、高吞吐 | 14 种欧亚中东语言；非流式为 ManySpeech 导出；不支持自动语种检测、原生时间戳或说话人分离 | [cohere-transcribe 系列](./cohere-transcribe) | [cohere-transcribe：2B 多语种模型](/blog/post-004) |
+
+## 怎么快速缩小范围
+
+1. **先定语言**：中文长音频优先看 Fun-ASR / FireRedASR / Paraformer；实时看 Paraformer online / Zipformer / WeNet；英语和欧洲多语种看 Parakeet / Whisper / Dolphin；医疗英语单独看 MedASR。
+2. **再定模式**：麦克风与低延迟看 `online`；文件归档与高精度看 `offline`；既要实时又要最终质量，用 `2pass` 组合 online + offline。
+3. **最后核对输出**：要 SRT/VTT，优先选带时间戳的 Paraformer、FireRedASR、Whisper、Parakeet、Dolphin 等；做实时标点与热词时，再用 `--punc` 或专门的 SeACo 模型补齐。
+
+> 所有模型名请以[模型选型指南](/cli/models/selection-guide/asr)与各 ModelScope 模型页的最新列表为准。本文表格中“原生”指模型本身输出的能力，不代表 ManySpeech CLI 的最终输出格式；ManySpeech 默认还会进行标点等后处理。
+
+
+---
+
+## v1.0/zh/models/asr/cohere-transcribe.md
+
+# cohere-transcribe 系列
+> **说明**
+>
+> - License: Apache 2.0，支持商用、二次分发
+> - 基础模型源自 [`CohereLabs/cohere-transcribe-03-2026`](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)，**2B参数 Conformer 编码器 + 轻量Transformer解码器**，从零开始训练，使用50万小时精选音频文本对训练；同参数量下推理吞吐最高可达同类模型3倍
+> - 输入预处理：音频自动重采样至16kHz，多通道立体声自动平均转为单声道，输出log-Mel频谱；长音频支持自动分块拼接，可处理小时级长音频
+> - 输出特性：模型**默认开启标点，可通过参数关闭标点输出**
+> - 能力限制：**不自带时间戳、说话人分离、自动语种识别**，推理前必须手动指定目标语种；混合语种音频识别效果不稳定；容易将背景噪声识别为文本，建议搭配VAD语音活动检测使用
+> - 模型性能：在官方ASR榜单综合平均WER为5.42%，在会议、长音频等场景具备优秀识别效果，优于Whisper Large v3等主流开源ASR模型
+> - 生态支持：原生支持Transformers、vLLM、MLX、Rust、WebGPU，支持浏览器、Apple Silicon、服务端多平台部署
+
+完整支持语言及区域编码对照：
+```
+zh-CN: 中文(普通话)
+en-US: 英语(美式)，en-GB: 英语(英式)
+fr-FR: 法语(法国)
+de-DE: 德语(德国)
+it-IT: 意大利语(意大利)
+es-ES: 西班牙语(西班牙)
+pt-PT: 葡萄牙语(葡萄牙)
+el-GR: 希腊语(希腊)
+nl-NL: 荷兰语(荷兰)
+pl-PL: 波兰语(波兰)
+ja-JP: 日语
+ko-KR: 韩语
+vi-VN: 越南语
+ar-GLA: 阿拉伯语，ar-MA: 阿拉伯语(摩洛哥)，ar-SA: 阿拉伯语(沙特)，ar-EG: 阿拉伯语(埃及)，ar-KW: 阿拉伯语(科威特)，ar-LY: 阿拉伯语(利比亚)，ar-JO: 阿拉伯语(约旦)，ar-AE: 阿拉伯语(阿联酋)，ar-LVT: 阿拉伯语(黎凡特)
+```
+
+### cohere-transcribe 模型
+| 模型名称 | 类型 | 支持语种 | 标点 | 时间戳 | 下载地址 |
+| ----------------------------- | --- | ---- | -- | --- | ------------------------------------------------------------------------------------- |
+| cohere-transcribe-03-2026-int8-onnx | 非流式 | 14语种 | 可开关 | 否 | [modelscope](https://modelscope.cn/models/manyeyes/cohere-transcribe-03-2026-int8-onnx) |
+
 
 ---
 
@@ -298,7 +410,7 @@ SeACoParaformer是阿里巴巴语音实验室提出的新一代热词定制化�
 > - 版本标识：  
 >   - `v2`：英文模型，支持标点、大写、时间戳  
 >   - `v3` / `multilingual`：多语言模型，支持 25 种欧洲语言，自动语言检测，支持标点、大写、时间戳  
-> - 许可协议：v2 和 v3 模型使用 **CC-BY-4.0** 许可证；CTC 系列多使用 Apache License 2.0（以各模型页面为准）  
+> - 许可协议：随版本与发布渠道变化。当前 NVIDIA NIM 卡标注 v2 为 **NVIDIA Community Model License**、v3 为 **NVIDIA Open Model License**；110M 英文与 0.6B 日文混合模型的 Hugging Face 官方卡标注 **CC-BY-4.0**。以实际下载版本的官方模型卡与 ManySpeech 模型页为准  
 > - 适用场景：高吞吐量语音转录、多语言会话 AI、字幕生成、语音分析等
 
 ### 1. Parakeet-TDT 英文模型（v2）
@@ -311,9 +423,9 @@ SeACoParaformer是阿里巴巴语音实验室提出的新一代热词定制化�
 > - **架构**：FastConformer 编码器 + TDT 解码器，600M 参数  
 > - **输入**：16kHz 单声道 .wav 或 .flac  
 > - **输出**：带标点和大写的文本字符串  
-> - **性能**：在 Hugging Face ASR 排行榜上 RTFx 达 3380  
+> - **性能**：在 Hugging Face ASR 排行榜上 RTFx 达 3386.02（NVIDIA 技术博客口径）  
 > - **发布信息**：发布日期 2025-05-01；
-> - **许可**：CC-BY-4.0，允许商业和非商业使用  
+> - **许可**：当前 NVIDIA NIM 模型卡为 NVIDIA Community Model License；早期 Hugging Face 模型卡曾标注 CC-BY-4.0，请以实际下载版本的官方卡为准  
 
 | 模型名称 | 类型 | 支持语言 | 标点 | 时间戳 | 下载地址 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -332,7 +444,7 @@ SeACoParaformer是阿里巴巴语音实验室提出的新一代热词定制化�
 > - **输入**：16kHz 单声道 .wav 或 .flac  
 > - **输出**：带标点和大写的文本字符串  
 > - **发布信息**：Hugging Face 发布日期 2025-08-14；
-> - **许可**：CC-BY-4.0，允许商业和非商业使用  
+> - **许可**：NVIDIA Open Model License  
 
 | 模型名称 | 类型 | 支持语言 | 标点 | 时间戳 | 下载地址 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -351,7 +463,7 @@ SeACoParaformer是阿里巴巴语音实验室提出的新一代热词定制化�
 > - **性能**：在 Hugging Face ASR 评测集上平均 RTFx ~5300（A100）  
 > - **输入**：16kHz 单声道 .wav 或 .flac  
 > - **输出**：带标点和大写的文本字符串  
-> - **许可**：Apache License 2.0  
+> - **许可**：CC-BY-4.0（NVIDIA Hugging Face 官方模型卡）  
 
 | 模型名称 | 类型 | 支持语言 | 标点 | 时间戳 | 下载地址 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -373,7 +485,7 @@ SeACoParaformer是阿里巴巴语音实验室提出的新一代热词定制化�
 > - **长音频**：未明确说明处理时长  
 > - **输入**：16kHz 单声道 .wav 或 .flac  
 > - **输出**：带标点的文本字符串  
-> - **许可**：Apache License 2.0  
+> - **许可**：CC-BY-4.0（NVIDIA Hugging Face 官方模型卡）  
 
 | 模型名称 | 类型 | 支持语言 | 标点 | 时间戳 | 下载地址 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -389,8 +501,9 @@ SeACoParaformer是阿里巴巴语音实验室提出的新一代热词定制化�
 >   - ✅ **CTC 110M 英文模型**：支持标点、大写；时间戳通过 TDT 解码器支持  
 >   - ✅ **CTC 0.6B 日文模型**：支持标点；时间戳暂未确认  
 > - 所有 ONNX 模型均适合边缘端和云端部署，int8 版本体积更小、推理更快  
-> - 许可协议以各模型页面标注为准，v2/v3 推荐使用 CC-BY-4.0，CTC 模型多采用 Apache 2.0  
+> - 许可协议会随版本与发布渠道更新：当前 NIM 卡中 v2 为 NVIDIA Community Model License、v3 为 NVIDIA Open Model License；110M 与日文 0.6B 官方卡为 CC-BY-4.0。商业使用前请核对实际下载版本的模型卡与 ModelScope 模型页  
 > - 日文模型的 TDT duration 为 4 帧，可带来显著推理加速，具体性能指标参考 NVIDIA 官方文档
+
 
 ---
 
@@ -486,7 +599,16 @@ SeACoParaformer是阿里巴巴语音实验室提出的新一代热词定制化�
 
 # 语音端点检测（VAD）模型
 
-VAD（Voice Activity Detection）用于检测音频流中的人声片段，降低ASR系统计算量，提升实时性。
+VAD（Voice Activity Detection）用于找到音频中的有效语音起止点。它既能作为 ASR 的前置步骤，剔除静音与无意义噪声，也能单独通过 `manyspeech vad` 调用，输出语音片段。
+
+## 可用模型
+
+| 模型 | 特点 | 适用场景 | 站内文档 |
+| :--- | :--- | :--- | :--- |
+| FSMN-VAD | 平衡准确率与速度，ManySpeech 默认选择 | 会议、课程、安静录音 | [FSMN-VAD 系列](./fsmn-vad) |
+| Silero-VAD | 对嘈杂环境更鲁棒 | 电话、户外、远场与多人杂谈 | [Silero-VAD 系列](./silero-vad) |
+
+在 ASR 中切换 VAD 使用全局参数 `--vad`，例如 `manyspeech --vad silero-vad-v6-onnx asr -t online -i mic`。更完整的参数与选型说明见[模型选型指南](/cli/models/selection-guide/)。
 
 
 ---
@@ -531,8 +653,16 @@ VAD（Voice Activity Detection）用于检测音频流中的人声片段，降�
 
 # 标点符号处理模型
 
-本目录收录了用于语音识别后处理的标点预测模型，用于恢复文本中的标点符号，提升可读性。
+标点模型用于识别结果或任意文本的后处理，把缺少标记的连续文本恢复成更易读的句子。ManySpeech 在 ASR 流程中默认启用标点模型，也可以通过 `manyspeech punc` 单独调用。
 
+## 可用模型
+
+| 模型 | 特点 | 站内文档 |
+| :--- | :--- | :--- |
+| CT-Transformer | 中英文通用、INT8 量化，ManySpeech 默认选择 | [CT-Transformer 系列](./ct-transformer-punc) |
+| FireRedPunc | FireRedASR2S 的独立标点模块，基于 BERT，支持中英文双语标点恢复 | [FireRedPunc 系列](./firered-punc) |
+
+常见用法：`manyspeech punc --text "今天天气不错一起去郊游吧"`。如需观察 ASR 模型的原生输出，可在 ASR 命令前传入 `--punc ""` 关闭后处理；更多配置见[模型选型指南](/cli/models/selection-guide/)。
 
 
 ---
@@ -584,7 +714,13 @@ VAD（Voice Activity Detection）用于检测音频流中的人声片段，降�
 
 # 语音生成（TTS）
 
-> 待补充：后续会添加文本转语音模型的列表和说明。
+> **当前状态：规划中。** 目前 ManySpeech-CLI 的稳定子命令与模型表集中在语音识别（ASR）、语音端点检测（VAD）和标点恢复（PUNC）。TTS 目录先作为后续文本转语音模型的导航位保留；在模型权重、ONNX 导出与 CLI 参数正式发布前，这里不会列出可下载的“占位模型”。
+
+在等待 TTS 模型期间，你可以先浏览：
+
+- [语音识别模型总览](../asr/index.md)：为语音生成绩效评测准备参考转写；
+- [模型选型指南](/cli/models/selection-guide/)：了解 ManySpeech 如何组织模型、语言与部署档位；
+- [全部博客](/blog/)：阅读已有模型的论文解读与使用边界。
 
 
 ---
@@ -617,7 +753,9 @@ VAD（Voice Activity Detection）用于检测音频流中的人声片段，降�
 
 # 音频分离与增强
 
-> 待补充：后续会添加音频分离、降噪、回声消除等模型的列表和说明。
+> **当前状态：CLI 中规划中。** ManySpeech 的 .NET 生态已有面向音频分离、降噪与增强的组件方向，但当前 ManySpeech-CLI 模型表与子命令以 ASR、VAD、PUNC 为主，尚未把音频分离列为可直接调用的稳定功能。本目录保留后续导航位，不列出未发布的 ONNX 占位模型。
+
+语音增强与分离通常是 ASR 的前置环节：先降低噪声或分离目标说话人，再送入识别模型。你可以先阅读 [VAD 模型](../vad/index.md)（判断哪里有人说话）以及 [模型选型指南](/cli/models/selection-guide/)中关于 AudioSep 的规划说明；正式模型与命令发布后，本页会同步更新。
 
 
 ---
@@ -635,57 +773,6 @@ VAD（Voice Activity Detection）用于检测音频流中的人声片段，降�
 # splitter-voiceprint-sep
 
 待补充。
-
----
-
-## v1.0/zh/models/asr/cohere-transcribe.md
-
-# cohere-transcribe 系列
-> **说明**
->
-> - License: Apache 2.0，支持商用、二次分发
-> - 基础模型源自 [`CohereLabs/cohere-transcribe-03-2026`](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)，**2B参数 Conformer 编码器 + 轻量Transformer解码器**，从零开始训练，使用50万小时精选音频文本对训练；同参数量下推理吞吐最高可达同类模型3倍
-> - 输入预处理：音频自动重采样至16kHz，多通道立体声自动平均转为单声道，输出log-Mel频谱；长音频支持自动分块拼接，可处理小时级长音频
-> - 输出特性：模型**默认开启标点，可通过参数关闭标点输出**
-> - 能力限制：**不自带时间戳、说话人分离、自动语种识别**，推理前必须手动指定目标语种；混合语种音频识别效果不稳定；容易将背景噪声识别为文本，建议搭配VAD语音活动检测使用
-> - 模型性能：在官方ASR榜单综合平均WER为5.42%，在会议、长音频等场景具备优秀识别效果，优于Whisper Large v3等主流开源ASR模型
-> - 生态支持：原生支持Transformers、vLLM、MLX、Rust、WebGPU，支持浏览器、Apple Silicon、服务端多平台部署
-
-完整支持语言及区域编码对照：
-```
-zh-CN: 中文(普通话)
-en-US: 英语(美式)，en-GB: 英语(英式)
-fr-FR: 法语(法国)
-de-DE: 德语(德国)
-it-IT: 意大利语(意大利)
-es-ES: 西班牙语(西班牙)
-pt-PT: 葡萄牙语(葡萄牙)
-el-GR: 希腊语(希腊)
-nl-NL: 荷兰语(荷兰)
-pl-PL: 波兰语(波兰)
-ja-JP: 日语
-ko-KR: 韩语
-vi-VN: 越南语
-ar-GLA: 阿拉伯语，ar-MA: 阿拉伯语(摩洛哥)，ar-SA: 阿拉伯语(沙特)，ar-EG: 阿拉伯语(埃及)，ar-KW: 阿拉伯语(科威特)，ar-LY: 阿拉伯语(利比亚)，ar-JO: 阿拉伯语(约旦)，ar-AE: 阿拉伯语(阿联酋)，ar-LVT: 阿拉伯语(黎凡特)
-```
-
-### cohere-transcribe 模型
-| 模型名称 | 类型 | 支持语种 | 标点 | 时间戳 | 下载地址 |
-| ----------------------------- | --- | ---- | -- | --- | ------------------------------------------------------------------------------------- |
-| cohere-transcribe-03-2026-int8-onnx | 非流式 | 14语种 | 可开关 | 否 | [modelscope](https://modelscope.cn/models/manyeyes/cohere-transcribe-03-2026-int8-onnx) |
-
-
----
-
-## v1.0/zh/models/index.mdx
-
----
-title: API Overview
-overview: true
----
-
-This is an API Overview page which outlines all the available APIs.
-
 
 ---
 

@@ -4,27 +4,95 @@
     "name": "post-001",
     "label": "2026-06-02 - X-ASR-zh-en：轻量高精度中英双语离线流式语音识别模型",
     "excerpt": "X-ASR-zh-en 是由上海交通大学联合复旦、华科等高校研发的超轻量中英双语语音识别模型。仅 0.16B 参数量，支持流式/离线双模式统一推理，原生适配中英混杂识别、自动标点与大小写规整。纯 CPU 部署，基于 Apache 2.0 开源，免费商用。",
-    "tags": ["ASR", "K2", "语音识别", "中英双语", "开源模型", "轻量化部署"]
+    "tags": ["ASR", "K2", "语音识别", "中英双语", "流式识别", "开源模型"],
+    "category": "release"
   },
   {
     "type": "file",
     "name": "post-002",
     "label": "2026-06-04 - Fun-ASR-Nano-2512：千万小时真实语音训练的800M参数语音识别大模型",
     "excerpt": "Fun-ASR-Nano-2512 是由通义实验室推出的端到端语音识别轻量大模型。仅 800M 参数量，基于数千万小时真实语音训练，支持中、英、日及7种方言、26种口音，原生适配远场高噪识别、音乐背景歌词识别与低延迟实时转录。纯 GPU/CPU 灵活部署，开源可商用。",
-    "tags": ["ASR", "语音识别", "端到端模型", "多语言", "通义实验室", "轻量化部署"]
+    "tags": ["ASR", "语音识别", "Fun-ASR", "多语言", "通义实验室", "轻量化部署"],
+    "category": "release"
   },
   {
     "type": "file",
     "name": "post-003",
     "label": "2026-06-05 - FireRedASR2-AED：轻量高精度中英双语语音识别模型",
-    "excerpt": "FireRedASR2-AED 是由小红书FireRedTeam推出的第二代工业级语音识别模型。仅1B+参数量，支持普通话、20余种方言/口音、英语及中英混输，原生支持字级时间戳与歌声识别。在AISHELL-1上CER仅0.57%，方言平均CER 11.67%，提供PyTorch官方模型及社区ONNX量化版本，Apache 2.0开源可商用。",
-    "tags": ["ASR", "语音识别", "中英双语", "方言识别", "FireRedTeam", "端到端模型", "轻量化部署"]
+    "excerpt": "FireRedASR2-AED 是由小红书 FireRedTeam 推出的第二代工业级语音识别模型。仅 1B+ 参数量，支持普通话、20 余种方言/口音、英语及中英混输，原生支持字级时间戳与歌声识别。在 AISHELL-1 上 CER 仅 0.57%，方言平均 CER 11.67%，提供 PyTorch 官方模型及社区 ONNX 量化版本，Apache 2.0 开源可商用。",
+    "tags": ["ASR", "语音识别", "FireRedASR", "中英双语", "方言识别", "端到端模型"],
+    "category": "release"
   },
   {
-      "type": "file",
-      "name": "post-004",
-      "label": "2026-09-23 - cohere-transcribe-03-2026：2B参数高性能多语种语音识别模型",
-      "excerpt": "cohere-transcribe-03-2026 是由Cohere Labs推出的高性能端到端语音识别模型。2B参数量，支持14种语言，覆盖中文普通话、英语、日语、阿拉伯语等欧亚中东语种，原生支持标点输出与长音频自动分块。英文综合评测WER仅5.42%，在会议、播客长音频场景表现优异，提供PyTorch官方权重及社区ONNX量化版本，Apache 2.0开源可商用。模型无内置语种自动检测，推理需手动指定语言，不原生输出时间戳与说话人分离。",
-      "tags": ["ASR", "语音识别", "多语种识别", "cohere-transcribe", "端到端模型", "轻量化部署"]
+    "type": "file",
+    "name": "post-004",
+    "label": "2026-09-23 - cohere-transcribe-03-2026：2B参数高性能多语种语音识别模型",
+    "excerpt": "cohere-transcribe-03-2026 是由 Cohere Labs 推出的高性能端到端语音识别模型。2B 参数量，支持 14 种语言，覆盖中文普通话、英语、日语、阿拉伯语等欧亚中东语种，原生支持标点输出与长音频自动分块。英文综合评测 WER 仅 5.42%，提供 PyTorch 官方权重及社区 ONNX 量化版本，Apache 2.0 开源可商用。模型无内置语种自动检测，推理需手动指定语言，不原生输出时间戳与说话人分离。",
+    "tags": ["ASR", "语音识别", "cohere-transcribe", "多语种识别", "端到端模型"],
+    "category": "release"
+  },
+  {
+    "type": "file",
+    "name": "post-005",
+    "label": "2026-10-08 - Dolphin：面向东方语言的 0.1B / 0.4B 多语种语音识别模型",
+    "excerpt": "Dolphin 由 Dataocean AI 与清华大学联合研发，覆盖 40 种东方语言与 22 种中国方言，训练数据超过 21 万小时。base/small 分别约 0.1B/0.4B 参数，采用 E-Branchformer 编码器与联合 CTC-Attention 架构。本文梳理官方规格、能力边界，以及 ManySpeech 中 DolphinAsr ONNX 的 INT8/opt 选型与字幕命令。",
+    "tags": ["ASR", "Dolphin", "多语种识别", "东方语言", "语音识别", "开源模型", "ONNX"],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-006",
+    "label": "2026-10-16 - FunASR 家族：Paraformer 与 SenseVoice，怎样把速度、时间戳和富文本放进同一张选型表",
+    "excerpt": "FunASR 不只是一个模型名：Paraformer 以 CIF predictor 与 GLM sampler 实现非自回归并行识别，SeACo-Paraformer 面向中文热词，SenseVoiceSmall 则提供五语种与情感、音频事件等富文本能力。本文对照官方论文与 ManySpeech 模型表，讲清训练数据、速度结论、许可边界和离线/流式/2pass 的使用方法。",
+    "tags": ["ASR", "FunASR", "Paraformer", "SenseVoice", "SeACo", "语音识别", "开源模型"],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-007",
+    "label": "2026-10-24 - K2TransducerAsr 与 Zipformer：为实时语音而生的流式识别引擎",
+    "excerpt": "K2TransducerAsr 背后是 k2-fsa 的 icefall 训练生态与 sherpa-onnx 部署生态。Zipformer 以类 U-Net 多尺度编码器、BiasNorm、Swoosh 激活与 ScaledAdam 优化器降低计算与内存开销。本文介绍 Transducer/CTC 的差别、ManySpeech 在线与离线模型版图、2pass 双流融合，以及实时字幕选型的关键边界。",
+    "tags": ["ASR", "K2", "Zipformer", "Transducer", "流式识别", "语音识别", "开源模型"],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-008",
+    "label": "2026-11-01 - MedASR：Google 的 105M 医疗听写模型，以及本地部署前必须弄清的边界",
+    "excerpt": "MedASR 是 Google Health AI Developer Foundations 的 105M 参数 Conformer 模型，基于约 5,000 小时去标识化医生口述训练。官方报告在胸部 X 光口述上 WER 为 5.2%，但它是英语医疗听写专用模型，适用 HAI-DEF 条款而非 Apache/MIT。本文同时梳理 ManySpeech 的 medasr-onnx 用法、隐私合规与人工复核清单。",
+    "tags": ["ASR", "MedAsr", "医疗语音", "英文识别", "垂直领域", "Conformer", "ONNX"],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-009",
+    "label": "2026-11-09 - Moonshine：不做 30 秒填充，端侧 ASR 怎样把每一毫秒都花在说话上",
+    "excerpt": "Moonshine 用 RoPE 编码器—解码器与变长、不补零的训练方式，把端侧实时转录的计算花在真实语音上。官方论文报告转写 10 秒音频时计算量约为 Whisper tiny-en 的 1/5。本文对照 2026 年 Moonshine Voice 流式新模型与 ManySpeech 旧版 tiny/base ONNX，厘清语言、许可和实时能力，避免混用两代模型。",
+    "tags": ["ASR", "Moonshine", "端侧AI", "轻量模型", "语音识别", "开源模型", "ONNX"],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-010",
+    "label": "2026-11-17 - Parakeet-TDT：NVIDIA 的 0.6B 高吞吐语音识别家族，快与准怎样同时成立",
+    "excerpt": "Parakeet-TDT 采用 FastConformer 编码器与同时预测 token 和帧时长的 TDT 解码器。v2 在官方博客中取得 6.05% 平均 WER 与 3386.02 RTFx；v3 扩展到 25 种欧洲语言，官方榜单平均 WER 6.34%。本文对比 v2/v3、110M 混合模型与日文版，说明 ManySpeech ONNX 用法以及容易混淆的许可和长音频边界。",
+    "tags": ["ASR", "Parakeet", "NVIDIA", "FastConformer", "TDT", "多语种识别", "开源模型"],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-011",
+    "label": "2026-11-25 - WeNet 与 U2++：一个模型，怎样同时照顾流式与离线两端",
+    "excerpt": "WeNet 以生产落地为设计原则，U2 用共享 Encoder 统一流式 CTC 与离线 Attention 两遍解码，U2++ 再加入从右到左注意力解码器。WeNet 2.0 论文报告最高约 10% 相对提升。本文解释 U2++ 的工作方式，盘点 ManySpeech 的 AISHELL、WenetSpeech、GigaSpeech ONNX 模型，并明确它与 2026 年上游新功能的差别。",
+    "tags": ["ASR", "WeNet", "U2++", "Conformer", "流式识别", "语音识别", "开源模型"],
+    "category": "model"
+  },
+  {
+    "type": "file",
+    "name": "post-012",
+    "label": "2026-12-22 - Whisper 与 Distil-Whisper：多语种识别的经典基线，怎样在 ONNX 上选对版本",
+    "excerpt": "Whisper 以 68 万小时弱监督数据训练，提供从 tiny 到 large、turbo 的六档模型；Distil-Whisper 通过知识蒸馏实现约 6 倍速与更小体积，但官方版本只面向英语。本文整理两者官方规格、幻觉与翻译限制，并对照 ManySpeech 的 KV、INT8、多语种、粤语及社区微调 ONNX，给出可执行的选型清单。",
+    "tags": ["ASR", "Whisper", "Distil-Whisper", "OpenAI", "多语种识别", "语音识别", "开源模型"],
+    "category": "model"
   }
 ]

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedASR：Google 的 105M 医疗听写模型，以及本地部署前必须弄清的边界 - ManySpeech</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const isDark = !saved || saved === 'auto' ? preferDark : saved === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<script>var _hmt=_hmt||[];(function(){var h=document.createElement("script");h.src="https://hm.baidu.com/hm.js?c5cc9be664702972dd979661253d614b";var d=document.getElementsByTagName("script")[0];d.parentNode.insertBefore(h,d);})();</script>
+<link href="/manyspeech/static/css/styles.4df3f17698.css" rel="stylesheet">
+<script defer src="/manyspeech/static/js/styles.33f491dfde.js"></script>
+<script defer src="/manyspeech/static/js/lib-react.6183db352a.js"></script>
+<script defer src="/manyspeech/static/js/lib-router.1d1d7bfd6f.js"></script>
+<script defer src="/manyspeech/static/js/7359.8ce7ac8eb2.js"></script>
+<script defer src="/manyspeech/static/js/index.8b55a36b4f.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.12">
+<link rel="icon" href="/manyspeech/manyspeech-icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MedASR：Google 的 105M 医疗听写模型，以及本地部署前必须弄清的边界 - ManySpeech">
+<meta name="description" content="轻量化本地语音识别工具">
+<meta property="og:description" content="轻量化本地语音识别工具"></head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preload" as="image" href="/manyspeech/manyspeech-light-logo.webp"/><link rel="preload" as="image" href="/manyspeech/manyspeech-dark-logo.webp"/><div class="ms-reading-progress" aria-hidden="true"><span style="transform:scaleX(0)"></span></div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/manyspeech/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/manyspeech/manyspeech-light-logo.webp" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/manyspeech/manyspeech-dark-logo.webp" alt="logo" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">搜索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item"><a href="/manyspeech/cli/getting-started/index.html" class="rp-nav-menu__item__container rp-link">命令行</a></li><li class="rp-nav-menu__item"><a href="/manyspeech/models/getting-started/index.html" class="rp-nav-menu__item__container rp-link">模型库</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/manyspeech/blog/index.html" class="rp-nav-menu__item__container rp-link">博客</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">简体中文<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/manyspeech/en/blog/post-008.html" class="rp-hover-group__item__link rp-link" aria-label="English" lang="en" hrefLang="en" rel="alternate">English</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/manyspeech/post-008.html" class="rp-hover-group__item__link rp-link" aria-label="简体中文" lang="zh" hrefLang="zh" rel="alternate">简体中文</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/manyspeech/ja/blog/post-008.html" class="rp-hover-group__item__link rp-link" aria-label="日本語" lang="ja" hrefLang="ja" rel="alternate">日本語</a></li></ul></li><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/manyeyes/manyspeech" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-langs"><div class="rp-nav-screen-langs__left">语言</div><div class="rp-nav-screen-langs__right">简体中文<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-screen-langs__icon "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div></div><div class="rp-nav-screen-langs-group" style="display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-nav-screen-langs-group__inner"><a href="/manyspeech/en/blog/post-008.html" class="rp-nav-screen-langs-group__item rp-link" hrefLang="en" lang="en" rel="alternate">English</a><span class="rp-nav-screen-langs-group__item rp-nav-screen-langs-group__item--active" aria-current="page" aria-disabled="true">简体中文</span><a href="/manyspeech/ja/blog/post-008.html" class="rp-nav-screen-langs-group__item rp-link" hrefLang="ja" lang="ja" rel="alternate">日本語</a></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/manyeyes/manyspeech" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/manyspeech/blog/post-001.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-02 - X-ASR-zh-en：轻量高精度中英双语离线流式语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-002.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-04 - Fun-ASR-Nano-2512：千万小时真实语音训练的800M参数语音识别大模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-003.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-06-05 - FireRedASR2-AED：轻量高精度中英双语语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-004.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-09-23 - cohere-transcribe-03-2026：2B参数高性能多语种语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-005.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-08 - Dolphin：面向东方语言的 0.1B / 0.4B 多语种语音识别模型</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-006.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-16 - FunASR 家族：Paraformer 与 SenseVoice，怎样把速度、时间戳和富文本放进同一张选型表</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-007.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-10-24 - K2TransducerAsr 与 Zipformer：为实时语音而生的流式识别引擎</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-008.html" class="rp-sidebar-item rp-sidebar-item--active rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-01 - MedASR：Google 的 105M 医疗听写模型，以及本地部署前必须弄清的边界</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-009.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-09 - Moonshine：不做 30 秒填充，端侧 ASR 怎样把每一毫秒都花在说话上</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-010.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-17 - Parakeet-TDT：NVIDIA 的 0.6B 高吞吐语音识别家族，快与准怎样同时成立</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-011.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-11-25 - WeNet 与 U2++：一个模型，怎样同时照顾流式与离线两端</span></div><div class="rp-sidebar-item__right"></div></a><a href="/manyspeech/blog/post-012.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">2026-12-22 - Whisper 与 Distil-Whisper：多语种识别的经典基线，怎样在 ONNX 上选对版本</span></div><div class="rp-sidebar-item__right"></div></a></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="medasrgoogle-的-105m-医疗听写模型以及本地部署前必须弄清的边界"><a href="#medasrgoogle-的-105m-医疗听写模型以及本地部署前必须弄清的边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>MedASR：Google 的 105M 医疗听写模型，以及本地部署前必须弄清的边界<!-- --> </h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<h2 class="rp-toc-include" id="一项目背景为医疗口述而生的专用-asr"><a href="#一项目背景为医疗口述而生的专用-asr" class="rp-header-anchor rp-link" aria-hidden="true">#</a>一、项目背景：为医疗口述而生的专用 ASR</h2>
+<p>MedASR 是 <strong>Google Research</strong> 推出的医疗语音转文字模型，属于 <strong>Health AI Developer Foundations（HAI-DEF）</strong> 系列。Google 在 2026 年初介绍 MedGemma 1.5 的同一篇研究博客中发布了 MedASR，定位是帮助开发者构建医疗听写、临床文档等语音应用的基础模型。模型卡给出的更完整技术报告是一篇 2026 年预印本（<a href="https://arxiv.org/abs/2605.16555" target="_blank" rel="noopener noreferrer" class="rp-link">arXiv:2605.16555</a>）。</p>
+<p>把它理解成“医疗场景里的专用词库”是不准确的：MedASR 是一个完整的声学—文本模型，在去标识化的医生口述数据上训练，重点提升放射科、内科、家庭医学等专科听写中的医学术语与真实口述模式。它和通用 ASR 的关系更像“专科医生”与“全科医生”：通用模型覆盖广，专用模型在目标场景更细致，但不能自动胜任其他语种或通用场景。</p>
+<h2 class="rp-toc-include" id="二模型概览与能力边界"><a href="#二模型概览与能力边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>二、模型概览与能力边界</h2>
+<p>根据 Google HAI-DEF 模型卡与官方博客，MedASR 的公开规格可以概括为：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">项目</th><th style="text-align:left">官方信息</th></tr></thead><tbody><tr><td style="text-align:left">研发方</td><td style="text-align:left">Google Research / Health AI Developer Foundations</td></tr><tr><td style="text-align:left">参数量</td><td style="text-align:left">105M</td></tr><tr><td style="text-align:left">架构</td><td style="text-align:left">基于 <strong>Conformer</strong> 的语音转文本模型</td></tr><tr><td style="text-align:left">输入</td><td style="text-align:left">单声道音频，16 kHz，int16 波形</td></tr><tr><td style="text-align:left">输出</td><td style="text-align:left">纯文本转写（text-only）</td></tr><tr><td style="text-align:left">语言</td><td style="text-align:left">英语，面向医疗听写与转录</td></tr><tr><td style="text-align:left">训练数据</td><td style="text-align:left">约 5,000 小时去标识化的医生口述；覆盖放射科、内科、家庭医学等多个专科</td></tr><tr><td style="text-align:left">许可</td><td style="text-align:left">HAI-DEF 条款（Hugging Face 模型卡标注为 <code>other</code>），并非 Apache/MIT 这类通用宽松许可证</td></tr></tbody></table></div>
+<p>以上“105M、Conformer、16 kHz 单声道、5,000 小时、英语医疗听写”是官方模型卡与 Google 博客给出的口径。模型卡同时把 MedASR 定位为一个<strong>起点模型</strong>，鼓励开发者在此基础上继续适配自己的临床业务，而不是宣称它能对所有医院、所有专科、所有口音直接达到生产可用。</p>
+<p>需要额外注意的是，ManySpeech/ModelScope 上的 <code>medasr-onnx</code> 是社区转换版。它的输入输出约定、量化方式与下游再分发条款，应以 ManySpeech 模型页为准；官方原始模型位于 Hugging Face 且为 gated 访问，使用前通常需要登录并同意条款。</p>
+<h2 class="rp-toc-include" id="三它为什么值得关注用更小的模型解决更窄的问题"><a href="#三它为什么值得关注用更小的模型解决更窄的问题" class="rp-header-anchor rp-link" aria-hidden="true">#</a>三、它为什么值得关注：用更小的模型解决更窄的问题</h2>
+<p>MedASR 只有 105M 参数，这在今天动辄数亿、数十亿参数的语音模型里非常小。它选择的是“缩小范围、做深场景”的路线：</p>
+<ul>
+<li><strong>术语密度高</strong>：医生口述里充满解剖结构、药物、检查名称与缩写，通用 ASR 的通用语言先验未必帮得上忙；</li>
+<li><strong>口述结构特殊</strong>：放射科报告常有固定句式与模板化表达，与日常对话、播客和会议差异很大；</li>
+<li><strong>数据获取难</strong>：高质量医疗语音—文本对昂贵且涉及隐私，公开数据集远少于通用语料；</li>
+<li><strong>本地部署敏感</strong>：医疗音频隐私要求高，能否在院内或本机离线处理，往往比“云端多几个点 WER”更重要。</li>
+</ul>
+<p>因此，MedASR 不是去和 Whisper、Parakeet 抢通用榜单，而是在医疗听写这个垂直方向上，提供一个参数效率较高、可继续微调的起点。</p>
+<h2 class="rp-toc-include" id="四官方公开评测52-wer-应该怎样读"><a href="#四官方公开评测52-wer-应该怎样读" class="rp-header-anchor rp-link" aria-hidden="true">#</a>四、官方公开评测：5.2% WER 应该怎样读</h2>
+<p>Google Research 博客对 MedASR 的公开评测给出两组值得记住的数字：</p>
+<ul>
+<li><strong>胸部 X 光片相关口述</strong>：MedASR 的词错误率（WER）为 <strong>5.2%</strong>，对比 Whisper large-v3 的 <strong>12.5%</strong>，Google 称其错误数减少约 <strong>58%</strong>；</li>
+<li><strong>内部多专科、多说话人医疗听写基准</strong>：MedASR 同样为 <strong>5.2%</strong>，Whisper large-v3 为 <strong>28.2%</strong>，Google 称错误数减少约 <strong>82%</strong>。</li>
+</ul>
+<p>这两个结果传递的信号很明确：在医疗口述这一分布上，专用模型的收益远大于一味堆大通用模型。但它并不等于：</p>
+<ol>
+<li>不是“MedASR 在任何医疗音频上都是 5.2% WER”——5.2% 是特定评测集的点估计；</li>
+<li>不是“MedASR 全面超过 Whisper”——通用多语种、非医疗内容、翻译或其他任务不在这个结论内；</li>
+<li>不是“换成 ManySpeech 的 ONNX 版也保证同样数字”——导出、量化、解码实现与音频前处理都会影响实际结果。</li>
+</ol>
+<h2 class="rp-toc-include" id="五在-manyspeech-中使用-medasr"><a href="#五在-manyspeech-中使用-medasr" class="rp-header-anchor rp-link" aria-hidden="true">#</a>五、在 ManySpeech 中使用 MedASR</h2>
+<p>ManySpeech 的模型库目前提供一个 <code>medasr-onnx</code> 非流式模型，表中标注支持语种为英语、标点与时间戳均为“否”。因此它的典型用法是：先把医疗音频转成 16 kHz 单声道 WAV，再用离线 ASR 得到文本。</p>
+<div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># 用 ManySpeech 的 medasr-onnx 对一段英文医疗口述做离线转写</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">manyspeech</span><span style="color:var(--shiki-token-string)"> asr</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> offline</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> file</span><span style="color:var(--shiki-token-string)"> -f</span><span style="color:var(--shiki-token-string-expression)"> &quot;dictation_en.wav&quot;</span><span style="color:var(--shiki-token-string)"> --model</span><span style="color:var(--shiki-token-string)"> medasr-onnx</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>如果输入是长录音，建议保留默认的前置 VAD 分块，或在外部先把录音切成有明确边界的段落。需要字幕时，不要假设 MedASR 原生输出时间戳：ManySpeech 表中该模型没有时间戳能力，需要用 VAD 分段信息或额外对齐工具另行生成，且要对分段误差做抽检。</p>
+<p>ManySpeech 默认会在 ASR 后接入标点模型。MedASR 的模型表虽然标注不原生输出标点，但这不影响最终文本在默认流程下被补上标点；相反，如果你要评估模型本身的标点习惯，需要使用 <code>--punc &quot;&quot;</code> 关闭后处理再对比。医疗文本里的药名、剂量、日期与缩写对标点非常敏感，建议把“原始输出”和“加标点后输出”都保存一份，人工核对关键数值。</p>
+<h2 class="rp-toc-include" id="六适用场景与上线前的风险清单"><a href="#六适用场景与上线前的风险清单" class="rp-header-anchor rp-link" aria-hidden="true">#</a>六、适用场景与上线前的风险清单</h2>
+<p><strong>值得尝试的场景：</strong></p>
+<ul>
+<li>放射科、内科、家庭医学等英文口述的离线转写原型；</li>
+<li>需要处理敏感医疗音频，希望先在本地 ONNX 环境做验证；</li>
+<li>有院内标注数据，计划在 MedASR 基础上继续微调；</li>
+<li>通用 ASR 对医学术语识别不佳，想引入医疗专用模型做对比或模型集成。</li>
+</ul>
+<p><strong>上线前必须核对：</strong></p>
+<ol>
+<li><strong>合规与许可</strong>：HAI-DEF 有专门的使用条款，不等同于 Apache 2.0；请由法务/合规确认用途、地区与再分发边界。</li>
+<li><strong>语言与口音</strong>：模型卡面向英语医疗听写；非英语或强口音场景不能直接按英文效果外推。</li>
+<li><strong>结构化数据准确性</strong>：ManySpeech 文档提醒，对非标准药名、日期时间等结构化信息的识别可能存在波动。涉及处方、剂量与诊断的内容必须有人工复核。</li>
+<li><strong>幻觉与静音</strong>：任何生成式 ASR 都可能在静音或噪声上生成不合理文本；保留 VAD、置信度检查与关键字段校验比盲目追求速度更重要。</li>
+<li><strong>数据治理</strong>：本地推理可以降低数据离开机构的风险，但录音的访问控制、去标识化、日志留存与模型文件权限仍需单独设计，工具本身不构成合规认证。</li>
+</ol>
+<p>MedASR 的定位不是替代医生或病历审核人员，而是把结构化程度较低的语音口述变成可编辑的初稿。把这一点写进产品流程与交互设计，比单纯宣传“医疗大模型”更有价值。</p>
+<h2 class="rp-toc-include" id="七资源与许可"><a href="#七资源与许可" class="rp-header-anchor rp-link" aria-hidden="true">#</a>七、资源与许可</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">资源</th><th style="text-align:left">地址</th></tr></thead><tbody><tr><td style="text-align:left">Google HAI-DEF: MedASR 总览</td><td style="text-align:left"><a href="https://developers.google.com/health-ai-developer-foundations/medasr" target="_blank" rel="noopener noreferrer" class="rp-link">developers.google.com/health-ai-developer-foundations/medasr</a></td></tr><tr><td style="text-align:left">MedASR Model Card</td><td style="text-align:left"><a href="https://developers.google.com/health-ai-developer-foundations/medasr/model-card" target="_blank" rel="noopener noreferrer" class="rp-link">developers.google.com/health-ai-developer-foundations/medasr/model-card</a></td></tr><tr><td style="text-align:left">Health AI Developer Foundations 条款</td><td style="text-align:left"><a href="https://developers.google.com/health-ai-developer-foundations/terms" target="_blank" rel="noopener noreferrer" class="rp-link">developers.google.com/health-ai-developer-foundations/terms</a></td></tr><tr><td style="text-align:left">Google Research 发布博客</td><td style="text-align:left"><a href="https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/" target="_blank" rel="noopener noreferrer" class="rp-link">Next generation medical image interpretation with MedGemma 1.5 and medical speech to text with MedASR</a></td></tr><tr><td style="text-align:left">Hugging Face 原始模型</td><td style="text-align:left"><a href="https://huggingface.co/google/medasr" target="_blank" rel="noopener noreferrer" class="rp-link">google/medasr</a></td></tr><tr><td style="text-align:left">ManySpeech ONNX 模型页</td><td style="text-align:left"><a href="https://www.modelscope.cn/models/manyeyes/medasr-onnx" target="_blank" rel="noopener noreferrer" class="rp-link">manyeyes/medasr-onnx</a></td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="八参考资料"><a href="#八参考资料" class="rp-header-anchor rp-link" aria-hidden="true">#</a>八、参考资料</h2>
+<ol>
+<li>Google for Developers. <em>MedASR | Health AI Developer Foundations</em>[EB/OL]. 更新至 2026-01-26. <a href="https://developers.google.com/health-ai-developer-foundations/medasr" target="_blank" rel="noopener noreferrer" class="rp-link">https://developers.google.com/health-ai-developer-foundations/medasr</a>，访问日期：2026-12-22。</li>
+<li>Google for Developers. <em>MedASR Model Card</em>[EB/OL]. <a href="https://developers.google.com/health-ai-developer-foundations/medasr/model-card" target="_blank" rel="noopener noreferrer" class="rp-link">https://developers.google.com/health-ai-developer-foundations/medasr/model-card</a>，访问日期：2026-12-22。</li>
+<li>Google Research. <em>Next generation medical image interpretation with MedGemma 1.5 and medical speech to text with MedASR</em>[EB/OL]. <a href="https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/" target="_blank" rel="noopener noreferrer" class="rp-link">https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/</a>，访问日期：2026-12-22。</li>
+<li>Google. <em>google/medasr</em> Model Card[EB/OL]. Hugging Face. <a href="https://huggingface.co/google/medasr" target="_blank" rel="noopener noreferrer" class="rp-link">https://huggingface.co/google/medasr</a>，访问日期：2026-12-22。</li>
+<li>ManySpeech 文档. <em>MedAsr 系列</em>[EB/OL]. 站内路径：<code>/models/asr/medasr</code>，访问日期：2026-12-22。</li>
+</ol>
+<blockquote>
+<p>说明：官方规格、WER 与许可信息来自 Google HAI-DEF 页面/模型卡与 Google Research 博客；ManySpeech 的导出形态、能力边界与命令来自本站文档。医疗模型的实际表现高度依赖数据分布与使用流程，本文不构成医疗或法律建议。</p>
+</blockquote><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/manyspeech/blog/post-007.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>2026-10-24 - K2TransducerAsr 与 Zipformer：为实时语音而生的流式识别引擎</span></span></a><a href="/manyspeech/blog/post-009.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>2026-11-09 - Moonshine：不做 30 秒填充，端侧 ASR 怎样把每一毫秒都花在说话上</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#一项目背景为医疗口述而生的专用-asr" class="rp-toc-item rp-link" title="一、项目背景：为医疗口述而生的专用 ASR" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">一、项目背景：为医疗口述而生的专用 ASR</span></a><a href="#二模型概览与能力边界" class="rp-toc-item rp-link" title="二、模型概览与能力边界" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">二、模型概览与能力边界</span></a><a href="#三它为什么值得关注用更小的模型解决更窄的问题" class="rp-toc-item rp-link" title="三、它为什么值得关注：用更小的模型解决更窄的问题" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">三、它为什么值得关注：用更小的模型解决更窄的问题</span></a><a href="#四官方公开评测52-wer-应该怎样读" class="rp-toc-item rp-link" title="四、官方公开评测：5.2% WER 应该怎样读" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">四、官方公开评测：5.2% WER 应该怎样读</span></a><a href="#五在-manyspeech-中使用-medasr" class="rp-toc-item rp-link" title="五、在 ManySpeech 中使用 MedASR" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">五、在 ManySpeech 中使用 MedASR</span></a><a href="#六适用场景与上线前的风险清单" class="rp-toc-item rp-link" title="六、适用场景与上线前的风险清单" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">六、适用场景与上线前的风险清单</span></a><a href="#七资源与许可" class="rp-toc-item rp-link" title="七、资源与许可" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">七、资源与许可</span></a><a href="#八参考资料" class="rp-toc-item rp-link" title="八、参考资料" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">八、参考资料</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div><div class="blog-post-footer"><div class="blog-post-footer__inner"><p>读到这里，不妨回到全部文章，继续探索另一个模型。</p><a href="/manyspeech/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg><span>返回博客列表</span></a></div></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>
